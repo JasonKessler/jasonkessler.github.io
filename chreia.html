@@ -863,6 +863,7 @@
     Object.assign(greekPronunciations, {Neocles:'neh-oh-KLEHSS', Prodicus:'PROH-dee-koss'});
     Object.assign(greekPronunciations, {Charondas:'khah-RON-dahss', Diocles:'dee-oh-KLEHSS', Prometheus:'proh-meh-THEH-oos', Hermes:'hehr-MEHSS'});
     Object.assign(greekPronunciations, {Alcibiades:'al-kee-bee-AH-dehss', Glaucon:'GLAU-kohn', Hippocrates:'hip-poh-KRAH-tehss', Polycrates:'poh-loo-KRAH-tehss', Protagoras:'proh-TAH-goh-rahss', Xanthippus:'ksan-THIP-poss'});
+    Object.assign(greekPronunciations, {Thamus:'thah-MOOS', Theuth:'THEH-ooth', Chremes:'KHREH-mehss', Menedemus:'meh-neh-DEH-moss', Medea:'MEH-day-ah', Jason:'ee-AH-sohn'});
     const greekNamePattern = new RegExp(`(?<![A-Za-zÆæ])(${Object.keys(greekPronunciations).sort((a, b) => b.length - a.length).join('|')})(?![A-Za-zÆæ])`, 'g');
     const figureProfiles = {
       "Mucius Scaevola":"A legendary hero of Rome’s early Republic. During King Porsenna’s siege, Roman tradition says that his failed assassination, self-inflicted ordeal by fire, and warning about other Roman attackers helped turn the Etruscan king toward peace. His surname Scaevola means ‘Left-handed.’",
@@ -2509,6 +2510,109 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
       Lollius:'A young Roman addressed in two of Horace’s verse epistles. In this letter Horace uses Homer and a fable about waiting for a river to stop flowing to urge him to act now.',
       Protagoras:'Fifth-century BCE Greek sophist from Abdera. Plato makes his “measure” doctrine a central test of the claim that knowledge is perception.',
       Hippocrates:'Physician associated with the island of Cos. The collection attributed to him includes the Aphorisms; the authorship of individual works in the Hippocratic corpus is uncertain.'
+    })) { if (!figureProfiles[name]) figureProfiles[name] = profile; }
+    const furtherClassicalReceptionBatch = [
+      {
+        speaker:'Theseus', relatedFigures:[],
+        text:'The Athenians preserved the ship on which Theseus returned from Crete. Whenever its timbers wore out, they replaced them with sound ones. As the repairs went on, philosophers disagreed: had the Athenians preserved the same ship, or made a different one?',
+        source:'Plutarch, Life of Theseus 23.1, translated by Bernadotte Perrin.',
+        url:'https://lexundria.com/plut_thes/23/prr#:~:text=The%20ship%20on%20which%20Theseus',
+        originals:[{language:'Ancient Greek', url:'https://scaife.perseus.org/reader/urn%3Acts%3AgreekLit%3Atlg0007.tlg001.perseus-grc2%3A23.1/'}],
+        passage:'The ship on which Theseus sailed with the youths and returned in safety, the thirty-oared galley, was preserved by the Athenians down to the time of Demetrius Phalereus. They took away the old timbers from time to time, and put new and sound ones in their places, so that the vessel became standing illustration for the philosophers in the mooted question of growth, some declaring that it remained the same, others that it was not the same vessel.',
+        context:'Plutarch has just told the story of Theseus’s return from Crete. The Athenians preserve a vessel associated with that return, but the work of keeping it intact gradually changes what it is made of. Plutarch reports the resulting disagreement without deciding it.',
+        laterReceptions:[{
+          author:'Thomas Hobbes', period:'early-modern',
+          source:'De Corpore II.11.7, “Of Identity and Difference,” in The English Works of Thomas Hobbes, vol. I, ed. William Molesworth, pp. 136–137.',
+          url:'https://alb-lang.org/library/read/73877#:~:text=that%20ship%20of%20Theseus',
+          passage:'For if, for example, that ship of Theseus, concerning the difference whereof made by continual reparation in taking out the old planks and putting in new, the sophisters of Athens were wont to dispute, were, after all the planks were changed, the same numerical ship it was at the beginning; and if some man had kept the old planks as they were taken out, and by putting them afterwards together in the same order, had again made a ship of them, this, without doubt, had also been the same numerical ship with that which was at the beginning; and so there would have been two ships numerically the same, which is absurd.',
+          context:'Hobbes adds a second vessel built from the discarded planks. The continuously repaired ship has the original’s history, and the rebuilt ship has its material. Since two distinct ships cannot both be the very same individual ship, Hobbes uses the case to question any single rule for identity.'
+        }]
+      },
+      {
+        speaker:'Thamus', relatedFigures:['Theuth'],
+        text:'When the god Theuth presented writing to King Thamus, he promised it would improve memory and wisdom. Thamus replied that writing was “an aid not to memory, but to reminiscence”: people could use marks on a page to remind themselves without exercising their own memory, and seem wise without understanding what they read.',
+        source:'Plato, Phaedrus 274c–275b, translated by Benjamin Jowett. A story told by Socrates in the dialogue.',
+        url:'https://classics.mit.edu/Plato/phaedrus.html#:~:text=The%20specific%20which%20you%20have%20discovered',
+        originals:[{language:'Ancient Greek', url:'https://scaife.perseus.org/reader/urn%3Acts%3AgreekLit%3Atlg0059.tlg012.perseus-grc2%3A274-275/'}],
+        passage:'The specific which you have discovered is an aid not to memory, but to reminiscence, and you give your disciples not truth, but only the semblance of truth; they will be hearers of many things and will have learned nothing; they will appear to be omniscient and will generally know nothing; they will be tiresome company, having the show of wisdom without the reality.',
+        excerpt:true,
+        context:'Socrates tells this Egyptian story while discussing what writing can do better or worse than conversation. Thamus distinguishes a written reminder from something a person has understood and can recall or explain for themselves.',
+        laterReceptions:[{
+          author:'Neil Postman', period:'20th-century',
+          source:'Technopoly: The Surrender of Culture to Technology (1992), chapter 1, “The Judgment of Thamus.” Short excerpt.',
+          url:'https://www.everand.com/book/769808472/Technopoly-The-Surrender-of-Culture-to-Technology#:~:text=Every%20technology%20is%20both%20a%20burden',
+          passage:'Every technology is both a burden and a blessing; not either-or, but this-and-that.',
+          context:'Postman opens the book with the story, then challenges both speakers. Theuth sees what writing adds but not what it displaces; Thamus sees the cost to memory but overlooks writing’s considerable benefits. Postman uses the disagreement to argue that a new technology can create gains and losses at the same time.'
+        }]
+      },
+      {
+        type:'maxim', speaker:'Terence', relatedFigures:['Chremes','Menedemus'],
+        text:'“I am a man, and nothing that concerns a man do I deem a matter of indifference to me.” In Terence’s comedy, Chremes says this when his neighbor Menedemus asks why he is taking an interest in someone else’s affairs.',
+        source:'Terence, The Self-Tormentor 77 (Act I, scene 1), translated by Henry Thomas Riley.',
+        url:'https://beta.perseus.tufts.edu/urn%3Acts%3AlatinLit%3Aphi0134.phi002.perseus-eng2%3A1.1/',
+        originals:[{language:'Latin', url:'https://beta.perseus.tufts.edu/urn%3Acts%3AlatinLit%3Aphi0134.phi002.perseus-lat2%3A1.1/'}],
+        passage:'I am a man, and nothing that concerns a man do I deem a matter of indifference to me. Suppose that I wish either to advise you in this matter, or to be informed myself: if what you do is right, that I may do the same; if it is not, then that I may dissuade you.',
+        excerpt:true,
+        context:'Chremes has noticed his wealthy neighbor doing grueling farm labor himself. Menedemus asks what business it is of Chremes’s. The reply can sound like generous concern or like a clever defense of meddling; both readings fit a comedy.',
+        laterReceptions:[{
+          author:'Seneca', period:'ancient',
+          source:'Moral Letters to Lucilius 95.52–53, translated by Richard M. Gummere.',
+          url:'https://www.stoicsource.com/seneca/letters/95/#:~:text=Let%20this%20verse%20be%20in%20your%20heart',
+          passage:'Let this verse be in your heart and on your lips:\n\nI am a man; and nothing in man’s lot\nDo I deem foreign to me.\n\nLet us possess things in common; for birth is ours in common. Our relations with one another are like a stone arch, which would collapse if the stones did not mutually support each other, and which is upheld in this very way.',
+          context:'Seneca has just asked whether doing no harm is enough when someone needs help. He takes the comic line as a rule of mutual responsibility: like the stones of an arch, human beings depend on one another to stand.'
+        }]
+      },
+      {
+        type:'maxim', speaker:'Tacitus', relatedFigures:['Galba'],
+        text:'Summing up the emperor Galba, Tacitus wrote that “by common consent [he] would have been pronounced equal to empire, had he never been emperor.” His reputation for being able to govern survived right up to the moment he had to prove it.',
+        source:'Tacitus, Histories 1.49, translated by Alfred John Church and William Jackson Brodribb.',
+        url:'https://en.wikisource.org/wiki/The_Histories_(Tacitus)/Book_1#49',
+        originals:[{language:'Latin', url:'https://www.thelatinlibrary.com/tacitus/tac.hist1.shtml#:~:text=capax%20imperii%20nisi%20imperasset'}],
+        passage:'He seemed greater than a subject while he was yet in a subject’s rank, and by common consent would have been pronounced equal to empire, had he never been emperor.',
+        excerpt:true,
+        context:'Tacitus closes his account of Galba’s death with a mixed assessment. Galba had shown ability as a commander and provincial governor, but on the throne he failed to control advisers whose actions damaged his rule. The irony belongs to Tacitus, not to Galba.',
+        laterReceptions:[{
+          author:'Francis Bacon', period:'early-modern',
+          source:'Essays XI, “Of Great Place” (1625); original spelling.',
+          url:"https://en.wikisource.org/wiki/Bacon's_Essays/Of_Great_Place#:~:text=A%20place%20sheweth%20the%20Man",
+          passage:'It is most true, that was anciently spoken; A place sheweth the Man: And it sheweth some to the better and some to the worse: Omnium consensu capax Imperij, nisi imperasset, saith Tacitus of Galba: but of Vespasian he saith, Solus Imperantium Vespasianus mutatus in melius; Though the one was meant of Sufficiencie the other of Manners and Affection. It is an assured Signe of a worthy and generous Spirit, whom Honour amends.',
+          translationNotes:'The first Latin quotation says Galba would have been deemed fit to rule had he never ruled. The second says Vespasian alone among the emperors changed for the better.',
+          context:'Bacon places Tacitus’s two rulers side by side. Galba’s tenure tests his ability to govern; Vespasian’s accession brings an improvement in conduct and disposition. Bacon explicitly separates competence from character.'
+        }]
+      },
+      {
+        type:'maxim', speaker:'Medea', relatedFigures:['Jason'],
+        text:'“I see the better course and approve it, but I follow the worse.” In Ovid’s poem, Medea recognizes that her growing desire to help Jason is pulling her in a direction her judgment counsels against.',
+        source:'Ovid, Metamorphoses 7.14–21. The reel translates lines 20–21 directly; the source excerpt is from Brookes More’s translation.',
+        url:'https://www.theoi.com/Text/OvidMetamorphoses7.html#:~:text=I%20see%20a%20better%20course',
+        originals:[{language:'Latin', url:'https://readancienttexts.com/ovid/metamorphoses/7#:~:text=video%20meliora%20proboque'}],
+        passage:'but some deluding power is holding me\nhelpless against my will. Desire persuades\nme one way, but my reason still persuades\nanother way. I see a better course\nand I approve, but follow its defeat.',
+        excerpt:true,
+        context:'Jason has arrived in Colchis seeking the Golden Fleece, and Medea fears that her father’s demands will cost Jason his life. In this private speech she argues with herself about whether to help him. Ovid dramatizes the conflict before she acts on it.',
+        laterReceptions:[{
+          author:'Baruch Spinoza', period:'early-modern',
+          source:'Ethics IV, proposition 17, scholium, translated by R. H. M. Elwes.',
+          url:'https://en.wikisource.org/wiki/Ethics_(Spinoza)/Part_4#:~:text=The%20better%20path%20I%20gaze%20at',
+          passage:'I think I have now shown the reason, why men are moved by opinion more readily than by true reason, why it is that the true knowledge of good and evil stirs up conflicts in the soul, and often yields to every kind of passion. This state of things gave rise to the exclamation of the poet:\n\nThe better path I gaze at and approve,\nThe worse—I follow.',
+          context:'Spinoza quotes Ovid after arguing that desire for an immediate satisfaction can overpower the desire that arises from knowing what is better. He is not saying that knowledge is useless; he is explaining why knowledge alone may not be strong enough to change what we do.'
+        }]
+      }
+    ];
+    for (const {context, ...entry} of furtherClassicalReceptionBatch) {
+      if (entry.type === 'maxim') { maxims.push(entry); maximContexts.push(context); }
+      else { chreiai.push(entry); chreiaContexts.push(context); }
+    }
+    for (const [name, profile] of Object.entries({
+      Theseus:'Legendary Athenian hero associated with the voyage to Crete and the defeat of the Minotaur. In this story the Athenians, not Theseus himself, preserve his ship.',
+      Thamus:'Egyptian king in the story Socrates tells in Plato’s Phaedrus. He judges Theuth’s inventions by how they will affect their users, rather than by what their inventor promises.',
+      Theuth:'Egyptian god of invention in Plato’s account, identified with Thoth. Theuth presents writing to Thamus as a means of improving wisdom and memory.',
+      Terence:'Roman comic playwright, born in North Africa and active in the second century BCE. The Self-Tormentor gives this declaration of shared humanity to a character whose helpfulness can also look like interference.',
+      Chremes:'A comfortably situated neighbor in Terence’s comedy. He defends his interest in Menedemus’s odd behavior by appealing to what they have in common as human beings.',
+      Menedemus:'Chremes’s neighbor in The Self-Tormentor. Although he can afford servants, he works himself relentlessly; the reason emerges as the conversation continues.',
+      Tacitus:'Roman senator and historian who wrote the Annals and Histories. His compressed verdicts often turn on the difference between a public reputation and what power reveals.',
+      Galba:'Roman general and provincial governor who succeeded Nero in 68 CE. He was emperor for about seven months before his overthrow in the Year of the Four Emperors.',
+      Medea:'Princess of Colchis in Greek myth. In Ovid’s account she is torn between loyalty to her home and her desire to help Jason survive his ordeal and obtain the Golden Fleece.',
+      Jason:'Leader of the Argonauts in Greek myth. He travels to Colchis for the Golden Fleece, where his predicament puts Medea’s loyalties in conflict.'
     })) { if (!figureProfiles[name]) figureProfiles[name] = profile; }
     const allItems = [...chreiai, ...maxims];
     function querySlug(value) { return value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 36); }
