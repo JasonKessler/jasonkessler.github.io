@@ -2663,6 +2663,160 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     function shuffle(values) { const shuffled = [...values]; for (let index = shuffled.length - 1; index > 0; index--) { const swapIndex = randomIndex(index + 1, -1); [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]]; } return shuffled; }
     function nextReelItem(items = activeItems()) { const speakers = [...new Set(items.map(item => item.speaker))]; if (!speakerCycle.length || speakerCycle.some(speaker => !speakers.includes(speaker))) { speakerCycle = shuffle(speakers); if (speakers.length > 1 && speakerCycle[speakerCycle.length - 1] === lastSpeaker) [speakerCycle[speakerCycle.length - 1], speakerCycle[0]] = [speakerCycle[0], speakerCycle[speakerCycle.length - 1]]; } const speaker = speakerCycle.pop(); lastSpeaker = speaker; const choices = items.filter(item => item.speaker === speaker); return choices[randomIndex(choices.length, -1)]; }
     function sourceUrl(c) { if (c.url) return c.url; if (c.source.startsWith('Epictetus')) return 'https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0235:text=enc:chapter=5'; if (c.source.startsWith('Aelian')) return 'https://books.google.com/books?id=rn1esdEw5p0C'; if (c.source.includes('Sayings of Spartans')) return 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Moralia/Sayings_of_Spartans*/main.html'; if (c.source.startsWith('Julius')) return 'https://internetshakespeare.uvic.ca/doc/Plutarch_Caesar/section/50/'; if (c.source.startsWith('Cato')) return 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Cato_Minor*.html'; return 'https://www.perseus.tufts.edu/hopper/'; }
+    // Resolve the language of the cited work, not the language the speaker would have used.
+    // Scaife passage numbers follow the referenced TEI edition and can differ from the print citation.
+    const laertiusChapterStarts = {
+      2:[1,3,6,16,18,48,60,65,105,106,113,121],
+      3:[1], 4:[1,6,16,21,24,28,46,59,62,67],
+      6:[1,20,82,84,85,94,96,99,102],
+      7:[1,160,165,166,168,177,179],
+      8:[1,51,78,79,83,84,84,86],
+      9:[1,18,21,24,25,30,34,50,57,58,61,109], 10:[1]
+    };
+    const plutarchGreekLives = {
+      'Lycurgus':'004', 'Solon':'007', 'Publicola':'008', 'Themistocles':'010',
+      'Pericles':'012', 'Fabius Maximus':'013', 'Coriolanus':'016', 'Timoleon':'018',
+      'Aemilius':'019', 'Marcellus':'022', 'Aristides':'024', 'Cato the Elder':'025',
+      'Philopoemen':'027', 'Pyrrhus':'030', 'Lysander':'032', 'Sulla':'033',
+      'Cimon':'035', 'Eumenes':'041', 'Agesilaus':'044', 'Alexander':'047',
+      'Phocion':'049', 'Demetrius':'057', 'Aratus':'063'
+    };
+    function originalSourceLinks(entry) {
+      const citation = entry.source;
+      const link = (language, url, scope = '') => ({language, url, scope});
+      const gr = (work, passage, version = 'perseus-grc2', scope = '') =>
+        link('Ancient Greek', 'https://scaife.perseus.org/reader/' + encodeURIComponent('urn:cts:greekLit:' + work + '.' + version + ':' + passage) + '/', scope);
+      const la = (work, passage, version = 'perseus-lat2', scope = '') =>
+        link('Latin', 'https://scaife.perseus.org/reader/' + encodeURIComponent('urn:cts:latinLit:' + work + '.' + version + ':' + passage) + '/', scope);
+      const [author, title] = citation.split(/,\s*/, 2);
+      const laertius = (book, section) => {
+        const chapter = laertiusChapterStarts[book]?.findLastIndex(start => start <= section);
+        return chapter >= 0 ? gr('tlg0004.tlg001', [book, chapter + 1, section].join('.')) : null;
+      };
+      const italianBooks = {I:'primo', II:'secondo', III:'terzo', IV:'quarto', V:'quinto', VI:'sesto', VII:'settimo', VIII:'ottavo'};
+      const roman = n => [[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].map(([v,s]) => { const copies = Math.floor(n / v); n %= v; return s.repeat(copies); }).join('');
+      const wikiIt = 'https://it.wikisource.org/wiki/';
+      if (author === 'Diogenes Laertius' || author === 'Epicurus') {
+        const m = citation.match(/\b(\d+)\.(\d+)\b/);
+        return m ? [laertius(+m[1], +m[2])].filter(Boolean) : [];
+      }
+      if (author === 'Plutarch' || author === 'Solon') {
+        let m = citation.match(/\b(?:Life of )?([A-Za-z ]+?) (\d+(?:\.\d+)?)(?=[\s,.(;–])/);
+        if (m && plutarchGreekLives[m[1]]) {
+          const work = 'tlg0007.tlg' + plutarchGreekLives[m[1]];
+          if (m[1] === 'Solon' && m[2] === '5.6') return [link('Ancient Greek','https://hodoi.fltr.ucl.ac.be/concordances/plutarque_uita_solon/lecture/5.htm','chapter 5')];
+          return [gr(work, m[2]), ...(citation.includes('and 31.5') ? [gr(work, '31.5', 'perseus-grc2', 'second passage')] : [])];
+        }
+        if (title.startsWith('Comparison of Nicias and Crassus')) return [gr('tlg0007.tlg040', '1.3')];
+        if (title.startsWith('On Talkativeness')) return [gr('tlg0007.tlg101', '17')];
+        if (title === 'Sayings of Spartan Women') return [gr('tlg0007.tlg082b', '2', 'perseus-grc4')];
+        if (title === 'Sayings of Spartans') {
+          const names = {'Agasicles':1, 'Agesilaus the Great':2, 'Agis son of Archidamus':5, 'Alcamenes son of Teleclus':9, 'Archidamus son of Zeuxidamus':19, 'Cleomenes son of Anaxandridas':45, 'Leonidas son of Anaxandridas':51, 'Lycurgus':53, 'Namertes':55, 'Pausanias son of Pleistoanax':59};
+          const name = Object.keys(names).find(value => citation.includes(value));
+          if (name) {
+            const say = citation.slice(citation.indexOf(name) + name.length).match(/^,?\s+(\d{1,2})\s*\(/)?.[1];
+            return [gr('tlg0007.tlg082', names[name] + (say ? '.' + say : ''), 'perseus-grc3', say ? '' : 'speaker’s section')];
+          }
+        }
+        if (title === 'Sayings of Romans' || title === 'Sayings of Kings and Commanders') {
+          const names = {'Ptolemy son of Lagus':28, 'Antigonus':29, 'Iphicrates':45, 'Chabrias':47, 'Cicero':90, 'Caesar Augustus':92};
+          const m = citation.split(', ')[2]?.match(/^(.+?) (\d+)(?: |$)/);
+          if (m && names[m[1]]) return [gr('tlg0007.tlg081', names[m[1]] + '.' + m[2], 'perseus-grc3')];
+        }
+      }
+      if (author === 'Niccolò Machiavelli') {
+        if (title.startsWith('The Life of Castruccio')) return [link('Italian', wikiIt + 'La_vita_di_Castruccio_Castracani_da_Lucca', 'full work')];
+        const prince = citation.match(/The Prince, chapter (\d+)/);
+        if (prince) return [link('Italian', wikiIt + 'Il_Principe/Capitolo_' + roman(+prince[1]))];
+        const numbered = citation.match(/Book ([IVX]+)(?:, chapter (\d+))?/);
+        if (title.startsWith('Discourses') && numbered) return [link('Italian', wikiIt + 'Discorsi_sopra_la_prima_Deca_di_Tito_Livio_(1824)/Libro_' + italianBooks[numbered[1]] + '/Capitolo_' + numbered[2])];
+        if (title.startsWith('History of Florence')) {
+          const inferred = /account of Cosimo|account of Piero|taking of Volterra/.test(citation) ? 'VII' : null;
+          const book = numbered?.[1] || inferred;
+          if (book) return [link('Italian', wikiIt + 'Istorie_fiorentine/Libro_' + italianBooks[book], 'full book')];
+        }
+      }
+      if (author === 'François de La Rochefoucauld') {
+        const n = citation.match(/\bmaxim (\d+)/)?.[1];
+        if (n) return [link('French', 'https://fr.wikisource.org/wiki/%C5%92uvres_de_La_Rochefoucauld_-_T.1/R%C3%A9flexions_ou_sentences_et_maximes_morales#' + roman(+n))];
+      }
+      if (author === 'Friedrich Nietzsche') {
+        const prefix = 'https://www.nietzschesource.org/eKGWB/';
+        const nums = citation.match(/§§?([\d, and]+)/)?.[1].match(/\d+/g) || [];
+        if (title.startsWith('The Birth of Tragedy')) return nums.map(n => link('German', prefix + 'GT-' + n, nums.length > 1 ? '§' + n : ''));
+        if (citation.includes('Maxims and Missiles')) return nums.map(n => link('German', prefix + 'GD-Sprueche-' + n));
+        if (citation.includes('The Problem of Socrates')) return nums.map(n => link('German', prefix + 'GD-Sokrates-' + n, nums.length > 1 ? '§' + n : ''));
+        if (citation.includes('Preface')) return [link('German', prefix + 'GD-Vorwort')];
+      }
+      if (author === 'Arthur Schopenhauer') return [link('German', 'https://projekt-gutenberg.org/authors/arthur-schopenhauer/books/aphorismen/chapter/7/', 'full chapter')];
+      if (author === 'Heraclitus') {
+        const fragment = citation.match(/fragment DK B(\d+)/)?.[1];
+        if (fragment) return [gr('tlg0626.tlg002', fragment, '1st1K-grc1')];
+      }
+      if (author === 'Plato') {
+        const dialogues = {Apology:'002', Crito:'003', Phaedo:'004', Theaetetus:'006', Phaedrus:'012'};
+        const name = title.split(' ')[0];
+        const place = title.match(/\b(\d+)[a-e]/)?.[1];
+        if (dialogues[name]) return [gr('tlg0059.tlg' + dialogues[name], place || '43', 'perseus-grc2', place ? '' : 'dialogue opening')];
+      }
+      if (author === 'Cicero') {
+        const refs = {
+          'Tusculan Disputations 5.32':'tusc5.shtml#91',
+          'Tusculan Disputations 5.34':'tusc5.shtml#97',
+          'Tusculan Disputations 5.61':'tusc5.shtml#61',
+          'Tusculan Disputations 2.61':'tusc2.shtml#:~:text=At%20non%20noster%20Posidonius',
+          'Academica Priora':'acad.shtml',
+          'De re publica':'repub1.shtml#1.2',
+          'Letters to Atticus':'att2.shtml#1',
+          'On Old Age':'senectute.shtml#67',
+          'On Duties':'off1.shtml#151',
+          'On the Laws':'leg3.shtml#8'
+        };
+        const key = Object.keys(refs).find(k => title.startsWith(k));
+        if (key) return [link('Latin', 'https://www.thelatinlibrary.com/cicero/' + refs[key], key === 'Academica Priora' ? 'full work' : '')];
+      }
+      if (author === 'Seneca') {
+        const paths = {'On Anger':'ira3', 'On Tranquillity of Mind':'tranq', 'On the Firmness of the Wise Man':'const', 'On Providence':'prov'};
+        const name = Object.keys(paths).find(k => title.startsWith(k));
+        if (name) return [link('Latin', 'https://www.thelatinlibrary.com/sen/sen.' + paths[name] + '.shtml', 'full book')];
+      }
+      if (author === 'Livy' || author === 'Tacitus') {
+        const passage = title.match(/\b(\d+)\.(\d+)/);
+        if (passage) {
+          const [, book, chapter] = passage;
+          const path = author === 'Tacitus' ? 'tacitus/tac.ann' : 'livy/liv.';
+          return [link('Latin','https://www.thelatinlibrary.com/' + path + book + '.shtml#' + chapter)];
+        }
+      }
+      if (author === 'Aristotle') {
+        if (title.startsWith('Politics 1.2')) return [gr('tlg0086.tlg035', '1.1252b-1.1253a')];
+        if (title.startsWith('Politics 4.4')) return [gr('tlg0086.tlg035', '4.1291b')];
+        return [link('Ancient Greek', 'https://aristotle.johnhboyer.com/PA/book/1/?loc=645a%3A17')];
+      }
+      if (author === 'Epictetus') return [title.startsWith('Enchiridion') ? gr('tlg0557.tlg002','5') : gr('tlg0557.tlg001','3.22')];
+      if (author === 'Thucydides') return [gr('tlg0003.tlg001', title.match(/\d+\.\d+/)[0])];
+      if (author === 'Suetonius') {
+        const isAugustus = title.startsWith('Life of Augustus');
+        return [link('Latin', 'https://penelope.uchicago.edu/Thayer/L/Roman/Texts/Suetonius/12Caesars/' + (isAugustus ? 'Augustus%2A.html#99' : 'Julius%2A.html#37'))];
+      }
+      if (author === 'Diodorus Siculus') return [gr('tlg0060.tlg001', title.match(/\d+\.\d+/)[0], 'perseus-grc4')];
+      if (author === 'Aelian') return [gr('tlg0545.tlg002','4.13')];
+      if (author === 'Polybius') return [gr('tlg0543.tlg001','38.21'), gr('tlg0551.tlg009','19.132','perseus-grc2','parallel in Appian')];
+      if (author === 'Pliny the Elder') return [link('Latin','https://la.wikisource.org/wiki/Naturalis_Historia/Liber_XXXIII#:~:text=Bononiae%20hospitali')];
+      if (author.startsWith('Pseudo-Plutarch')) return [gr('tlg0007.tlg067','7')];
+      if (author === 'Cornelius Nepos') return [link('Latin','https://www.thelatinlibrary.com/nepos/nepos.epam.shtml','full life')];
+      if (author === 'Appian') return [gr('tlg0551.tlg009','13.93')];
+      if (author === 'Herodotus') return [gr('tlg0016.tlg001','7.142-7.143')];
+      if (author === 'Xenophon') return [gr('tlg0032.tlg002','2.1.21-2.1.28')];
+      if (author === 'Valerius Maximus') return [la('phi1038.phi001','4.4.6','perseus-lat1')];
+      if (author === 'Prometheus Bound') return [gr('tlg0085.tlg003','944-975')];
+      if (author === 'Aeschylus') return [gr('tlg0085.tlg005','176-183')];
+      if (author === 'Demosthenes') return [gr('tlg0014.tlg008','15-17')];
+      if (author === 'Sophocles') return [gr('tlg0011.tlg002','332-375')];
+      if (author === 'Parmenides') return [gr('tlg1562.tlg002','5','1st1K-grc1','B3 in later editions')];
+      if (author === 'Anaximander') return [link('Ancient Greek','https://commons.wikimedia.org/wiki/File:Anaximander_B_gr_Text.pdf','Diels–Kranz fragments')];
+      return [];
+    }
     function paintTimer() { const minutes = Math.floor(secondsLeft / 60), seconds = String(secondsLeft % 60).padStart(2, '0'); const display = document.querySelector('#timer-display'); display.textContent = `${minutes}:${seconds}`; display.dateTime = `PT${secondsLeft}S`; }
     function stopTimer() { clearInterval(timerId); timerId = null; document.querySelector('#timer-toggle').textContent = 'Start'; }
     function startTimer() { if (timerId || !secondsLeft) return; document.querySelector('#timer-toggle').textContent = 'Pause'; timerId = setInterval(() => { secondsLeft--; paintTimer(); if (!secondsLeft) stopTimer(); }, 1000); }
@@ -2691,7 +2845,12 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
       button.hidden = false;
       button.textContent = receptionButtonLabel(c);
     }
-    function updateSource(c, hideSource = true, seen = new Set()) { const source = document.querySelector('#source'); const context = document.querySelector('#entry-context-container'); const sourceToggle = document.querySelector('#show-source'); const hintToggle = document.querySelector('#show-hint'); source.innerHTML = `<strong>Source:</strong> ${annotateGreekNames(c.source, seen)}<br><br><strong>${c.excerpt ? 'Source excerpt:' : 'Source passage:'}</strong> ${annotateGreekNames(c.passage, seen)}<br><span class="source-note">${c.excerpt ? 'A brief quotation from the linked work. Read the surrounding passage online; Show hint explains its context.' : 'The text above gives the full relevant source unit: the complete paragraph where the edition groups the anecdote as a paragraph, or the complete numbered aphorism where it stands alone.'}</span><br><br><a href="${sourceUrl(c)}" target="_blank" rel="noopener noreferrer">Read the source context online ↗</a>`; if (hideSource) { source.hidden = true; context.hidden = true; sourceToggle.textContent = 'Show source'; sourceToggle.setAttribute('aria-expanded', 'false'); hintToggle.textContent = 'Show hint'; hintToggle.setAttribute('aria-expanded', 'false'); } }
+    function sourceLinks(entry) {
+      const originals = originalSourceLinks(entry);
+      const onlineLink = (url, label) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)} ↗</a>`;
+      return [onlineLink(sourceUrl(entry), originals.length ? 'English translation' : 'Read the source context online'), ...originals.map(({url, language, scope}) => onlineLink(url, `Original ${language}${scope ? ` (${scope})` : ''}`))].join('<br>');
+    }
+    function updateSource(c, hideSource = true, seen = new Set()) { const source = document.querySelector('#source'); const context = document.querySelector('#entry-context-container'); const sourceToggle = document.querySelector('#show-source'); const hintToggle = document.querySelector('#show-hint'); source.innerHTML = `<strong>Source:</strong> ${annotateGreekNames(c.source, seen)}<br><br><strong>${c.excerpt ? 'Source excerpt:' : 'Source passage:'}</strong> ${annotateGreekNames(c.passage, seen)}<br><span class="source-note">${c.excerpt ? 'A brief quotation from the linked work. Read the surrounding passage online; Show hint explains its context.' : 'The text above gives the full relevant source unit: the complete paragraph where the edition groups the anecdote as a paragraph, or the complete numbered aphorism where it stands alone.'}</span><br><br>${sourceLinks(c)}`; if (hideSource) { source.hidden = true; context.hidden = true; sourceToggle.textContent = 'Show source'; sourceToggle.setAttribute('aria-expanded', 'false'); hintToggle.textContent = 'Show hint'; hintToggle.setAttribute('aria-expanded', 'false'); } }
     function renderChreia(c, hideSource = true, syncUrl = false) { const seen = new Set(); paintChreia(c, seen); paintFigureContext(c); updateSource(c, hideSource, seen); updateLaterReception(c); currentEntry = c; if (syncUrl) syncSelectionUrl(); }
     function render(c, s, hideSource = true) { renderChreia(c, hideSource); renderTask(s); syncSelectionUrl(); }
     function setSpinControlsDisabled(disabled) { ['#another', '#spin-chreia'].forEach(selector => { document.querySelector(selector).disabled = disabled || !activeItems().length; }); document.querySelector('#spin-task').disabled = disabled; document.querySelector('#source-picker-fields').disabled = disabled; document.querySelector('#period-picker-fields').disabled = disabled; document.querySelectorAll('[data-filter]').forEach(button => button.disabled = disabled); }
