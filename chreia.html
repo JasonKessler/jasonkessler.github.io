@@ -862,6 +862,7 @@
     Object.assign(greekPronunciations, {Parmenides:'par-meh-NEE-dehss', Anaximander:'ah-nak-SEE-man-dross'});
     Object.assign(greekPronunciations, {Neocles:'neh-oh-KLEHSS', Prodicus:'PROH-dee-koss'});
     Object.assign(greekPronunciations, {Charondas:'khah-RON-dahss', Diocles:'dee-oh-KLEHSS', Prometheus:'proh-meh-THEH-oos', Hermes:'hehr-MEHSS'});
+    Object.assign(greekPronunciations, {Alcibiades:'al-kee-bee-AH-dehss', Glaucon:'GLAU-kohn', Hippocrates:'hip-poh-KRAH-tehss', Polycrates:'poh-loo-KRAH-tehss', Protagoras:'proh-TAH-goh-rahss', Xanthippus:'ksan-THIP-poss'});
     const greekNamePattern = new RegExp(`(?<![A-Za-zÆæ])(${Object.keys(greekPronunciations).sort((a, b) => b.length - a.length).join('|')})(?![A-Za-zÆæ])`, 'g');
     const figureProfiles = {
       "Mucius Scaevola":"A legendary hero of Rome’s early Republic. During King Porsenna’s siege, Roman tradition says that his failed assassination, self-inflicted ordeal by fire, and warning about other Roman attackers helped turn the Etruscan king toward peace. His surname Scaevola means ‘Left-handed.’",
@@ -2330,6 +2331,185 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
       Hermes: 'Divine messenger in Greek myth. In Prometheus Bound he speaks for Zeus, demanding the secret that the captive Titan refuses to disclose.',
       Zeus: 'Ruler of the Olympian gods. In Prometheus Bound he punishes Prometheus for helping mortals, but needs the captive’s knowledge of a threat to his rule.'
     })) { if (!figureProfiles[name]) figureProfiles[name] = profile; }
+    const classicalReceptionBatch = [
+      {
+        speaker: 'Caesar Augustus', relatedFigures: ['Lucius Cinna', 'Livia'],
+        text: 'When Augustus learned that Lucius Cinna was plotting against him, his wife Livia urged him to try clemency where punishment had failed. Augustus summoned Cinna privately and said, “Cinna, I grant you your life for the second time.” Instead of punishing him, he offered him friendship.',
+        source: 'Seneca, On Clemency 1.9, translated by Aubrey Stewart. A reported incident used by Seneca as a political example.',
+        url: 'https://en.wikisource.org/wiki/Of_Clemency/Book_I#:~:text=I%20grant%20you%20your%20life',
+        originals: [{language:'Latin', url:'https://www.thelatinlibrary.com/sen/sen.clem.shtml#:~:text=tibi%2C%20Cinna%2C%20iterum%20do'}],
+        passage: '“Cinna, I grant you your life for the second time: when I gave it you before you were an open enemy, you are now a secret plotter and parricide.”',
+        excerpt: true,
+        context: 'Seneca addresses the young emperor Nero. In his account Livia argues that repeated punishments have failed to secure Augustus. The pardon illustrates a ruler’s ability to exercise restraint when he has the power and a reason to retaliate.',
+        laterReceptions: [
+          {
+            author:'Michel de Montaigne', period:'early-modern',
+            source:'Essays I.23, “Various Events Sharing the Same Premise,” translated by Charles Cotton, revised by W. Carew Hazlitt.',
+            url:'https://hyperessays.net/essays/various-events-sharing-the-same-premise/#:~:text=Now%2C%20from%20the%20time%20of%20this%20accident',
+            passage:'Now, from the time of this accident which befell Augustus in the fortieth year of his age, he never had any conspiracy or attempt against him, and so reaped the due reward of this his so generous clemency. But it did not so happen with our prince, his moderation and mercy not so securing him, but that he afterward fell into the toils of the like treason, so vain and futile a thing is human prudence; throughout all our projects, counsels and precautions, Fortune will still be mistress of events.',
+            context:'Montaigne sets Augustus beside a French prince who also pardoned a traitor but was betrayed again. His point is not that mercy was mistaken, but that the same decision can have opposite results.'
+          },
+          {
+            author:'Pierre Corneille', period:'early-modern',
+            source:'Cinna ou la Clémence d’Auguste, Act V, scene III, lines 1696–1704. French text, Marty-Laveaux edition.',
+            url:'https://fr.wikisource.org/wiki/Cinna_ou_la_Cl%C3%A9mence_d%E2%80%99Auguste/CINNA/Acte_V#:~:text=Je%20suis%20ma%C3%AEtre%20de%20moi',
+            passage:'Je suis maître de moi comme de l’univers ;\nJe le suis, je veux l’être. Ô siècles, ô mémoire,\nConservez à jamais ma dernière victoire !\nJe triomphe aujourd’hui du plus juste courroux\nDe qui le souvenir puisse aller jusqu’à vous.\nSoyons amis, Cinna, c’est moi qui t’en convie :\nComme à mon ennemi je t’ai donné la vie,\nEt, malgré la fureur de ton lâche destin,\nJe te la donne encor comme à mon assassin.',
+            originalLanguage:'French', originalLanguageCode:'fr',
+            translation:'I am master of myself as of the world; I am, and I choose to be. O ages, O memory, preserve forever my latest victory! Today I triumph over the most justified anger whose memory could reach you. Let us be friends, Cinna: I ask you. I spared your life when you were my enemy, and despite the fury of your cowardly resolve, I spare it again now that you have sought to kill me.',
+            context:'Corneille stages the pardon after the conspirators’ confessions. Augustus claims victory over his own justified anger; the offer of friendship is the action that proves his self-command.'
+          }
+        ]
+      },
+      {
+        speaker: 'Cleomenes I of Sparta', relatedFigures: ['Polycrates'],
+        text: 'Envoys from Samos gave a long speech asking Sparta to go to war against Polycrates. King Cleomenes replied, “What you said at the beginning I do not remember; for that reason I do not comprehend the middle part; and the conclusion I do not approve.”',
+        source: 'Plutarch, Sayings of Spartans, Cleomenes son of Anaxandridas 7 (223D), translated by Frank Cole Babbitt.',
+        url: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Moralia/Sayings_of_Spartans%2A/main.html#:~:text=To%20the%20ambassadors%20from%20Samos',
+        passage: 'To the ambassadors from Samos who urged him to make war upon the despot Polycrates, and for this reason spoke at great length, he said, “What you said at the beginning I do not remember; for that reason I do not comprehend the middle part; and the conclusion I do not approve.”',
+        context: 'Plutarch attributes the retort to Cleomenes and ends with a refusal. In an earlier version, Herodotus 3.46–47 attributes the reply to the Spartans collectively and reports that they ultimately sent help. These are different versions, not two confirmations of the king’s words.',
+        laterReceptions: [{
+          author:'Michel de Montaigne', period:'early-modern',
+          source:'Essays I.25, “Of the Education of Children,” translated by Charles Cotton.',
+          url:'https://hyperessays.net/cotton/book/I/chapter/25/#:~:text=The%20ambassadors%20of%20Samos',
+          passage:'Indeed all this fine decoration of painting is easily effaced by the lustre of a simple and blunt truth; these fine flourishes serve only to amuse the vulgar, of themselves incapable of more solid and nutritive diet, as Aper very evidently demonstrates in Tacitus. The ambassadors of Samos, prepared with a long and elegant oration, came to Cleomenes, king of Sparta, to incite him to a war against the tyrant Polycrates; who, after he had heard their harangue with great gravity and patience, gave them this answer: “As to the exordium, I remember it not, nor consequently the middle of your speech; and for what concerns your conclusion, I will not do what you desire:” a very pretty answer this, methinks, and a pack of learned orators most sweetly gravelled.',
+          context:'Montaigne is arguing for an education that forms judgment rather than training students to show off verbal technique. The king’s three-part reply turns the organization of the envoys’ own speech against them.'
+        }]
+      },
+      {
+        speaker: 'Alcibiades', relatedFigures: ['Socrates', 'Silenus'],
+        text: 'At a drinking party, Alcibiades offered to praise Socrates in a way that sounded like a caricature: “he is exactly like the busts of Silenus.” The figures looked comical from outside, but opened up to reveal images of gods. Alcibiades said the same contrast held for Socrates.',
+        source: 'Plato, Symposium 215a–b and 216d–217a, translated by Benjamin Jowett. A speech by Alcibiades within the dialogue.',
+        url: 'https://classics.mit.edu/Plato/symposium.html#:~:text=he%20is%20exactly%20like%20the%20busts%20of%20Silenus',
+        passage: 'And now, my boys, I shall praise Socrates in a figure which will appear to him to be a caricature, and yet I speak, not to make fun of him, but only for the truth’s sake. I say, that he is exactly like the busts of Silenus, which are set up in the statuaries, shops, holding pipes and flutes in their mouths; and they are made to open in the middle, and have images of gods inside them.',
+        excerpt: true,
+        context: 'Alcibiades enters the party drunk and takes over the speechmaking to praise Socrates. Later in the speech he claims to have glimpsed the beauty of Socrates’s character behind the philosopher’s deliberately unassuming manner.',
+        laterReceptions: [{
+          author:'Desiderius Erasmus', period:'early-modern',
+          source:'The Praise of Folly, translated by John Wilson (1668; Oxford 1913 edition).',
+          url:'https://en.wikisource.org/wiki/The_Praise_of_Folly/The_Praise_of_Folly#:~:text=carry%20a%20double%20face',
+          passage:"For first 'tis evident that all Humane things, like Alcibiades's Sileni or rural Gods, carry a double face, but not the least alike; so that what at first sight seems to be death, if you view it narrowly may prove to be life; and so the contrary. What appears beautiful may chance to be deform'd; what wealthy, a very begger; what infamous, praise-worthy; what learned, a dunce; what lusty, feeble; what jocund, sad; what noble, base; what lucky, unfortunate; what friendly, an enemy; and what healthful, noisome. […] Who would not conceive a Prince a great Lord and abundant in every thing? But yet being so ill furnisht with the gifts of the mind, and ever thinking he shall never have enough, he's the poorest of all men.",
+          context:'The speaker is Folly herself. She applies the figurine comparison in both directions: an unimpressive exterior may conceal virtue, while a wealthy prince who cannot feel satisfied may be the poorest person of all.'
+        }]
+      },
+      {
+        speaker: 'Glaucon', relatedFigures: [],
+        text: 'Glaucon asks whether anyone would stay just if they could act without being caught. He tells of a shepherd in Lydia who discovers a ring that makes him invisible. The shepherd uses it to act undetected, kill the king, and take the throne.',
+        source: 'Plato, Republic 2.359c–360d, translated by Benjamin Jowett. A thought experiment told by Glaucon, not a historical account of Gyges.',
+        url: 'https://classics.mit.edu/Plato/republic.3.ii.html#:~:text=Gyges%20the%20ancestor%20of%20Croesus',
+        passage: 'When he turned the collet inwards he became invisible, when outwards he reappeared. […] Now suppose there were two such magic rings, and the just put on one of them and the unjust the other;',
+        excerpt: true,
+        context: 'Glaucon is making the strongest case he can against justice for its own sake, not declaring his own settled view. The shepherd’s story sets up a test: put the same power in the hands of a just and an unjust person and see whether either resists temptation.',
+        laterReceptions: [{
+          author:'Marcus Tullius Cicero', period:'ancient',
+          source:'On Duties 3.38–39, translated by Walter Miller.',
+          url:'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cicero/de_Officiis/3B%2A.html#38',
+          passage:'Now, suppose a wise man had just such a ring, he would not imagine that he was free to do wrongly any more than if he did not have it; for good men aim to secure not secrecy but the right.\n\nAnd yet on this point certain philosophers, who are not at all vicious but who are not very discerning, declare that the story related by Plato is fictitious and imaginary. As if he affirmed that it was actually true or even possible! But the force of the illustration of the ring is this: if nobody were to know or even to suspect the truth, when you do anything to gain riches or power or sovereignty or sensual gratification — if your act should be hidden for ever from the knowledge of gods and men, would you do it?',
+          context:'Cicero explicitly credits Plato for the story but gives a different answer. A decent person would refuse to do wrong even if detection were impossible. The point of the fiction is to isolate the motive, not to show that a magic ring could exist.'
+        }]
+      },
+      {
+        speaker: 'Xanthippus', relatedFigures: [],
+        text: 'When the Athenians evacuated their city, the dog of Xanthippus swam alongside its master’s ship to Salamis, then collapsed and died. Xanthippus gave it an honorable burial on the headland that came to be called Dog’s Mound.',
+        source: 'Plutarch, Life of Themistocles 10.6 and Life of Cato the Elder 5.4, translated by Bernadotte Perrin. The second passage specifies that Xanthippus gave the dog its burial.',
+        url: 'https://lexundria.com/plut_them/10/prr#:~:text=the%20dog%20of%20Xanthippus',
+        parallelSources: [{label:'English translation (burial in Cato the Elder)', url:'https://lexundria.com/plut_cat_ma/1.5.4/prr'}],
+        originals: [
+          {language:'Ancient Greek', url:'https://scaife.perseus.org/reader/urn%3Acts%3AgreekLit%3Atlg0007.tlg010.perseus-grc2%3A10.6/', scope:'Themistocles'},
+          {language:'Ancient Greek', url:'https://scaife.perseus.org/reader/urn%3Acts%3AgreekLit%3Atlg0007.tlg025.perseus-grc2%3A5.4/', scope:'Cato the Elder'}
+        ],
+        passage: '“They say that the spot which is pointed out to this day as ‘Dog’s Mound’ is his tomb.” In Life of Cato the Elder, Plutarch adds that Xanthippus gave the dog an “honourable burial.”',
+        excerpt: true,
+        context: 'In Themistocles, the story follows the evacuation of Athens as the Persians approached. In Cato the Elder, Plutarch recalls the burial while arguing that a person should not treat a faithful animal as disposable once its service is over.',
+        laterReceptions: [{
+          author:'Michel de Montaigne', period:'early-modern',
+          source:'Essays II.11, “On Cruelty,” translated by Charles Cotton, revised by W. Carew Hazlitt.',
+          url:'https://hyperessays.net/essays/on-cruelty/#:~:text=The%20ancient%20Xantippus',
+          passage:'The Egyptians buried wolves, bears, crocodiles, dogs, and cats in sacred places, embalmed their bodies, and put on mourning at their death.\n\nCimon gave an honorable sepulture to the mares with which he had three times gained the prize of the course at the Olympic Games. The ancient Xantippus caused his dog to be interred on an eminence near the sea, which has ever since retained the name, and Plutarch says, that he had a scruple about selling for a small profit to the slaughterer an ox that had been long in his service.',
+          context:'Montaigne ends his essay with a series of honors paid to animals. Xanthippus’s burial illustrates the gratitude owed for companionship, alongside examples of gratitude for work or service.'
+        }]
+      },
+      {
+        type: 'maxim', speaker: 'Horace', relatedFigures: ['Lollius'],
+        text: '“He has half the deed done, who has made a beginning.” Horace urges Lollius to stop putting off the work of living well: dare to be wise and begin.',
+        source: 'Horace, Epistles 1.2.37–43, translated by Christopher Smart, revised by Theodore Alois Buckley.',
+        url: 'https://en.wikisource.org/wiki/The_works_of_Horace/First_Book_of_Epistles#:~:text=He%20has%20half%20the%20deed%20done',
+        originals: [{language:'Latin', url:'https://www.thelatinlibrary.com/horace/epist1.shtml#:~:text=Dimidium%20facti'}],
+        passage: 'For why do you hasten to remove things that hurt your eyes, but if any thing gnaws your mind, defer the time of curing it from year to year? He has half the deed done, who has made a beginning. Boldly undertake the study of true wisdom: begin it forthwith. He who postpones the hour of living well, like the hind [in the fable], waits till [all the water in] the river be run off: whereas it flows, and will flow, ever rolling on.',
+        excerpt: true,
+        context: 'Horace advises the young Lollius to start forming good habits now. The person waiting for life to offer a perfect moment resembles someone waiting for a river to finish flowing before attempting to cross.',
+        laterReceptions: [{
+          author:'Immanuel Kant', period:'18th-century',
+          source:'“Beantwortung der Frage: Was ist Aufklärung?” (1784), opening paragraph; original German, Berlinische Monatsschrift.',
+          url:'https://de.wikisource.org/wiki/Beantwortung_der_Frage:_Was_ist_Aufkl%C3%A4rung%3F#:~:text=Sapere%20aude',
+          passage:'Aufklärung ist der Ausgang des Menschen aus seiner selbst verschuldeten Unmündigkeit. Unmündigkeit ist das Unvermögen, sich seines Verstandes ohne Leitung eines anderen zu bedienen. Selbstverschuldet ist diese Unmündigkeit, wenn die Ursache derselben nicht am Mangel des Verstandes, sondern der Entschließung und des Muthes liegt, sich seiner ohne Leitung eines andern zu bedienen. Sapere aude! Habe Muth dich deines eigenen Verstandes zu bedienen! ist also der Wahlspruch der Aufklärung.',
+          originalLanguage:'German', originalLanguageCode:'de',
+          translation:'Enlightenment is the human being’s emergence from self-incurred immaturity. Immaturity is the inability to use one’s understanding without guidance from someone else. It is self-incurred when its cause is not a lack of understanding but a lack of resolve and courage to use it without another’s guidance. Dare to know! Have the courage to use your own understanding! That is the motto of enlightenment.',
+          context:'Kant takes two words from Horace’s practical advice and makes them a motto for independent judgment. The obstacle, in his account, is often a lack of courage to think without a guardian rather than a lack of intellectual ability.'
+        }]
+      },
+      {
+        type: 'maxim', speaker: 'Protagoras', relatedFigures: [],
+        text: '“Man is the measure of all things.” Plato’s Socrates tests Protagoras’s claim with the example of a wind that feels cold to one person but not to another: is the wind cold in itself, or only cold to the person who feels it?',
+        source: 'Protagoras, fragment DK 80 B1, quoted and examined in Plato, Theaetetus 152a–b, translated by Benjamin Jowett.',
+        url: 'https://classics.mit.edu/Plato/theatu.html#:~:text=the%20opinion%20of%20Protagoras',
+        originals: [{language:'Ancient Greek', url:'https://scaife.perseus.org/reader/urn%3Acts%3AgreekLit%3Atlg0059.tlg006.perseus-grc2%3A152/'}],
+        passage: 'Man, he says, is the measure of all things, of the existence of things that are, and of the non-existence of things that are not',
+        excerpt: true,
+        context: 'Plato’s Socrates introduces the maxim when Theaetetus proposes that knowledge is perception. The example of the wind tests what it would mean for a judgment to be true relative to the person perceiving it.',
+        laterReceptions: [{
+          author:'G. W. F. Hegel', period:'19th-century',
+          source:'Lectures on the History of Philosophy, vol. I, “The Sophists: Protagoras,” translated by E. S. Haldane.',
+          url:'https://www.cyberlibrary.org/en/books/hegel-s-lectures-on-the-history-of-philosophy-volume-1-of-3-51635/chapters/10/#:~:text=Now%20Protagoras',
+          passage:'Now Protagoras’ assertion is in its real meaning a great truth, but at the same time it has a certain ambiguity, in that as man is the undetermined and many-sided, either he may in his individual particularity, as this contingent man, be the measure, or else self-conscious reason in man, man in his rational nature and his universal substantiality, is the absolute measure. […] The same statement is brought forward in Socrates and Plato, but with the further modification that here man, in that he is thinking and gives himself a universal content, is the measure.',
+          context:'Hegel distinguishes the particular person with particular impressions from the rational capacity people have in common. The distinction lets him read the maxim as a genuine discovery without equating truth with whatever happens to seem true to an individual.'
+        }]
+      },
+      {
+        type:'maxim', speaker:'Hippocrates', relatedFigures: [],
+        text:'“Life is short, and Art long; the crisis fleeting; experience perilous, and decision difficult.” The art in question is medicine: mastering it takes time, the chance to act passes quickly, and the right decision is hard to make.',
+        source:'Hippocrates, Aphorisms 1.1, translated by Francis Adams. Traditionally attributed to Hippocrates.',
+        url:'https://classics.mit.edu/Hippocrates/aphorisms.1.i.html#:~:text=Life%20is%20short',
+        originals:[{language:'Ancient Greek', url:'https://scaife.perseus.org/reader/urn%3Acts%3AgreekLit%3Atlg0627.tlg012.1st1K-grc1%3A1.1/'}],
+        passage:'Life is short, and Art long; the crisis fleeting; experience perilous, and decision difficult. The physician must not only be prepared to do what is right himself, but also to make the patient, the attendants, and externals cooperate.',
+        context:'The opening aphorism concerns the timing and judgment required in treating patients. Its second sentence widens the responsibility: the physician must also secure the cooperation of the patient, attendants, and circumstances.',
+        laterReceptions:[
+          {
+            author:'Seneca', period:'ancient',
+            source:'On the Shortness of Life 1.2–3; the original Latin.',
+            url:'https://www.thelatinlibrary.com/sen/sen.brevita.shtml#:~:text=Inde%20illa%20maximi%20medicorum',
+            passage:'Inde illa maximi medicorum exclamatio est: “uitam breuem esse, longam artem”.\n\n[…]\n\nNon exiguum temporis habemus, sed multum perdidimus.',
+            originalLanguage:'Latin', originalLanguageCode:'la',
+            translation:'Hence the cry of the greatest of physicians: “Life is short, art is long.”\n\n[…]\n\nIt is not that we have too little time, but that we have lost much of it.',
+            context:'Seneca quotes the physician’s aphorism as part of a list of complaints about the brevity of life. He then shifts the question from how many years nature gives us to how much of that time we waste.'
+          },
+          {
+            author:'Johann Wolfgang von Goethe', period:'19th-century',
+            source:'Faust I (1808), “Nacht,” lines 558–565. Original German.',
+            url:'https://de.wikisource.org/wiki/Faust_-_Der_Trag%C3%B6die_erster_Teil#:~:text=Ach%20Gott!%20die%20Kunst%20ist%20lang',
+            passage:'Ach Gott! die Kunst ist lang;\nUnd kurz ist unser Leben.\nMir wird, bey meinem kritischen Bestreben,\nDoch oft um Kopf und Busen bang’.\nWie schwer sind nicht die Mittel zu erwerben,\nDurch die man zu den Quellen steigt!\nUnd eh’ man nur den halben Weg erreicht,\nMuß wohl ein armer Teufel sterben.',
+            originalLanguage:'German', originalLanguageCode:'de',
+            translation:'Ah God, the art is long, and our life is short. In my scholarly efforts I often grow anxious in head and heart. How hard it is to acquire the means by which one reaches the sources! And before he is even halfway there, a poor devil is likely to die.',
+            context:'Goethe puts the old aphorism in Wagner’s mouth. For Wagner the difficulty is scholarly: a lifetime may not suffice even to reach the original sources. The change of speaker takes the maxim out of the clinic and into the study.'
+          }
+        ]
+      }
+    ];
+    for (const {context, ...entry} of classicalReceptionBatch) {
+      if (entry.type === 'maxim') { maxims.push(entry); maximContexts.push(context); }
+      else { chreiai.push(entry); chreiaContexts.push(context); }
+    }
+    for (const [name, profile] of Object.entries({
+      'Lucius Cinna':'The name Seneca gives to the Roman aristocrat accused of conspiring against Augustus. Seneca tells the story as an example of imperial clemency; its historical details are uncertain.',
+      Livia:'Wife and adviser of Augustus. Seneca presents her as the person who persuaded him to try a pardon after repeated punishments had failed to prevent plots.',
+      Polycrates:'Ruler of the island of Samos in the sixth century BCE. The Samian envoys in this story appealed to Sparta to help them against him.',
+      Alcibiades:'Athenian politician and general, and an associate of Socrates. In Plato’s Symposium, he interrupts a drinking party and offers a candid, admiring portrait of the philosopher.',
+      Glaucon:'Plato’s brother and a principal interlocutor in the Republic. He asks Socrates to show that justice is worth choosing even when injustice could go unpunished.',
+      Xanthippus:'Athenian general during the Persian Wars and father of Pericles. Plutarch places the story of his dog during the evacuation of Athens in 480 BCE.',
+      Horace:'Roman poet of the Augustan age (65–8 BCE). His verse epistles address friends and younger readers on habits, judgment, and the conduct of life.',
+      Lollius:'A young Roman addressed in two of Horace’s verse epistles. In this letter Horace uses Homer and a fable about waiting for a river to stop flowing to urge him to act now.',
+      Protagoras:'Fifth-century BCE Greek sophist from Abdera. Plato makes his “measure” doctrine a central test of the claim that knowledge is perception.',
+      Hippocrates:'Physician associated with the island of Cos. The collection attributed to him includes the Aphorisms; the authorship of individual works in the Hippocratic corpus is uncertain.'
+    })) { if (!figureProfiles[name]) figureProfiles[name] = profile; }
     const allItems = [...chreiai, ...maxims];
     function querySlug(value) { return value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 36); }
     function stableHash(value) { let hash = 2166136261; for (let index = 0; index < value.length; index++) hash = Math.imul(hash ^ value.charCodeAt(index), 16777619); return (hash >>> 0).toString(36); }
@@ -2682,6 +2862,7 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
       'Phocion':'049', 'Demetrius':'057', 'Aratus':'063'
     };
     function originalSourceLinks(entry) {
+      if (entry.originals) return entry.originals;
       const citation = entry.source;
       const link = (language, url, scope = '') => ({language, url, scope});
       const gr = (work, passage, version = 'perseus-grc2', scope = '') =>
@@ -2754,6 +2935,8 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
         if (fragment) return [gr('tlg0626.tlg002', fragment, '1st1K-grc1')];
       }
       if (author === 'Plato') {
+        if (title.startsWith('Symposium 215')) return [gr('tlg0059.tlg011','215-217')];
+        if (title.startsWith('Republic 2.359')) return [gr('tlg0059.tlg030','359-360')];
         const dialogues = {Apology:'002', Crito:'003', Phaedo:'004', Theaetetus:'006', Phaedrus:'012'};
         const name = title.split(' ')[0];
         const place = title.match(/\b(\d+)[a-e]/)?.[1];
@@ -2848,7 +3031,11 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     function sourceLinks(entry) {
       const originals = originalSourceLinks(entry);
       const onlineLink = (url, label) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)} ↗</a>`;
-      return [onlineLink(sourceUrl(entry), originals.length ? 'English translation' : 'Read the source context online'), ...originals.map(({url, language, scope}) => onlineLink(url, `Original ${language}${scope ? ` (${scope})` : ''}`))].join('<br>');
+      return [
+        onlineLink(sourceUrl(entry), originals.length ? 'English translation' : 'Read the source context online'),
+        ...(entry.parallelSources || []).map(({url, label}) => onlineLink(url, label)),
+        ...originals.map(({url, language, scope}) => onlineLink(url, `Original ${language}${scope ? ` (${scope})` : ''}`))
+      ].join('<br>');
     }
     function updateSource(c, hideSource = true, seen = new Set()) { const source = document.querySelector('#source'); const context = document.querySelector('#entry-context-container'); const sourceToggle = document.querySelector('#show-source'); const hintToggle = document.querySelector('#show-hint'); source.innerHTML = `<strong>Source:</strong> ${annotateGreekNames(c.source, seen)}<br><br><strong>${c.excerpt ? 'Source excerpt:' : 'Source passage:'}</strong> ${annotateGreekNames(c.passage, seen)}<br><span class="source-note">${c.excerpt ? 'A brief quotation from the linked work. Read the surrounding passage online; Show hint explains its context.' : 'The text above gives the full relevant source unit: the complete paragraph where the edition groups the anecdote as a paragraph, or the complete numbered aphorism where it stands alone.'}</span><br><br>${sourceLinks(c)}`; if (hideSource) { source.hidden = true; context.hidden = true; sourceToggle.textContent = 'Show source'; sourceToggle.setAttribute('aria-expanded', 'false'); hintToggle.textContent = 'Show hint'; hintToggle.setAttribute('aria-expanded', 'false'); } }
     function renderChreia(c, hideSource = true, syncUrl = false) { const seen = new Set(); paintChreia(c, seen); paintFigureContext(c); updateSource(c, hideSource, seen); updateLaterReception(c); currentEntry = c; if (syncUrl) syncSelectionUrl(); }
