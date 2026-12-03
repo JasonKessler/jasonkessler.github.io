@@ -861,6 +861,7 @@
     Object.assign(greekPronunciations, {Posidonius:'poh-see-DOH-nee-oss', Parmenio:'par-MEH-nee-awn', Anaxarchus:'ah-NAK-sar-khoss', Nicocreon:'nee-koh-KREH-awn'});
     Object.assign(greekPronunciations, {Parmenides:'par-meh-NEE-dehss', Anaximander:'ah-nak-SEE-man-dross'});
     Object.assign(greekPronunciations, {Neocles:'neh-oh-KLEHSS', Prodicus:'PROH-dee-koss'});
+    Object.assign(greekPronunciations, {Charondas:'khah-RON-dahss', Diocles:'dee-oh-KLEHSS', Prometheus:'proh-meh-THEH-oos', Hermes:'hehr-MEHSS'});
     const greekNamePattern = new RegExp(`(?<![A-Za-zÆæ])(${Object.keys(greekPronunciations).sort((a, b) => b.length - a.length).join('|')})(?![A-Za-zÆæ])`, 'g');
     const figureProfiles = {
       "Mucius Scaevola":"A legendary hero of Rome’s early Republic. During King Porsenna’s siege, Roman tradition says that his failed assassination, self-inflicted ordeal by fire, and warning about other Roman attackers helped turn the Etruscan king toward peace. His surname Scaevola means ‘Left-handed.’",
@@ -2222,6 +2223,113 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
   "Asclepius": "Greek god of healing, to whom a cock could be offered. Socrates’s final request in Plato’s Phaedo invokes a debt to him; later interpreters disagree about its precise meaning.",
   "Democritus": "Greek philosopher from Abdera, traditionally associated with atomism. Later moral literature contrasts his laughter at human folly with Heraclitus’s tears; this contrast is a literary tradition rather than a securely documented personal habit."
 })) { if (!figureProfiles[name]) figureProfiles[name] = profile; }
+    const receptionBatch = [
+      {
+        speaker: 'Socrates',
+        text: 'After someone kicked Socrates, a bystander was surprised that he took it calmly. Socrates answered, “Should I have taken the law of a donkey, supposing that he had kicked me?” In other words, would he sue a donkey for kicking him?',
+        source: 'Diogenes Laertius, Lives of Eminent Philosophers 2.21, translated by R. D. Hicks.',
+        url: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diogenes_Laertius/Lives_of_the_Eminent_Philosophers/2/Socrates%2A.html#21',
+        passage: '“Should I have taken the law of a donkey, supposing that he had kicked me?”',
+        excerpt: true,
+        context: 'Diogenes Laertius attributes the story to Demetrius. It follows his account of people physically attacking Socrates during arguments, and of Socrates enduring their abuse. The donkey comparison makes the assailant’s behavior a reason not to dignify the insult with a lawsuit.',
+        laterReceptions: [{
+          author: 'Arthur Schopenhauer', period: '19th-century',
+          source: 'Arthur Schopenhauer, The Wisdom of Life, chapter IV, §4, “Honor,” translated by T. Bailey Saunders.',
+          url: 'https://www.gutenberg.org/files/10741/10741-h/10741-h.htm#:~:text=if%20an%20ass%20happened%20to%20kick%20me',
+          passage: '“if an ass happened to kick me, I should resent it?”',
+          context: 'Schopenhauer is attacking the code of honor that treats an insult as a stain removable only by retaliation or a duel. He cites Socrates’s refusal to avenge a kick as an example of self-possession that the modern code would misread as disgrace.'
+        }]
+      },
+      {
+        speaker: 'Aristotle', relatedFigures: ['Alexander the Great'],
+        text: 'While campaigning in Asia, Alexander the Great complained that his former teacher Aristotle had published the advanced doctrines they had studied together. “But I had rather excel in my acquaintance with the best things than in my power.” Aristotle replied that the doctrines were “both published and not published”: the book was a set of reminders for trained readers, not a way for a beginner to learn the subject.',
+        source: 'Plutarch, Life of Alexander 7.4–5, translated by Bernadotte Perrin.',
+        url: 'https://lexundria.com/plut_alex/7/prr',
+        passage: '“But I had rather excel in my acquaintance with the best things than in my power.” […] “both published and not published”',
+        excerpt: true,
+        context: 'Plutarch introduces the reported exchange by describing Aristotle’s private teaching of Alexander at Mieza. The prince prized distinction in learning as well as command. Aristotle’s answer turns on the difference between making a text available and making its arguments intelligible to someone without the training.',
+        laterReceptions: [{
+          author: 'G. W. F. Hegel', period: '19th-century',
+          source: 'G. W. F. Hegel, Lectures on the History of Philosophy, vol. II, “Aristotle,” pp. 121–123, translated by E. S. Haldane and Frances H. Simson.',
+          url: 'https://www.gutenberg.org/cache/epub/51636/pg51636-images.html#:~:text=Alexander%E2%80%99s%20education%20utterly',
+          passage: '“To this Aristotle replied that, though published, they were really just as much unpublished as before.”',
+          context: 'Hegel cites the exchange to show that Aristotle gave Alexander serious philosophical instruction, not merely the usual education of a prince. He contrasts Aristotle’s aim of developing his pupil’s independent judgment with Plato’s attempt to realize a political ideal through Dionysius.'
+        }]
+      },
+      {
+        type: 'maxim', speaker: 'Epicurus',
+        text: 'It is not impious to reject the popular picture of the gods; what is impious is attributing to the gods the things people commonly believe about them.',
+        source: 'Epicurus, Letter to Menoeceus, in Diogenes Laertius 10.123–124. Internet Classics Archive, translation credited to R. D. Hicks.',
+        url: 'https://classics.mit.edu/Epicurus/menoec.html#:~:text=Not%20the%20person%20who%20denies',
+        passage: '“Not the person who denies the gods […] but he who affirms of the gods what the multitude believes about them is truly impious.”',
+        excerpt: true,
+        context: 'Epicurus has just described the divine as immortal and happy. He does not deny that gods exist; he rejects popular beliefs that make them agents of punishment and reward. The reversal fits the letter’s practical aim: to remove fears that interfere with a tranquil life.',
+        laterReceptions: [{
+          author: 'Karl Marx', period: '19th-century',
+          source: 'Karl Marx, The Difference Between the Democritean and Epicurean Philosophy of Nature, draft preface, March 1841 (German original).',
+          url: 'https://marxismo.school/archivo/marx-engels/originales/1841%20Differenz%20der%20demokritischen%20und%20epikureischen%20Naturphilosophie#:~:text=Gottlos%20aber%20ist%20nicht%20der',
+          passage: '“Gottlos aber ist nicht der, welcher mit den Göttern der Menge aufräumt”',
+          originalLanguage: 'German', originalLanguageCode: 'de',
+          translation: '“But it is not impious to do away with the gods of the multitude.”',
+          context: 'In the passage Marx quotes, Epicurus says that rejecting the crowd’s gods is not impiety; projecting the crowd’s beliefs onto the gods is. Marx has just objected to Plutarch putting philosophy on trial before religion. He takes up Epicurus’s reversal as a defense of philosophy’s right to reach its own conclusions.'
+        }]
+      },
+      {
+        speaker: 'Prometheus', relatedFigures: ['Hermes', 'Zeus'],
+        text: 'In the Greek tragedy Prometheus Bound, Zeus sends Hermes to demand that the captive Prometheus reveal which marriage will threaten Zeus’s rule. Prometheus refuses, and tells the messenger, “For your servitude, rest assured, I’d not barter my hard lot, not I.”',
+        source: 'Prometheus Bound, lines 944–975, traditionally attributed to Aeschylus, translated by Herbert Weir Smyth.',
+        url: 'https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0085.tlg003.perseus-eng2%3A907-1090/#:~:text=For%20your%20servitude',
+        passage: 'Prometheus: “For your servitude, rest assured, I’d not barter my hard lot, not I.”',
+        excerpt: true,
+        context: 'Prometheus is chained for defying Zeus. He knows of a marriage that could cost Zeus his throne, and Hermes comes to extract that knowledge. The prisoner claims an independence that the seemingly freer messenger lacks.',
+        laterReceptions: [{
+          author: 'Karl Marx', period: '19th-century',
+          source: 'Karl Marx, The Difference Between the Democritean and Epicurean Philosophy of Nature, draft preface, March 1841 (German original).',
+          url: 'https://marxismo.school/archivo/marx-engels/originales/1841%20Differenz%20der%20demokritischen%20und%20epikureischen%20Naturphilosophie#:~:text=Prometheus%20ist%20der%20vornehmste',
+          passage: '“Prometheus ist der vornehmste Heilige und Märtyrer im philosophischen Kalender.”',
+          originalLanguage: 'German', originalLanguageCode: 'de',
+          translation: '“Prometheus is the foremost saint and martyr in the philosophical calendar.”',
+          context: 'Marx calls Prometheus the foremost saint and martyr in philosophy’s calendar. He puts the refusal to trade suffering for service in philosophy’s own mouth: an unfavorable public position is preferable to obedience. Marx presents both lines of the exchange as Prometheus’s words; Smyth instead gives the comparison between serving the rock and serving Zeus to Hermes as a sarcastic reply.'
+        }]
+      },
+      {
+        speaker: 'Charondas', relatedFigures: ['Diocles', 'Zeus'],
+        text: 'The Greek lawgiver Charondas had banned weapons in the assembly. Returning from the countryside, he approached the assembly during an uproar and forgot he was still armed. A rival said, “You have annulled your own law.” Charondas replied, “Not so, by Zeus, I will uphold it,” and took his own life. Diodorus notes that other historians attributed the story to the Syracusan lawgiver Diocles.',
+        source: 'Diodorus Siculus, Library of History 12.19.1–2, translated by C. H. Oldfather.',
+        url: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/12A%2A.html#19',
+        passage: '“You have annulled your own law,” he replied, “Not so, by Zeus, I will uphold it,”',
+        excerpt: true,
+        context: 'The episode closes Diodorus’s account of legal reforms attributed to Charondas. A rule meant to keep weapons out of public deliberation becomes an accusation against the lawgiver himself. Diodorus records a rival attribution rather than treating the story as settled history.',
+        laterReceptions: [{
+          author: 'John Adams', period: '18th-century',
+          source: 'John Adams, A Defence of the Constitutions of Government of the United States of America, vol. I, Letter L, “Sybaris. Charondas” (1787).',
+          url: 'https://dev.oll.libertyfund.org/titles/adams-the-works-of-john-adams-vol-4/read#:~:text=He%20hastened%20to%20compose%20the%20tumult',
+          passage: '“He hastened to compose the tumult.” […] “the disorders incident to unbalanced parties.”',
+          context: 'Adams says Charondas came to calm the assembly, not out of curiosity, and speculates that factional turmoil drove him to despair. He uses the story to argue that severe rules cannot substitute for branches of government that check one another and make orderly reform possible.'
+        }]
+      }
+    ];
+    for (const {context, ...entry} of receptionBatch) {
+      if (entry.type === 'maxim') { maxims.push(entry); maximContexts.push(context); }
+      else { chreiai.push(entry); chreiaContexts.push(context); }
+    }
+    const epictetusOnJudgments = chreiai.find(entry => entry.speaker === 'Epictetus' && entry.text.includes('Men are disturbed not by things'));
+    if (epictetusOnJudgments) {
+      epictetusOnJudgments.laterReceptions = [...(epictetusOnJudgments.laterReceptions || []), {
+        author: 'Arthur Schopenhauer', period: '19th-century',
+        source: 'Arthur Schopenhauer, The Wisdom of Life, chapter II, “Personality, or What a Man Is,” translated by T. Bailey Saunders.',
+        url: 'https://www.gutenberg.org/files/10741/10741-h/10741-h.htm#:~:text=As%20Epictetus%20says',
+        passage: '“Men are not influenced by things, but by their thoughts about things.”',
+        context: 'Schopenhauer compares how the same circumstances affect us when we are healthy and when we are ill. He cites Epictetus to explain why external events do not determine happiness by themselves, and adds that our ability to experience them cheerfully depends heavily on bodily health.'
+      }];
+    }
+    for (const [name, profile] of Object.entries({
+      Charondas: 'Greek lawgiver from Catana in Sicily. Aristotle praises the precision of his laws; Diodorus ends his account of Charondas’s legislation with a story that was also told about a different lawgiver.',
+      Diocles: 'Syracusan lawgiver. Diodorus names him as the other possible subject of the story about a legislator who brought a weapon into his own assembly.',
+      Prometheus: 'Titan in Greek myth who helps mortals against Zeus’s wishes. In Prometheus Bound, his knowledge of a threat to Zeus’s rule gives him leverage even while he is chained.',
+      Hermes: 'Divine messenger in Greek myth. In Prometheus Bound he speaks for Zeus, demanding the secret that the captive Titan refuses to disclose.',
+      Zeus: 'Ruler of the Olympian gods. In Prometheus Bound he punishes Prometheus for helping mortals, but needs the captive’s knowledge of a threat to his rule.'
+    })) { if (!figureProfiles[name]) figureProfiles[name] = profile; }
     const allItems = [...chreiai, ...maxims];
     function querySlug(value) { return value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 36); }
     function stableHash(value) { let hash = 2166136261; for (let index = 0; index < value.length; index++) hash = Math.imul(hash ^ value.charCodeAt(index), 16777619); return (hash >>> 0).toString(36); }
