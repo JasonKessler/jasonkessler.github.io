@@ -62,6 +62,8 @@
     .later-reception-paraphrase { font-style:normal; }
     .later-reception-label { margin:12px 0 6px; font:700 .85rem/1.4 system-ui,sans-serif; color:var(--ink); }
     .source-note { display:block; margin-top:10px; color:var(--muted); font:italic .85rem/1.45 system-ui, sans-serif; }
+    .source-text { margin:.35rem 0 .85rem; color:var(--ink); white-space:pre-wrap; overflow-wrap:anywhere; }
+    .passage-highlight { color:#322405; background:#f8df99; padding:.03em .08em; border-radius:.16em; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
     .pronunciation { color:var(--accent); font:600 .78em/1.2 system-ui, sans-serif; white-space:nowrap; }
     .figure-context { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; margin-top:20px; }
     .figure-context > div { padding:16px 18px; border:1px solid var(--line); border-radius:6px; background:#fffaf0; }
@@ -2614,6 +2616,130 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
       Medea:'Princess of Colchis in Greek myth. In Ovid’s account she is torn between loyalty to her home and her desire to help Jason survive his ordeal and obtain the Golden Fleece.',
       Jason:'Leader of the Argonauts in Greek myth. He travels to Colchis for the Golden Fleece, where his predicament puts Medea’s loyalties in conflict.'
     })) { if (!figureProfiles[name]) figureProfiles[name] = profile; }
+    const proverbReceptionBatch = [
+      {
+        speaker:'Pyrrho of Elis', relatedFigures:[],
+        text:'During a storm at sea, Pyrrho saw that his fellow passengers were frightened. He pointed to a piglet calmly eating on the ship and said a wise person should stay just as untroubled.',
+        source:'Diogenes Laertius, Lives of Eminent Philosophers 9.68, reporting Posidonius. English translation for this page.',
+        url:'https://reader.humanitext.ai/en/read/urn%3Acts%3AgreekLit%3Atlg0004.tlg001.humanitext-grc2%3A9.11.66-9.11.70',
+        passage:'Posidonius also tells this story about Pyrrho. When his fellow passengers were distressed by a storm, Pyrrho stayed calm and heartened them by pointing to a piglet eating aboard the ship. He said that a wise person should remain just as untroubled.',
+        sourceFocus:'When his fellow passengers were distressed by a storm, Pyrrho stayed calm and heartened them by pointing to a piglet eating aboard the ship. He said that a wise person should remain just as untroubled.',
+        originalPassage:{language:'Ancient Greek', code:'grc', text:'Ποσειδώνιος δὲ καὶ τοιοῦτόν τι διέξεισι περὶ αὐτοῦ. τῶν γὰρ συμπλεόντων αὐτῷ ἐσκυθρωπακότων ὑπὸ χειμῶνος, αὐτὸς γαληνὸς ὢν ἀνέρρωσε τὴν ψυχήν, δείξας ἐν τῷ πλοίῳ χοιρίδιον ἐσθίον καὶ εἰπὼν ὡς χρὴ τὸν σοφὸν ἐν τοιαύτῃ καθεστάναι ἀταραξίᾳ.', focus:'δείξας ἐν τῷ πλοίῳ χοιρίδιον ἐσθίον καὶ εἰπὼν ὡς χρὴ τὸν σοφὸν ἐν τοιαύτῃ καθεστάναι ἀταραξίᾳ'},
+        context:'Pyrrho taught no doctrine in writing that survives. Diogenes Laertius attributes this story to Posidonius and places it near conflicting accounts of Pyrrho’s composure and his followers’ conduct. Here Pyrrho makes calm visible by pointing to an animal.',
+        laterReceptions:[{
+          author:'Michel de Montaigne',
+          source:'Essays II.12, “Apology for Raymond Sebond,” translated by Charles Cotton, ed. W. Carew Hazlitt.',
+          url:'https://www.gutenberg.org/cache/epub/3587/pg3587-images.html#:~:text=Pyrrho%20the%20philosopher%20being%20one%20day',
+          passage:'To what end serves the knowledge of things if it renders us more unmanly? if we thereby lose the tranquillity and repose we should enjoy without it?',
+          context:'After retelling the storm, Montaigne asks whether the reason humans boast of can leave them worse off than the pig. He then distinguishes fear of death from the harder objection of bodily pain.'
+        }]
+      },
+      {
+        speaker:'Apelles', relatedFigures:[],
+        text:'When a shoemaker pointed out a missing loop on a painted sandal, Apelles fixed it. The next day the shoemaker came back and criticized the leg. This time Apelles told him not to go beyond the sandal.',
+        source:'Pliny the Elder, Natural History 35.84–85. English translation for this page.',
+        url:'https://www.attalus.org/translate/pliny_hn35a.html#85',
+        originals:[{language:'Latin', url:'https://la.wikisource.org/wiki/Naturalis_Historia/Liber_XXXV#:~:text=ne%20supra%20crepidam'}],
+        passage:'Apelles used to stand behind paintings he had put on display and listen to what passersby found wrong with them. A shoemaker noticed that a painted sandal was short one loop. Apelles corrected it. Emboldened, the shoemaker returned the next day and criticized the leg. Apelles indignantly leaned out and warned him that a shoemaker should not judge above the sandal. The remark became proverbial.',
+        sourceFocus:'a shoemaker should not judge above the sandal',
+        originalPassage:{language:'Latin', code:'la', text:'feruntque reprehensum a sutore, quod in crepidis una pauciores intus fecisset ansas, eodem postero die superbo emendatione pristinae admonitionis cavillante circa crus, indignatum prospexisse denuntiantem, ne supra crepidam sutor iudicaret, quod et ipsum in proverbium abiit.', focus:'ne supra crepidam sutor iudicaret'},
+        context:'Pliny first explains that Apelles deliberately hid behind his paintings to hear candid criticism. The shoemaker is useful when he notices a real fault in his own trade. The joke depends on Apelles listening the first time.',
+        laterReceptions:[{
+          author:'Alexander Pushkin', period:'19th-century',
+          source:'“Сапожник” (“The Cobbler”), written 1829, published 1836. Closing lines; English translation for this page.',
+          url:'https://ru.wikisource.org/wiki/Сапожник_(Пушкин)',
+          passage:'Есть у меня приятель на примете:\nНе ведаю, в каком бы он предмете\nБыл знатоком, хоть строг он на словах,\nНо черт его несет судить о свете:\nПопробуй он судить о сапогах!',
+          originalLanguage:'Russian', originalLanguageCode:'ru',
+          translation:'I have a fellow in mind:\nI couldn’t say what he’s an expert on,\nthough he has plenty of harsh words.\nThe devil drives him to pass judgment on society;\nlet him try judging boots!',
+          context:'In the poem, the painter fixes the shoe, then stops the cobbler when he starts criticizing the figure’s face and bare breast. Pushkin ends by turning the rebuke on a critic whose severity has outstripped any expertise the poet can name.'
+        }]
+      },
+      {
+        speaker:'Gaius Marius', relatedFigures:['Sextilius'],
+        text:'After Marius fled Rome, the governor refused him refuge in Africa. Marius sent back one answer: “Tell him, then, that thou hast seen Caius Marius a fugitive, seated amid the ruins of Carthage.”',
+        source:'Plutarch, Life of Marius 40.3–4. English translation for this page, with Marius’s reply in Bernadotte Perrin’s wording.',
+        url:'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Marius%2A.html#40',
+        originals:[{language:'Ancient Greek', url:'https://scriptura.si/works/plutarch-marius/4/#:~:text=ταῦτα%20ἀκούσαντα%20τὸν%20Μάριον'}],
+        passage:'Sextilius, governor of Africa, sent an official to tell Marius that if he set foot in the province, he would be treated as an enemy of Rome. For a long while Marius said nothing. Asked what reply he would make, he groaned and said: “Tell him, then, that thou hast seen Caius Marius a fugitive, seated amid the ruins of Carthage.” Plutarch says Marius was comparing the city’s fate with his own reversal of fortune.',
+        sourceFocus:'Tell him, then, that thou hast seen Caius Marius a fugitive, seated amid the ruins of Carthage.',
+        originalPassage:{language:'Ancient Greek', code:'grc', text:'ταῦτα ἀκούσαντα τὸν Μάριον ὑπὸ λύπης καὶ βαρυθυμίας ἀπορία λόγων ἔσχε, καὶ πολὺν χρόνον ἡσυχίαν ἦγε δεινὸν εἰς τὸν ὑπηρέτην ἀποβλέπων, ἐρομένου δὲ ἐκείνου τί φράζει καὶ τί λέγει πρὸς τὸν στρατηγόν, ἀπεκρίνατο μέγα στενάξας, ἂγγελλε τοίνυν ὅτι Γάϊον Μάριον ἐν τοῖς Καρχηδόνος ἐρειπίοις φυγάδα καθεζόμενον εἶδες, οὐ κακῶς ἅμα τήν τε τῆς πόλεως ἐκείνης τύχην καὶ τὴν ἑαυτοῦ μεταβολὴν ἐν παραδείγματος λόγῳ θέμενος.', focus:'ἂγγελλε τοίνυν ὅτι Γάϊον Μάριον ἐν τοῖς Καρχηδόνος ἐρειπίοις φυγάδα καθεζόμενον εἶδες'},
+        context:'Marius, once one of Rome’s most celebrated commanders, was fleeing during his struggle with Sulla. Rather than plead with Sextilius, he sends him an image: a fallen Roman commander sitting among the remains of Rome’s fallen rival.',
+        laterReceptions:[{
+          author:'Letitia Elizabeth Landon', period:'19th-century',
+          source:'“Marius at the Ruins of Carthage,” The Keepsake for 1833, final stanza.',
+          url:'https://en.wikisource.org/wiki/Poems_of_Letitia_Elizabeth_Landon_(L._E._L.)_in_The_Keepsake,_1833/Marius_at_the_Ruins_of_Carthage',
+          passage:"He saw and felt wealth, glory, mind\nAre given but for a day;\nNo star but hath in time declined,\nNo power but pass'd away!\nHe witness'd how all things were vain,\nAnd then went forth to war again!",
+          context:'The poem surveys the ruins of what was once a rival to Rome, then makes Marius recognize the same instability in his own ambitions. The last line undercuts the lesson: seeing how power ends does not stop him pursuing it.'
+        }]
+      },
+      {
+        type:'maxim', speaker:'Caesar Augustus', relatedFigures:[],
+        text:'“Make haste slowly.” Augustus favored this Greek maxim and warned that haste and rashness were unbecoming in a commander.',
+        source:'Suetonius, Life of Augustus 25.4. English translation for this page.',
+        url:'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/suetonius/12Caesars/Augustus%2A.html#25',
+        originals:[{language:'Latin (with Greek maxims)', url:'https://penelope.uchicago.edu/Thayer/L/Roman/Texts/Suetonius/12Caesars/Augustus%2A.html#25'}],
+        passage:'He regarded haste and rashness as especially unbecoming in a seasoned commander. Thus these were among his frequent sayings: “Make haste slowly”; “A cautious general is better than a bold one”; and “What is done well is done quickly enough.”',
+        sourceFocus:'Make haste slowly',
+        originalPassage:{language:'Latin and Ancient Greek', code:'la', text:'Nihil autem minus perfecto duci quam festinationem temeritatemque convenire arbitrabatur. Crebro itaque illa iactabat: σπεῦδε βραδέως· ἀσφαλὴς γάρ ἐστ᾽ ἀμείνων ἢ θρασὺς στρατηλάτης, et “sat celeriter fieri quidquid fiat satis bene”.', focus:'σπεῦδε βραδέως'},
+        context:'Suetonius follows the favorite sayings with a warning about risking too much for too little. Augustus compared that gamble to fishing with a gold hook: losing the hook would cost more than any catch could repay.',
+        laterReceptions:[{
+          author:'Desiderius Erasmus', period:'early-modern',
+          source:'Adages II.i.1, “Festina lente,” §15, Otto Steinmayer’s Philological Museum edition.',
+          url:'https://philological.cal.bham.ac.uk/speude/trans.html#:~:text=Aldus%20has%20taken',
+          passage:'He has multiplied it and made it not only famous, but also most beloved by everyone everywhere in the world who understands and loves literature.',
+          context:'Erasmus discusses Augustus’s favorite maxim and reads the swift dolphin and restraining anchor as a visual version of it. The emblem became the printer Aldus Manutius’s mark. Erasmus sees in Aldus’s work the combination of tireless effort and patient care the maxim recommends.'
+        }]
+      },
+      {
+        type:'maxim', speaker:'Aristotle', relatedFigures:[],
+        text:'“One swallow does not make a summer.” Aristotle uses this proverb to explain why one good day or a brief good spell isn’t enough to show that someone has lived well.',
+        source:'Aristotle, Nicomachean Ethics I.7, 1098a18–20. English translation for this page.',
+        url:'https://classics.mit.edu/Aristotle/nicomachaen.1.i.html#:~:text=For%20one%20swallow',
+        originals:[{language:'Ancient Greek', url:'https://adfonteslibrary.org/work-aristotle-nicomachean-ethics#:~:text=χελιδὼν'}],
+        passage:'One swallow does not make a summer, nor does a single day. Likewise, a single day or a short time does not make someone blessed and happy.',
+        sourceFocus:'one swallow does not make a summer',
+        originalPassage:{language:'Ancient Greek', code:'grc', text:'μία γὰρ χελιδὼν ἔαρ οὐ ποιεῖ, οὐδὲ μία ἡμέρα· οὕτω δὲ οὐδὲ μακάριον καὶ εὐδαίμονα μία ἡμέρα οὐδ᾽ ὀλίγος χρόνος.', focus:'μία γὰρ χελιδὼν ἔαρ οὐ ποιεῖ'},
+        context:'Aristotle has argued that the human good is activity in accordance with virtue. Here he adds that it takes a complete life: one lucky interval is no more decisive than one early swallow.',
+        laterReceptions:[{
+          author:'Desiderius Erasmus', period:'early-modern',
+          source:'Adages I.vii.94, “Una hirundo non facit ver,” Collected Works of Erasmus, vol. 32.',
+          url:'https://www.scribd.com/document/475952885/Collected-Works-of-Erasmus-Volume-32-Desiderius-Erasmus-Adages-Ivi1-to-Ix100-University-of-Toronto-Press-1989#:~:text=Una%20hirundo%20non%20facit%20ver',
+          passage:'It can so easily happen that one swallow should appear early by mere chance.',
+          context:'Erasmus explicitly cites Aristotle but adds several applications. One good speech does not make a good speaker, and convergence among many arguments is better evidence than one argument alone. The first swallow could be a fluke.'
+        }]
+      },
+      {
+        type:'maxim', speaker:'Anonymous poet (quoted by Aulus Gellius)', relatedFigures:['Aulus Gellius','Peregrinus Proteus'],
+        text:'“Truth is the daughter of time.” Aulus Gellius gives the saying to an old poet whose name he cannot remember.',
+        source:'Aulus Gellius, Attic Nights XII.11.5–7. English translation for this page.',
+        url:'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Gellius/12%2A.html#11',
+        originals:[{language:'Latin (with Greek verse)', url:'https://la.wikisource.org/wiki/Noctes_Atticae/Liber_XII#:~:text=Veritatem%20Temporis%20filiam'}],
+        passage:'Peregrinus said that if people knew nothing could be hidden for long, they would do wrong less readily and with more shame. He quoted Sophocles: hide nothing, for time sees everything, hears everything, and brings everything to light. Another old poet, whose name I cannot now recall, said that truth was the daughter of time.',
+        sourceFocus:'truth was the daughter of time',
+        originalPassage:{language:'Latin', code:'la', text:'Alius quidam veterum poetarum, cuius nomen mihi nunc memoriae non est, Veritatem Temporis filiam esse dixit.', focus:'Veritatem Temporis filiam esse'},
+        context:'Gellius recalls the philosopher Peregrinus arguing that a wise person does right even when no one is watching. For people who act well only for fear of discovery, the proverb is a warning: concealment does not last.',
+        laterReceptions:[{
+          author:'Francis Bacon', period:'early-modern',
+          source:'Novum Organum I.84, translated by Joseph Devey.',
+          url:'https://biblioteca.scriptorium.ro/bacon/novum_organum/aphorisms_book_i?view=text#:~:text=For%20truth%20is%20rightly%20named',
+          passage:'For truth is rightly named the daughter of time, not of authority.',
+          context:'Bacon gives the proverb a new application, contrasting time with authority. Ancient authors lived in a world younger in accumulated experience. Later investigators can know more by observing and experimenting rather than merely deferring to their predecessors. The parallel does not establish that Bacon took the proverb directly from Gellius.'
+        }]
+      }
+    ];
+    for (const {context, ...entry} of proverbReceptionBatch) {
+      if (entry.type === 'maxim') { maxims.push(entry); maximContexts.push(context); }
+      else { chreiai.push(entry); chreiaContexts.push(context); }
+    }
+    Object.assign(figureProfiles, {
+      'Pyrrho of Elis':'Greek philosopher associated with the skeptical tradition. He left no surviving writings; anecdotes about his conduct, such as the storm story, became one way later authors explained his ideal of calm.',
+      Apelles:'Fourth-century BCE Greek painter associated with Alexander the Great. Pliny portrays him as eager to hear honest criticism but confident about where his own expertise began.',
+      'Gaius Marius':'Roman general and seven-time consul. Driven into flight during his rivalry with Sulla, he found himself denied refuge in a province where he had once won military glory.',
+      Sextilius:'Roman governor of Africa when the fugitive Marius arrived. Plutarch says he had no personal quarrel with Marius but refused him entry under the Senate’s decrees.',
+      'Anonymous poet (quoted by Aulus Gellius)':'The author of the saying is unknown. Gellius reports it after a quotation from Sophocles but explicitly credits it to a different poet.',
+      'Aulus Gellius':'Second-century CE Roman author and collector of literary and historical curiosities. His Attic Nights preserves the saying alongside his own recollection of hearing Peregrinus.',
+      'Peregrinus Proteus':'Second-century CE philosopher associated with the Cynics. Gellius remembered him as a serious teacher who urged listeners to do what was right even if wrongdoing could go undetected.'
+    });
     const allItems = [...chreiai, ...maxims];
     function querySlug(value) { return value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 36); }
     function stableHash(value) { let hash = 2166136261; for (let index = 0; index < value.length; index++) hash = Math.imul(hash ^ value.charCodeAt(index), 16777619); return (hash >>> 0).toString(36); }
@@ -3132,8 +3258,45 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
       button.hidden = false;
       button.textContent = receptionButtonLabel(c);
     }
-    function sourceLinks(entry) {
-      const originals = originalSourceLinks(entry);
+    // Match whole words while preserving the printed punctuation, spacing, and line breaks.
+    function passageWords(text) {
+      return Array.from(text.matchAll(/[\p{L}\p{N}\p{M}]+/gu), ({0:word, index}) => ({
+        word:word.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase(), start:index, end:index + word.length
+      }));
+    }
+    function passageHighlights(passage, phrases) {
+      const words = passageWords(passage), spans = [];
+      for (const phrase of phrases) {
+        const match = passageWords(phrase);
+        if (!match.length) continue;
+        const index = words.findIndex((_, start) => match.every(({word}, offset) => words[start + offset]?.word === word));
+        if (index >= 0) spans.push([words[index].start, words[index + match.length - 1].end]);
+      }
+      return spans.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+    }
+    function markedPassage(passage, spans, format = escapeHtml) {
+      let html = '', cursor = 0;
+      for (const [start, end] of spans) {
+        if (start < cursor) continue;
+        html += format(passage.slice(cursor, start)) + '<mark class="passage-highlight">' +
+          format(passage.slice(start, end)) + '</mark>';
+        cursor = end;
+      }
+      return html + format(passage.slice(cursor));
+    }
+    function translationHighlights(entry) {
+      // Editorial overrides may include surrounding words necessary to read the quotation correctly.
+      const focus = entry.sourceFocus || (entry.text.startsWith('The chorus is the') ? entry.passage : '');
+      if (focus) return passageHighlights(entry.passage, [focus]);
+      const exact = passageHighlights(entry.passage, [entry.text]);
+      if (exact.length) return exact;
+      const quotes = Array.from(entry.text.matchAll(/“([^”]+)”|"([^"]+)"|‘([^’]+)’/g), match => match[1] || match[2] || match[3])
+        .filter(quote => passageWords(quote).length >= 3);
+      const quoted = passageHighlights(entry.passage, quotes);
+      // Action chreiai and paraphrases can correspond to the entire curated passage.
+      return quoted.length ? quoted : [[0, entry.passage.length]];
+    }
+    function sourceLinks(entry, originals = originalSourceLinks(entry)) {
       const onlineLink = (url, label) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)} ↗</a>`;
       return [
         onlineLink(sourceUrl(entry), originals.length ? 'English translation' : 'Read the source context online'),
@@ -3141,7 +3304,23 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
         ...originals.map(({url, language, scope}) => onlineLink(url, `Original ${language}${scope ? ` (${scope})` : ''}`))
       ].join('<br>');
     }
-    function updateSource(c, hideSource = true, seen = new Set()) { const source = document.querySelector('#source'); const context = document.querySelector('#entry-context-container'); const sourceToggle = document.querySelector('#show-source'); const hintToggle = document.querySelector('#show-hint'); source.innerHTML = `<strong>Source:</strong> ${annotateGreekNames(c.source, seen)}<br><br><strong>${c.excerpt ? 'Source excerpt:' : 'Source passage:'}</strong> ${annotateGreekNames(c.passage, seen)}<br><span class="source-note">${c.excerpt ? 'A brief quotation from the linked work. Read the surrounding passage online; Show hint explains its context.' : 'The text above gives the full relevant source unit: the complete paragraph where the edition groups the anecdote as a paragraph, or the complete numbered aphorism where it stands alone.'}</span><br><br>${sourceLinks(c)}`; if (hideSource) { source.hidden = true; context.hidden = true; sourceToggle.textContent = 'Show source'; sourceToggle.setAttribute('aria-expanded', 'false'); hintToggle.textContent = 'Show hint'; hintToggle.setAttribute('aria-expanded', 'false'); } }
+    function updateSource(c, hideSource = true, seen = new Set()) {
+      const source = document.querySelector('#source'), context = document.querySelector('#entry-context-container');
+      const sourceToggle = document.querySelector('#show-source'), hintToggle = document.querySelector('#show-hint');
+      const originals = originalSourceLinks(c), original = c.originalPassage;
+      const citation = annotateGreekNames(c.source, seen);
+      const english = originals.length ? markedPassage(c.passage, translationHighlights(c), text => annotateGreekNames(text, seen))
+        : annotateGreekNames(c.passage, seen);
+      const parallel = original ? `<strong>Original-language excerpt (${escapeHtml(original.language)}):</strong>
+        <blockquote class="source-text" lang="${escapeHtml(original.code)}">${markedPassage(original.text, passageHighlights(original.text, [original.focus]))}</blockquote>` : '';
+      const label = originals.length ? 'English translation:' : c.excerpt ? 'Source excerpt:' : 'Source passage:';
+      source.innerHTML = `<p><strong>Source:</strong> ${citation}</p>
+        <strong>${label}</strong>
+        <blockquote class="source-text" lang="en">${english}</blockquote>
+        ${parallel}<span class="source-note">${originals.length ? 'The highlight marks the relevant words or, for some anecdotes and paraphrases, the passage as a whole.' : 'Use the online source for the surrounding text.'}</span><br>
+        ${sourceLinks(c, originals)}`;
+      if (hideSource) { source.hidden = true; context.hidden = true; sourceToggle.textContent = 'Show source'; sourceToggle.setAttribute('aria-expanded', 'false'); hintToggle.textContent = 'Show hint'; hintToggle.setAttribute('aria-expanded', 'false'); }
+    }
     function renderChreia(c, hideSource = true, syncUrl = false) { const seen = new Set(); paintChreia(c, seen); paintFigureContext(c); updateSource(c, hideSource, seen); updateLaterReception(c); currentEntry = c; if (syncUrl) syncSelectionUrl(); }
     function render(c, s, hideSource = true) { renderChreia(c, hideSource); renderTask(s); syncSelectionUrl(); }
     function setSpinControlsDisabled(disabled) { ['#another', '#spin-chreia'].forEach(selector => { document.querySelector(selector).disabled = disabled || !activeItems().length; }); document.querySelector('#spin-task').disabled = disabled; document.querySelector('#source-picker-fields').disabled = disabled; document.querySelector('#period-picker-fields').disabled = disabled; document.querySelectorAll('[data-filter]').forEach(button => button.disabled = disabled); }
