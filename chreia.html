@@ -41,7 +41,7 @@
     #speaker { margin:0 0 7px; font-size:1.1rem; font-weight:700; }
     blockquote { margin:0; font-size:clamp(1.03rem, 2.5vw, 1.25rem); line-height:1.45; font-style:italic; }
     h2 { margin:5px 0 8px; font-size:1.5rem; font-weight:400; }
-    #instruction, #source, #entry-context-container, #later-reception { font:1rem/1.5 system-ui, sans-serif; }
+    #instruction, #source, #later-reception { font:1rem/1.5 system-ui, sans-serif; }
     #instruction { margin:0; max-width:70ch; }
     .exercise-heading { display:flex; align-items:baseline; gap:.55rem; white-space:nowrap; }
     .exercise-heading #step-name { margin:5px 0 8px; font-size:clamp(1.08rem, 4.4vw, 1.5rem); }
@@ -52,7 +52,7 @@
     .example-arrow { display:grid; place-items:center; color:var(--accent); font:1.25rem/1 Georgia, "Times New Roman", serif; }
     .example-source { display:block; margin-top:5px; color:var(--muted); font:.66rem/1.25 system-ui, sans-serif; }
     .example-source a { color:var(--accent); font-weight:700; }
-    #source, #entry-context-container, #later-reception { margin:24px 0 0; padding:22px; border:1px solid var(--line); border-radius:6px; color:var(--muted); white-space:pre-line; }
+    #source, #later-reception { margin:24px 0 0; padding:22px; border:1px solid var(--line); border-radius:6px; color:var(--muted); white-space:pre-line; }
     #source a, #later-reception a { color:var(--accent); font-weight:700; }
     #later-reception h2 { margin:0 0 8px; color:var(--accent); font:700 .82rem/1.2 system-ui,sans-serif; letter-spacing:.07em; text-transform:uppercase; }
     .later-reception-item + .later-reception-item { margin-top:20px; padding-top:20px; border-top:1px solid var(--line); }
@@ -96,10 +96,9 @@
     </section>
     <section class="slot-window chreia-slot" data-reel-label="CHREIA REEL" aria-labelledby="speaker"><p id="speaker">Diogenes of Sinope</p><blockquote id="chreia">When he saw a child drinking from its hands, Diogenes threw away his cup, saying that the child had surpassed him in simplicity.</blockquote><div class="reel-actions"><button type="button" id="spin-chreia">Spin chreia</button></div></section>
     <section id="figure-context" class="figure-context" aria-label="About the figures or authors"><div><h2>About the figure</h2><p></p></div></section>
-    <p id="entry-context-container" aria-label="Hint or context" hidden><strong id="entry-context-label">AI Generated Hint/Context:</strong> <span id="entry-context"></span></p>
-    <p id="source" hidden></p>
+    <section id="source" aria-label="Source and context" hidden></section>
     <section id="later-reception" aria-label="Later thinkers’ passages" hidden><div id="later-reception-list"></div></section>
-    <div class="actions"><button type="button" id="show-hint" aria-expanded="false">Show hint</button><button type="button" id="show-source" aria-expanded="false">Show source</button><button type="button" id="show-reception" aria-expanded="false" hidden>Show later passage</button></div>
+    <div class="actions"><button type="button" id="show-source" aria-controls="source" aria-expanded="false">Source/Context</button><button type="button" id="show-reception" aria-expanded="false" hidden>Show later passage</button></div>
     <footer>A rhetorical exercise based on the classical progymnasmata. The exercise sequence follows the chreia elaboration (<em>exergasia</em>) described in <em>Preliminary Exercises Attributed to Hermogenes</em>; see also <a href="https://www.mdpi.com/2077-1444/16/12/1574" target="_blank" rel="noopener noreferrer">Eriksson, “John Cassian, Rhetoric and Education”</a>. Use the display filter to select chreiai, directly quoted maxims, or entries with documented later reception; each entry includes its full relevant source context and a link to the online text. Pronunciation labels use readable reconstructed Classical Greek-style spellings: <em>kh</em>, <em>th</em>, and <em>ph</em> are breathed consonants; <em>ü</em> is like the vowel in German <em>über</em>.</footer>
   </main>
   <script>
@@ -2866,6 +2865,105 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
       Aristobulus:'A companion of Alexander who wrote an account of his campaigns. Plutarch cites him for a version of the Gordian knot story that does not involve cutting it.',
       Simmias:'A Theban associate of Socrates and one of the principal speakers in Plato’s Phaedo. He questions Socrates about the nature and fate of the soul.'
     })) { if (!figureProfiles[name]) figureProfiles[name] = bio; }
+    const classicalRereadings = [
+      {
+        speaker:'Marcus Junius Brutus', relatedFigures:['Gaius Cassius Longinus','Lucius Pella'],
+        text:'When Brutus punished a Roman officer for stealing public money, Cassius complained that he was being too strict. Brutus told him to remember why they had turned against Caesar: not because Caesar stole from everyone himself, but because he let his friends do it. It would have been better to put up with Caesar’s friends than to let their own get away with the same thing.',
+        source:'Plutarch, Life of Brutus 35.1–6. English translation for this page.',
+        url:'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Brutus%2A.html#35',
+        originals:[{language:'Ancient Greek',url:'https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0007.tlg061.perseus-grc2:35/'}],
+        passage:'Brutus convicted Lucius Pella of stealing public funds. Cassius, who had let two friends go after privately reprimanding them for the same offense, said Brutus was being too strict. Brutus told him to remember the Ides of March: they had killed Caesar not because he plundered everyone himself, but because he gave others the power to do it. If they were going to overlook injustice, Brutus said, it would have been better to put up with Caesar’s friends than to watch their own do wrong.',
+        originalPassage:{code:'grc',text:'ὅθεν ᾐτιᾶτο τὸν Βροῦτον ὡς ἄγαν ὄντα νόμιμον καὶ δίκαιον ἐν καιρῷ πολιτείας δεομένῳ καὶ φιλανθρωπίας. ὁ δὲ τῶν εἰδῶν τῶν Μαρτίων ἐκέλευεν αὐτὸν μνημονεύειν ἐκείνων, ἐν αἷς Καίσαρα ἔκτειναν, οὐκ αὐτὸν ἄγοντα καὶ φέροντα πάντας ἀνθρώπους, ἀλλʼ ἑτέρων δύναμιν ὄντα ταῦτα πρασσόντων· ὡς, εἴτις ἔστι πρόφασις καλὴ μεθʼ ἧς ἀμελεῖται τὸ δίκαιον, ἄμεινον ἦν τοὺς Καίσαρος φίλους ὑπομένειν ἢ τοὺς ἑαυτῶν περιορᾶν ἀδικοῦντας.',focus:'ἄμεινον ἦν τοὺς Καίσαρος φίλους ὑπομένειν ἢ τοὺς ἑαυτῶν περιορᾶν ἀδικοῦντας.'},
+        context:'After Caesar’s death, Brutus and Cassius need to keep their alliance together. Cassius treats leniency toward their own men as politically useful. Brutus argues that protecting friendly offenders would reproduce the very abuse they claimed to oppose.',
+        laterReceptions:[{
+          author:'William Shakespeare',period:'early-modern',source:'Julius Caesar 4.3, Brutus and Cassius at Sardis.',
+          url:'https://www.folger.edu/explore/shakespeares-works/julius-caesar/read/4/3/#:~:text=Did%20not%20great%20Julius',
+          passage:'Remember March; the ides of March remember.\nDid not great Julius bleed for justice’ sake?',
+          context:'Shakespeare makes the quarrel personal: Brutus accuses Cassius himself of selling offices. By invoking the Ides of March, he puts their stated justification for killing Caesar up against their conduct now.'
+        }]
+      },
+      {
+        speaker:'Timon of Athens',relatedFigures:['Alcibiades','Apemantus'],
+        text:'Timon shunned almost everyone, but he greeted the young Alcibiades with kisses. When Apemantus asked why, Timon said he loved the young man because he knew how much trouble he would bring Athens.',
+        source:'Plutarch, Life of Antony 70.1. English translation for this page.',
+        url:'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Antony%2A.html#70',
+        originals:[{language:'Ancient Greek',url:'https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0007.tlg058.perseus-grc2:70.1/'}],
+        passage:'Though he avoided and repelled all company, Timon welcomed the young and bold Alcibiades and kissed him eagerly. Apemantus was surprised and asked the reason. Timon said he loved the young man because he knew he would bring many troubles upon the Athenians.',
+        originalPassage:{code:'grc',text:'ἐκκλίνων δὲ καὶ διωθούμενος ἅπασαν ἔντευξιν, Ἀλκιβιάδην, νέον ὄντα καὶ θρασύν, ἠσπάζετο καὶ κατεφίλει προθύμως. Ἀπημάντου δὲ θαυμάσαντος καὶ πυθομένου τὴν αἰτίαν, φιλεῖν ἔφη τὸν νεανίσκον εἰδὼς ὅτι πολλῶν Ἀθηναίοις κακῶν αἴτιος ἔσοιτο.',focus:'φιλεῖν ἔφη τὸν νεανίσκον εἰδὼς ὅτι πολλῶν Ἀθηναίοις κακῶν αἴτιος ἔσοιτο.'},
+        context:'Plutarch pauses his account of Antony to explain why Antony, feeling betrayed by his friends, compared himself to Timon. Timon’s unexpected affection for Alcibiades turns out to be another expression of his hostility to Athens.',
+        laterReceptions:[{
+          author:'William Shakespeare',period:'early-modern',source:'Timon of Athens 4.3, the encounter with Alcibiades.',
+          url:'https://www.folger.edu/explore/shakespeares-works/timon-of-athens/read/#:~:text=Make%20large%20confusion',
+          passage:'Hast thou gold yet? I’ll take the gold thou givest me,\nNot all thy counsel.',
+          context:'In the play, Timon offers Alcibiades gold for his soldiers and urges him to bring ruin on Athens. Alcibiades accepts the money but refuses to endorse everything Timon urges him to do.'
+        }]
+      },
+      {
+        speaker:'Xerxes I',relatedFigures:[],
+        text:'When a storm wrecked his bridges across the Hellespont, Xerxes ordered the water whipped and had shackles thrown into it. He told the men carrying out the punishment to say that the water had wronged its master, though he had done it no wrong.',
+        source:'Herodotus, Histories 7.34–35. English translation for this page.',
+        url:'https://lexundria.com/hdt/7.35/mcly',
+        originals:[{language:'Ancient Greek',url:'https://folio2.furman.edu/dramaturg/Herodotus/pages/chunk_779.html'}],
+        passage:'A storm broke up the bridges that Xerxes’ men had built across the Hellespont. Enraged, the king ordered the water whipped and shackles thrown into it. As they struck it, the men were to say: “Bitter water, your master lays this penalty on you because you wronged him though he did you no wrong. King Xerxes will cross you whether you wish it or not.”',
+        originalPassage:{code:'grc',text:'ἐνετέλλετο δὲ ὦν ῥαπίζοντας λέγειν βάρβαρά τε καὶ ἀτάσθαλα· ὦ πικρὸν ὕδωρ, δεσπότης τοι δίκην ἐπιτιθεῖ τήνδε, ὅτι μιν ἠδίκησας οὐδὲν πρὸς ἐκείνου ἄδικον παθόν. καὶ βασιλεὺς μὲν Ξέρξης διαβήσεταί σε, ἤν τε σύ γε βούλῃ ἤν τε μή·',focus:'ὦ πικρὸν ὕδωρ, δεσπότης τοι δίκην ἐπιτιθεῖ τήνδε, ὅτι μιν ἠδίκησας οὐδὲν πρὸς ἐκείνου ἄδικον παθόν.'},
+        context:'The bridges were meant to carry Xerxes’ army from Asia into Europe. Herodotus gives the rebuke in words spoken on the king’s orders, treating the water as if it were a subject capable of disobedience.',
+        laterReceptions:[{
+          author:'Michel de Montaigne',period:'early-modern',source:'Essays I.4, “How the Soul Discharges Its Passions on False Objects,” in the Gournay text. English translation for this page.',
+          url:'https://forage.com/montaigne/essays/1-4-how-the-soul-discharges-its-passions/#:~:text=Xerxes%20whipped%20the%20sea',
+          passage:'Xerxes foita la mer, et escriuit vn cartel de deffi au mont Athos',
+          translation:'Xerxes whipped the sea and wrote a letter challenging Mount Athos.',
+          originalLanguage:'French',originalLanguageCode:'fr',
+          context:'Montaigne places Xerxes next to gamblers who chew their cards after losing. An emperor’s outrage and a gambler’s frustration follow the same pattern: if they cannot get back at what actually caused the loss, they find a substitute.'
+        }]
+      },
+      {
+        type:'maxim',speaker:'Cicero',relatedFigures:[],
+        text:'“The strictest law can be the greatest injustice.” Cicero illustrates the proverb with a commander who agreed to a thirty-day truce, then raided at night on the pretext that the agreement mentioned days, not nights.',
+        source:'Cicero, On Duties I.33. English translation for this page.',
+        url:'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cicero/de_Officiis/1B%2A.html#:~:text=More%20law%2C%20less%20justice',
+        originals:[{language:'Latin',url:'https://www.thelatinlibrary.com/cicero/off1.shtml#:~:text=summum%20ius%20summa%20iniuria'}],
+        passage:'Injustice also often arises from quibbling and a clever but malicious reading of the law. Hence the familiar proverb, “The strictest law can be the greatest injustice.” A man agreed to a thirty-day truce with the enemy, then plundered their fields at night on the grounds that the truce covered days, not nights.',
+        originalPassage:{code:'la',text:'Existunt etiam saepe iniuriae calumnia quadam et nimis callida sed malitiosa iuris interpretatione. Ex quo illud “summum ius summa iniuria” factum est iam tritum sermone proverbium. Quo in genere etiam in re publica multa peccantur, ut ille, qui, cum triginta dierum essent cum hoste indutiae factae, noctu populabatur agros, quod dierum essent pactae, non noctium indutiae.',focus:'summum ius summa iniuria'},
+        context:'Cicero calls this a proverb already worn smooth by use, not a phrase he coined. His target is a reading that appears to keep an agreement while deliberately defeating its purpose.',
+        laterReceptions:[{
+          author:'Desiderius Erasmus',period:'early-modern',source:'Adages I.x.25, “Summum ius, summa iniuria.” English translation for this page.',
+          url:'https://bildgrid.org/adagia/pages/adagia1000.html#:~:text=Extreme%20right%20is%20extreme%20wrong',
+          passage:'Tum maxime disceditur ab aequitate, cum maxime superstitiose haeretur legum literis.',
+          translation:'We depart furthest from fairness when we cling most scrupulously to the letter of the laws.',
+          originalLanguage:'Latin',originalLanguageCode:'la',
+          context:'Erasmus quotes Cicero and distinguishes the wording of a law from what its author meant it to do. He compares the words to an outer skin: necessary to the law, but not the whole of it.'
+        }]
+      },
+      {
+        type:'maxim',speaker:'The Cumaean Sibyl',relatedFigures:['Aeneas','Virgil'],
+        text:'“The descent is easy; the hard part is coming back.” When Aeneas asks to visit his dead father, the Sibyl tells him that the door to the underworld stands open day and night. The work is retracing his steps and returning to daylight.',
+        source:'Virgil, Aeneid 6.126–129. English translation for this page.',
+        url:'https://www.gutenberg.org/files/228/228-h/228-h.htm#:~:text=Smooth%20the%20descent',
+        originals:[{language:'Latin',url:'https://dcc.dickinson.edu/es/vergil-aeneid/vergil-aeneid-vi-124-155'}],
+        passage:'“Trojan son of Anchises, the descent to Avernus is easy. The gate of dark Dis stands open night and day. But to retrace your steps and escape to the air above: that is the task, that is the labor.”',
+        originalPassage:{code:'la',text:'Trōs Anchīsiadē, facilis dēscēnsus Avernō:\nnoctēs atque diēs patet ātrī iānua Dītis;\nsed revocāre gradum superāsque ēvādere ad aurās,\nhoc opus, hic labor est.',focus:'facilis dēscēnsus Avernō:\nnoctēs atque diēs patet ātrī iānua Dītis;\nsed revocāre gradum superāsque ēvādere ad aurās,\nhoc opus, hic labor est.'},
+        context:'Aeneas asks the Sibyl to guide him to his father Anchises in the underworld. She tells him that getting in is not the achievement; returning alive is what very few have managed.',
+        laterReceptions:[{
+          author:'Samuel Johnson',period:'18th-century',source:'The Rambler No. 16, “The Dangers and Miseries of a Literary Eminence.”',
+          url:'https://www.johnsonessays.com/the-rambler/no-16-the-dangers-and-miseries-of-a-literary-eminence/#:~:text=printing%2Dhouse%20may%20properly',
+          passage:'the printing-house may properly be compared to the infernal regions, for the facility of its entrance, and the difficulty with which authors return from it',
+          context:'Johnson quotes Virgil as the motto for a comic letter from a vain author. The author finds publishing easy, but cannot return to anonymity once his pamphlet is out. He claims his new fame is a torment while savoring every compliment.'
+        }]
+      }
+    ];
+    for (const {context, ...entry} of classicalRereadings) {
+      if (entry.type === 'maxim') { maxims.push(entry); maximContexts.push(context); }
+      else { chreiai.push(entry); chreiaContexts.push(context); }
+    }
+    for (const [name, bio] of Object.entries({
+      'Lucius Pella':'Roman former praetor whom Brutus convicted of embezzlement at Sardis. His case brought Brutus and Cassius’s different attitudes toward their own allies into the open.',
+      'Timon of Athens':'Athenian figure remembered for his hatred of human company. Plutarch brings him into the Life of Antony because Antony said that betrayal had made him a second Timon.',
+      Apemantus:'An associate of Timon in Plutarch’s story. He sometimes imitated Timon’s solitary habits, which made him one of the few people Timon would admit into his company.',
+      'Xerxes I':'Persian king who led the invasion of Greece in 480 BCE. The bridges over the Hellespont were intended to carry his forces from Asia into Europe.',
+      'The Cumaean Sibyl':'Prophetess at Cumae in Virgil’s Aeneid. She tells Aeneas what the journey to the underworld entails and leads him there.',
+      Aeneas:'Trojan survivor and hero of Virgil’s Aeneid. He seeks his father Anchises in the underworld before continuing his journey in Italy.',
+      Virgil:'Roman poet of the Augustan age. His Aeneid follows Aeneas from the fall of Troy toward the beginnings of Rome.'
+    })) { if (!figureProfiles[name]) figureProfiles[name] = bio; }
     // Original-language source units, keyed independently of the English translation.
     // Transcriptions follow the linked editions or parallel public-domain editions.
     const sourceOriginalPassages = {
@@ -3525,12 +3623,12 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
         document.querySelector('#chreia').textContent = 'Select a source or reception period, choose All periods, or change the display filter.';
         document.querySelector('.chreia-slot').dataset.reelLabel = 'CHREIA / MAXIM REEL';
         document.querySelector('#figure-context').innerHTML = '';
-        ['#source', '#entry-context-container', '#later-reception'].forEach(selector => document.querySelector(selector).hidden = true);
+        ['#source', '#later-reception'].forEach(selector => document.querySelector(selector).hidden = true);
         document.querySelector('#show-reception').hidden = true;
         document.querySelector('#show-reception').setAttribute('aria-expanded', 'false');
-        ['source', 'hint'].forEach(name => { const button = document.querySelector(`#show-${name}`); button.textContent = `Show ${name}`; button.setAttribute('aria-expanded', 'false'); });
+        document.querySelector('#show-source').setAttribute('aria-expanded', 'false');
       }
-      ['#show-source', '#show-hint'].forEach(selector => document.querySelector(selector).disabled = !items.length);
+      document.querySelector('#show-source').disabled = !items.length;
       updateSourceSelectionStatus(); setSpinControlsDisabled(false);
     }
     function initializeSourcePicker() {
@@ -3746,7 +3844,7 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     function canonicalFigureName(name) { return figureAliases[name] || name; }
     function namedFigures(c) { if (c.relatedFigures) return c.relatedFigures; const primary = canonicalFigureName(c.speaker), names = new Set(); const candidates = Object.entries({...Object.fromEntries(Object.keys(figureProfiles).map(name => [name, name])), ...figureAliases}); for (const [mention, canonical] of candidates) { if (canonical !== primary && new RegExp(`(^|[^A-Za-z])${escapeRegExp(mention)}(?=$|[^A-Za-z])`).test(c.text)) names.add(canonical); } return [...names]; }
     function figureCard(heading, name) { return `<div><h2>${escapeHtml(heading)}</h2><p><strong>${escapeHtml(name)}</strong> — ${escapeHtml(figureProfiles[name] || 'A figure identified in the source tradition for this entry.')}</p></div>`; }
-    function paintFigureContext(c) { const isMaxim = c.type === 'maxim', primary = canonicalFigureName(c.speaker), related = namedFigures(c); document.querySelector('#figure-context').innerHTML = [figureCard(`About ${isMaxim ? 'the author' : 'the figure'}`, primary), ...related.map(name => figureCard(isMaxim ? 'Also mentioned' : 'Also in this chreia', name))].join(''); document.querySelector('#entry-context-label').textContent = `${c.hintLabel || 'AI Generated Hint/Context'}:`; document.querySelector('#entry-context').innerHTML = `${escapeHtml(entryContext(c))}${c.hintUrl ? ` <a href="${c.hintUrl}" target="_blank" rel="noopener noreferrer">Read Nietzsche’s passage online ↗</a>` : ''}`; }
+    function paintFigureContext(c) { const isMaxim = c.type === 'maxim', primary = canonicalFigureName(c.speaker), related = namedFigures(c); document.querySelector('#figure-context').innerHTML = [figureCard(`About ${isMaxim ? 'the author' : 'the figure'}`, primary), ...related.map(name => figureCard(isMaxim ? 'Also mentioned' : 'Also in this chreia', name))].join(''); }
     function paintChreia(c, seen = new Set()) { document.querySelector('#speaker').innerHTML = annotateGreekNames(c.speaker, seen); document.querySelector('#chreia').innerHTML = annotateGreekNames(c.text, seen); const isMaxim = c.type === 'maxim'; document.querySelector('.chreia-slot').dataset.reelLabel = isMaxim ? 'MAXIM REEL' : 'CHREIA REEL'; document.querySelector('#spin-chreia').textContent = isMaxim ? 'Spin maxim' : 'Spin chreia'; }
     function receptionButtonLabel(c, action = 'Show') { const receptions = visibleReceptionsFor(c); if (receptions.length > 1) return `${action} ${receptions.length} later passages`; const surname = receptions[0]?.author?.split(/\s+/).at(-1) || 'later'; return `${action} ${surname} passage`; }
     function updateLaterReception(c) {
@@ -3789,8 +3887,7 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
       ].join('<br>');
     }
     function updateSource(c, hideSource = true, seen = new Set()) {
-      const source = document.querySelector('#source'), context = document.querySelector('#entry-context-container');
-      const sourceToggle = document.querySelector('#show-source'), hintToggle = document.querySelector('#show-hint');
+      const source = document.querySelector('#source'), sourceToggle = document.querySelector('#show-source');
       const originals = originalSourceLinks(c), original = c.originalPassage || sourceOriginalPassages[entryQueryId(c)];
       const citation = annotateGreekNames(c.source, seen);
       const english = annotateGreekNames(c.passage, seen);
@@ -3798,12 +3895,14 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
       const parallel = original ? `<strong>Original-language excerpt (${escapeHtml(original.language || languageNames[original.code])}):</strong>
         <blockquote class="source-text" lang="${escapeHtml(original.code)}">${markedPassage(original.text, original.focus === undefined ? [[0, original.text.length]] : passageHighlights(original.text, [].concat(original.focus)))}</blockquote>` : '';
       const label = originals.length ? 'English translation:' : c.excerpt ? 'Source excerpt:' : 'Source passage:';
-      source.innerHTML = `<p><strong>Source:</strong> ${citation}</p>
+      const contextLink = c.hintUrl ? ` <a href="${escapeHtml(c.hintUrl)}" target="_blank" rel="noopener noreferrer">Read Nietzsche’s passage online ↗</a>` : '';
+      source.innerHTML = `<p><strong>${escapeHtml(c.hintLabel || 'Context (AI-generated)')}:</strong> ${escapeHtml(entryContext(c))}${contextLink}</p>
+        <p><strong>Source:</strong> ${citation}</p>
         <strong>${label}</strong>
         <blockquote class="source-text" lang="en">${english}</blockquote>
         ${parallel}${originals.length && !original ? '<span class="source-note">The original is linked below; a matching excerpt is not yet embedded.</span>' : ''}<br>
         ${sourceLinks(c, originals)}`;
-      if (hideSource) { source.hidden = true; context.hidden = true; sourceToggle.textContent = 'Show source'; sourceToggle.setAttribute('aria-expanded', 'false'); hintToggle.textContent = 'Show hint'; hintToggle.setAttribute('aria-expanded', 'false'); }
+      if (hideSource) { source.hidden = true; sourceToggle.setAttribute('aria-expanded', 'false'); }
     }
     function renderChreia(c, hideSource = true, syncUrl = false) { const seen = new Set(); paintChreia(c, seen); paintFigureContext(c); updateSource(c, hideSource, seen); updateLaterReception(c); currentEntry = c; if (syncUrl) syncSelectionUrl(); }
     function render(c, s, hideSource = true) { renderChreia(c, hideSource); renderTask(s); syncSelectionUrl(); }
@@ -3822,8 +3921,7 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => { if (spinning) return; currentFilter = button.dataset.filter; document.querySelectorAll('[data-filter]').forEach(candidate => candidate.setAttribute('aria-pressed', String(candidate === button))); applyContentFilters(); }));
     document.querySelector('#timer-toggle').addEventListener('click', () => timerId ? stopTimer() : startTimer());
     document.querySelector('#timer-reset').addEventListener('click', () => resetTimer(false));
-    document.querySelector('#show-source').addEventListener('click', event => { const source = document.querySelector('#source'); source.hidden = !source.hidden; event.currentTarget.textContent = source.hidden ? 'Show source' : 'Hide source'; event.currentTarget.setAttribute('aria-expanded', String(!source.hidden)); });
-    document.querySelector('#show-hint').addEventListener('click', event => { const context = document.querySelector('#entry-context-container'); context.hidden = !context.hidden; event.currentTarget.textContent = context.hidden ? 'Show hint' : 'Hide hint'; event.currentTarget.setAttribute('aria-expanded', String(!context.hidden)); });
+    document.querySelector('#show-source').addEventListener('click', event => { const source = document.querySelector('#source'); source.hidden = !source.hidden; event.currentTarget.setAttribute('aria-expanded', String(!source.hidden)); });
     document.querySelector('#show-reception').addEventListener('click', event => { const panel = document.querySelector('#later-reception'); panel.hidden = !panel.hidden; event.currentTarget.textContent = receptionButtonLabel(currentEntry, panel.hidden ? 'Show' : 'Hide'); event.currentTarget.setAttribute('aria-expanded', String(!panel.hidden)); });
     initializeSourcePicker(); initializeReceptionPeriodPicker(); initialExercise(); resetTimer(false);
   </script>
