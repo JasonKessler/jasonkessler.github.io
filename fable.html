@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Draw an Aesopic fable and practice a classical speaking exercise with step-by-step instructions and a spoken example.">
+  <meta name="description" content="Draw an Aesopic fable and practice a classical speaking exercise with step-by-step instructions and an example solution.">
   <meta name="theme-color" content="#f6f0e3">
   <title>Fable Slot Machine</title>
   <style>
@@ -104,25 +104,23 @@ button:focus-visible, summary:focus-visible, a:focus-visible {
   box-shadow: inset 0 0 0 3px #332f1f16;
 }
 .window h2 { margin: 0; font: 500 clamp(1.4rem, 3.5vw, 2.25rem)/1.13 var(--serif); letter-spacing: -.03em; }
-.assignment { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem 2rem; align-items: start; margin-top: 1.9rem; }
+.assignment { display: grid; gap: 1.25rem; margin-top: 1.9rem; }
 .assignment .eyebrow { color: #3b5845; }
 .assignment .eyebrow span { color: #8c572d; margin-right: .25rem; }
-.instructions-panel { grid-column: 1 / -1; padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
-.story-panel { padding: .2rem 1.6rem .2rem 0; border-right: 1px solid var(--rule); }
+.instructions-panel { padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
 .moral { margin: .85rem 0 0; padding-top: .7rem; border-top: 1px solid var(--rule); }
 .moral strong { color: #3b5845; margin-right: .4em; }
 .source-link, .source-note { color: var(--muted); font-size: .875rem; }
 .source-link { margin: .65rem 0 0; }
 .source-link strong { margin-right: .35em; }
 .source-note { margin: .25rem 0 0; }
-.full-fable { margin-top: .9rem; border: 1px solid var(--rule); border-radius: .5rem; background: #fcf7ec; }
-.full-fable summary { padding: .6rem .85rem; font-weight: 675; cursor: pointer; }
-.full-fable:not([open]) .when-open, .full-fable[open] .when-closed { display: none; }
-.edition-text { padding: 0 .85rem .85rem; }
-.edition-text h3 { margin: .45rem 0 .4rem; font-size: .9rem; color: #3b5845; }
-.edition-text h3:not(:first-child) { margin-top: 1rem; padding-top: .7rem; border-top: 1px solid var(--rule); }
-.edition-text p { margin: 0 0 .5rem; }
-.edition-title { font-weight: 650; }
+.fable-editions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: .75rem; border: 1px solid var(--rule); border-radius: .5rem; background: #fcf7ec; }
+.edition-text { padding: .9rem 1rem; }
+.edition-text + .edition-text { border-left: 1px solid var(--rule); }
+.edition-text h3 { margin: 0 0 .45rem; font-size: .9rem; color: #3b5845; }
+.edition-text p { margin: 0; }
+.edition-text p + p, .edition-text .source-note { margin-top: .5rem; }
+.edition-text .edition-title { font-weight: 650; margin-bottom: .3rem; }
 #english-text, #greek-text { font: 1.1rem/1.6 var(--serif); white-space: pre-line; }
 ol { margin: .65rem 0 0; padding-left: 1.3rem; }
 li { padding-left: .25rem; }
@@ -140,8 +138,8 @@ a { color: #354f3e; text-underline-offset: .18em; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 700px) {
   .page { padding: 1.4rem .9rem; }
-  .assignment { grid-template-columns: 1fr; gap: 1.25rem; }
-  .story-panel { padding: 0; border-right: 0; }
+  .fable-editions { grid-template-columns: minmax(0, 1fr); }
+  .edition-text + .edition-text { border-left: 0; border-top: 1px solid var(--rule); }
 }
 @media (max-width: 480px) {
   .machine { padding: .65rem; }
@@ -673,7 +671,6 @@ const exerciseKeys = Object.keys(exercises);
 const byId = (id) => document.getElementById(id);
 const fableTitle = byId("fable-title");
 const exerciseTitle = byId("exercise-title");
-const fullFable = byId("full-fable");
 const workedExample = byId("worked-example");
 const shareLink = byId("share-link");
 const drawLink = byId("draw-link");
@@ -692,8 +689,7 @@ function drawUrl() {
   const url = new URL(location.pathname, location.origin);
   url.searchParams.set("fable", fable.id);
   url.searchParams.set("exercise", exerciseKey);
-  if (fullFable.open) url.searchParams.set("full", "1");
-  if (!workedExample.open) url.searchParams.set("example", "0");
+  if (workedExample.open) url.searchParams.set("example", "1");
   return url;
 }
 
@@ -712,8 +708,7 @@ function restoreDraw(announce = false) {
   fable = fables.find((item) => item.id === params.get("fable")) ?? draw(fables);
   const requestedExercise = params.get("exercise");
   exerciseKey = exerciseKeys.includes(requestedExercise) ? requestedExercise : draw(exerciseKeys);
-  fullFable.open = params.get("full") === "1";
-  workedExample.open = params.get("example") !== "0";
+  workedExample.open = params.get("example") === "1";
   clearShareLink();
   render(announce);
   rememberDraw();
@@ -777,13 +772,13 @@ function animate(reel) {
 function spin(reels) {
   if (reels.includes("fable")) {
     fable = draw(fables, fable);
-    fullFable.open = false;
     animate(fableTitle);
   }
   if (reels.includes("exercise")) {
     exerciseKey = draw(exerciseKeys, exerciseKey);
     animate(exerciseTitle);
   }
+  workedExample.open = false;
   clearShareLink();
   render(true);
   rememberDraw("pushState");
@@ -808,12 +803,10 @@ byId("spin-all").addEventListener("click", () => spin(["fable", "exercise"]));
 byId("spin-fable").addEventListener("click", () => spin(["fable"]));
 byId("spin-exercise").addEventListener("click", () => spin(["exercise"]));
 byId("copy-link").addEventListener("click", copyDrawLink);
-for (const disclosure of [fullFable, workedExample]) {
-  disclosure.addEventListener("toggle", () => {
-    if (drawUrl().href !== location.href) clearShareLink();
-    rememberDraw();
-  });
-}
+workedExample.addEventListener("toggle", () => {
+  if (drawUrl().href !== location.href) clearShareLink();
+  rememberDraw();
+});
 window.addEventListener("popstate", () => restoreDraw(true));
 byId("fable-count").textContent = fables.length;
 restoreDraw();
@@ -871,30 +864,31 @@ restoreDraw();
       </section>
       <section class="story-panel" aria-labelledby="story-heading">
         <h2 id="story-heading" class="eyebrow"><span aria-hidden="true">✦</span> The fable</h2>
-        <details id="full-fable" class="full-fable">
-          <summary><span class="when-closed">Show full fable</span><span class="when-open">Hide full fable</span></summary>
+        <div id="full-fable" class="fable-editions">
           <div class="edition-text">
             <h3>English · George Fyler Townsend</h3>
             <p id="english-title" class="edition-title"></p>
             <div id="english-text"></div>
+          </div>
+          <div class="edition-text">
             <h3>Ancient Greek</h3>
             <div id="greek-text" lang="grc"></div>
             <p class="source-note">The English and Greek editions can differ in their wording and details.</p>
           </div>
-        </details>
+        </div>
         <p class="moral"><strong>Moral</strong> <span id="moral"></span></p>
         <p class="source-link"><strong>Fable source</strong> <a id="fable-source" target="_blank" rel="noopener"></a></p>
         <p class="source-note"><a id="fable-translation" target="_blank" rel="noopener">Townsend’s English version</a></p>
       </section>
-      <details id="worked-example" class="worked-example" open>
-        <summary>Spoken example</summary>
+      <details id="worked-example" class="worked-example">
+        <summary>Example Solution</summary>
         <div id="example"></div>
       </details>
     </div>
 
     <noscript><p>The slot machine needs JavaScript to draw fables and exercises.</p></noscript>
     <footer>
-      <p>The Greek links point to surviving versions of the fables. The speaking prompts adapt the ancient exercises, and the spoken examples were made for this tool.</p>
+      <p>The Greek links point to surviving versions of the fables. The speaking prompts adapt the ancient exercises, and the example solutions were made for this tool.</p>
       <p>Greek texts from Halm’s edition use the <a href="https://github.com/OpenGreekAndLatin/First1KGreek/blob/master/data/tlg0096/tlg002/tlg0096.tlg002.1st1K-grc1.xml">First1KGreek transcription</a> under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
     </footer>
   </main>
