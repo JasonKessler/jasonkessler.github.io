@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Draw an Aesopic fable and practice a classical speaking exercise with step-by-step instructions and a spoken example.">
+  <meta name="theme-color" content="#f6f0e3">
+  <title>Fable Slot Machine</title>
+  <style>
+:root {
+  color-scheme: light;
+  --paper: #f6f0e3;
+  --ink: #222b24;
+  --muted: #5b6052;
+  --rule: #d5cbb8;
+  --green: #263b31;
+  --green-deep: #1b2b24;
+  --gold: #efd796;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.55;
+}
+.page { max-width: 70rem; margin-inline: auto; padding: 2.45rem 2rem 1.5rem; }
+.masthead { position: relative; padding: .8rem 0 1.6rem; text-align: center; }
+.eyebrow {
+  margin: 0;
+  font: 700 .875rem/1.35 var(--sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.masthead .eyebrow { color: #526355; }
+.masthead .eyebrow span { margin-inline: .22em; }
+header h1 {
+  margin: .3rem 0 .35rem;
+  font: 500 clamp(2.6rem, 7.2vw, 5.5rem)/1.03 var(--serif);
+  letter-spacing: -.065em;
+}
+.intro { margin: 0; color: var(--muted); font-size: clamp(1rem, 2.2vw, 1.125rem); }
+.machine {
+  padding: 1rem 1.25rem 1.25rem;
+  border: 1px solid #172d21;
+  border-radius: 1.125rem;
+  background: var(--green);
+  color: #fbf6e9;
+  box-shadow: 0 6px 0 #ded3bd;
+}
+.machine-top, .machine-heading, .reel-top { display: flex; align-items: center; }
+.machine-top, .reel-top { justify-content: space-between; gap: .6rem; }
+.machine-top { padding: 0 .15rem .85rem; }
+.machine-heading { gap: .65rem; }
+.machine-actions { display: flex; gap: .45rem; }
+.share-link:not([hidden]) { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: .3rem .65rem; margin: .65rem .15rem 0; font-size: .875rem; }
+.share-link input { width: 100%; min-height: 2.4rem; padding: .3rem .55rem; border: 1px solid #ae9b74; border-radius: .35rem; background: #faf6ea; color: var(--ink); font: inherit; }
+.share-link input:focus-visible { outline: 2px solid #fff0b9; outline-offset: 2px; }
+.link-feedback { grid-column: 2; margin: 0; color: var(--gold); }
+.asterisk { color: var(--gold); font-size: 1.2rem; }
+.reels { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
+.reel { min-width: 0; padding: .65rem; border: 1px solid #566759; border-radius: .7rem; background: var(--green-deep); }
+.reel-top { padding: 0 .13rem .5rem; }
+.reel-top .eyebrow { letter-spacing: .09em; color: #dbe0d1; }
+button {
+  min-height: 2.65rem;
+  padding: .35rem .65rem;
+  border: 1px solid #6e8070;
+  border-radius: .35rem;
+  background: transparent;
+  color: inherit;
+  font: 650 .875rem/1.2 var(--sans);
+  cursor: pointer;
+}
+button:hover { background: #41594a; }
+button:active { transform: translateY(1px); }
+button:focus-visible, summary:focus-visible, a:focus-visible {
+  outline: 2px solid #b36d19;
+  outline-offset: 3px;
+}
+.machine button:focus-visible { outline-color: #fff0b9; }
+.spin-all {
+  background: var(--gold);
+  color: var(--green-deep);
+  border-color: var(--gold);
+  min-width: 7rem;
+  font-size: 1rem;
+}
+.spin-all:hover { background: #ffe8ac; }
+.window {
+  display: grid;
+  min-height: 6.1rem;
+  place-items: center;
+  padding: .6rem .75rem;
+  border: 1px solid #ae9b74;
+  border-radius: .35rem;
+  overflow: hidden;
+  background: linear-gradient(#e9dec4, #faf6ea 24%, #faf6ea 76%, #e9dec4);
+  color: var(--ink);
+  text-align: center;
+  box-shadow: inset 0 0 0 3px #332f1f16;
+}
+.window h2 { margin: 0; font: 500 clamp(1.4rem, 3.5vw, 2.25rem)/1.13 var(--serif); letter-spacing: -.03em; }
+.assignment { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem 2rem; align-items: start; margin-top: 1.9rem; }
+.assignment .eyebrow { color: #3b5845; }
+.assignment .eyebrow span { color: #8c572d; margin-right: .25rem; }
+.instructions-panel { grid-column: 1 / -1; padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
+.story-panel { padding: .2rem 1.6rem .2rem 0; border-right: 1px solid var(--rule); }
+.moral { margin: .85rem 0 0; padding-top: .7rem; border-top: 1px solid var(--rule); }
+.moral strong { color: #3b5845; margin-right: .4em; }
+.source-link, .source-note { color: var(--muted); font-size: .875rem; }
+.source-link { margin: .65rem 0 0; }
+.source-link strong { margin-right: .35em; }
+.source-note { margin: .25rem 0 0; }
+.full-fable { margin-top: .9rem; border: 1px solid var(--rule); border-radius: .5rem; background: #fcf7ec; }
+.full-fable summary { padding: .6rem .85rem; font-weight: 675; cursor: pointer; }
+.full-fable:not([open]) .when-open, .full-fable[open] .when-closed { display: none; }
+.edition-text { padding: 0 .85rem .85rem; }
+.edition-text h3 { margin: .45rem 0 .4rem; font-size: .9rem; color: #3b5845; }
+.edition-text h3:not(:first-child) { margin-top: 1rem; padding-top: .7rem; border-top: 1px solid var(--rule); }
+.edition-text p { margin: 0 0 .5rem; }
+.edition-title { font-weight: 650; }
+#english-text, #greek-text { font: 1.1rem/1.6 var(--serif); white-space: pre-line; }
+ol { margin: .65rem 0 0; padding-left: 1.3rem; }
+li { padding-left: .25rem; }
+li + li { margin-top: .35rem; }
+li::marker { color: #3b5845; font-weight: 700; }
+.worked-example { border: 1px solid #d9c9a7; border-radius: .5rem; background: #efe5ce; }
+.worked-example summary { padding: .6rem .88rem; font-weight: 675; cursor: pointer; }
+#example { padding: 0 .9rem .85rem; font: 1.09rem/1.55 var(--serif); }
+#example p { margin: 0; }
+#example p + p { margin-top: .6rem; }
+footer { margin-top: 1.65rem; padding-top: .75rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .875rem; }
+footer p { margin: 0; }
+footer p + p { margin-top: .4rem; }
+a { color: #354f3e; text-underline-offset: .18em; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 700px) {
+  .page { padding: 1.4rem .9rem; }
+  .assignment { grid-template-columns: 1fr; gap: 1.25rem; }
+  .story-panel { padding: 0; border-right: 0; }
+}
+@media (max-width: 480px) {
+  .machine { padding: .65rem; }
+  .reels { gap: .45rem; }
+  .reel { padding: .38rem; }
+  .reel-top { flex-direction: column; align-items: stretch; gap: .28rem; }
+  .reel-top .eyebrow { padding: .18rem 0; text-align: center; letter-spacing: .035em; }
+  .window { padding-inline: .35rem; min-height: 6rem; }
+}
+@media (max-width: 360px) {
+  .machine-top { flex-wrap: wrap; }
+  .machine-heading { gap: .35rem; }
+  .machine-actions { margin-left: auto; }
+  .spin-all { min-width: 0; }
+}
+</style>
+  <script type="module">
+const handbooks = "https://www.sbl-site.org/wp-content/uploads/2024/11/KennedyProgymnasmata.pdf";
+
+function handbookSource(author, page) {
+  return { label: author + ", “On Fable”", url: handbooks + "#page=" + page };
+}
+
+const aesopEdition = "https://www.gutenberg.org/files/21/21-h/21-h.htm";
+
+function halmFable(number) {
+  return {
+    label: "Ancient Greek · Halm " + number,
+    url: "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0096.tlg002.1st1K-grc1:" + number + "/"
+  };
+}
+
+const exercises = {
+  retell: {
+    name: "Retell the fable",
+    source: handbookSource("Theon", 42),
+    steps: ["Read the fable, then look away. Recall who is involved, what they do, and how it ends.", "Tell the story aloud in three or four sentences. Keep the events in order and let the ending speak for itself."]
+  },
+  shift: {
+    name: "Change the grammatical form",
+    source: handbookSource("Theon", 43),
+    sourceNote: "Theon varies Greek case and number. This exercise uses tense in spoken English.",
+    steps: ["Tell the fable aloud in the present tense, as if your listeners are watching it happen.", "Keep the characters, sequence, and outcome. If you slip into the past tense, repeat that part in the present."]
+  },
+  expand: {
+    name: "Expand the fable",
+    source: handbookSource("Theon", 43),
+    steps: ["Retell the fable aloud and slow down at the turning point. Add a detail your listeners can picture.", "Give a character a line that reveals what they want. Pause or change your tone as you switch from narrator to character, and keep the original ending."]
+  },
+  compress: {
+    name: "Compress the fable",
+    source: handbookSource("Pseudo-Hermogenes", 92),
+    steps: ["Pick out the main choice and what happens because of it. Leave out details your listener can do without.", "Tell the whole fable aloud in one sentence. A listener hearing it for the first time should understand why it ends as it does."]
+  },
+  moral: {
+    name: "Frame the moral",
+    source: handbookSource("Aphthonius", 114),
+    steps: ["Say the lesson in one sentence, using your own words.", "Tell the fable aloud twice. First, lead with the lesson so your listeners know what to listen for (promythion). Then tell the story and end with the lesson (epimythion)."]
+  },
+  pair: {
+    name: "Pair it with a narrative",
+    source: handbookSource("Theon", 43),
+    steps: ["Tell a short human story aloud in which someone makes a similar choice or faces a similar consequence.", "End by telling your listeners what the two stories have in common. Name a choice or consequence that appears in both."]
+  },
+  confirm: {
+    name: "Defend the fable",
+    source: handbookSource("Theon", 44),
+    steps: ["Make a short case aloud for the fable’s lesson. State the advice and point to one thing that happens in the story that supports it.", "Give your listeners a situation where they could follow the advice. Explain why it would help there."]
+  },
+  refute: {
+    name: "Challenge the fable",
+    source: handbookSource("Theon", 44),
+    steps: ["Say what the fable seems to teach. Then give your listeners one reason to question it, such as a situation where following the advice would backfire.", "Explain why your objection matters. End by saying what advice, if any, you would keep."]
+  }
+};
+
+const fables = [
+  {
+    id: "fox-and-crow",
+    name: "The Fox and the Crow",
+    originalSource: halmFable(204),
+    sourceAnchor: "chap97",
+    moral: "Beware of flattery from someone who stands to gain by it.",
+    examples: {
+      retell: "A fox saw a crow holding a piece of cheese. He told her she would be queen of the birds if only she could sing as beautifully as she looked. She tried to prove it, and the fox caught the cheese she dropped.",
+      shift: "A crow sits on a branch with a piece of cheese. A fox comes by and praises her looks, then wonders aloud whether she sings as well as she looks. The crow opens her beak to answer, and the fox snatches the falling cheese.",
+      expand: "The fox craned his neck until the sun was in his eyes. “Those feathers catch every scrap of light,” he said. “Have the other birds heard you sing?” The crow glanced down. Nobody had ever asked her for a song. She lifted her head and opened her beak. The cheese hit a root, and the fox was on it before her first note died.",
+      compress: "A fox praised a crow into singing so he could take the cheese she dropped.",
+      moral: ["Opening moral. When someone praises you, consider what they hope you’ll do next.", "Closing moral. The crow’s loss shows how easily a compliment can make us serve the person who gives it."],
+      pair: "A vendor called a buyer the sharpest negotiator in town and asked her to sign before the price went up. She signed without reading the renewal clause. Like the fox, the vendor used a compliment to hurry someone past a decision that deserved care.",
+      confirm: "I’d be careful when someone praises you and then asks you for something. Remember what the fox does. He compliments the crow, asks her to sing, and gets her cheese. If someone tells you what a sharp buyer you are and then asks you to sign on the spot, take the pause the crow skipped.",
+      refute: "If the lesson is that compliments are always dishonest, the plot proves too little. It shows a single admirer with something to gain. A friend might sincerely praise the crow’s voice. Be especially wary when praise is used to prompt a risky decision."
+    }
+  },
+  {
+    id: "tortoise-and-hare",
+    name: "The Tortoise and the Hare",
+    originalSource: halmFable(420),
+    sourceAnchor: "chap12",
+    moral: "Steady effort can outdo talent when talent grows careless.",
+    examples: {
+      retell: "Mocked for his slowness, the tortoise offered to race the hare. The hare got far ahead and decided he could afford to sleep. The tortoise kept walking and crossed the line before the hare could catch him.",
+      shift: "A hare mocks a tortoise for walking slowly, and the tortoise challenges him to a race. The hare races ahead and takes a nap. The tortoise plods past him and reaches the finish. When the hare wakes up and runs to the line, he’s already lost.",
+      expand: "At the bend, the hare turned and saw nothing but an empty track. “I could sleep until noon,” he said, stretching out in the shade. Later the tortoise came along, pausing only to step over the hare’s long hind foot. When the hare woke, the crowd at the finish was already cheering.",
+      compress: "The hare slept through his lead, and the tortoise walked past him to win the race.",
+      moral: ["Opening moral. An early lead is worth only what you do with it.", "Closing moral. The hare had speed to spare, but the tortoise was the one who kept it up until the finish."],
+      pair: "Two students had a month to finish their essays. One wrote a short draft in the first week and forgot about it while the other revised a paragraph each day. At the deadline, the steady writer handed in the stronger essay. The first student wasted an early lead just as the hare did.",
+      confirm: "Steady effort can beat a large advantage if the person who holds it stops working. The tortoise gains ground every moment the hare sleeps. A long assignment rewards the same habit of making progress even when someone else starts ahead.",
+      refute: "Suppose the lesson is that slow and steady always wins. What if the hare had stayed awake? He’d probably have won. I’d take a different lesson from the race. When you get ahead, keep going."
+    }
+  },
+  {
+    id: "lion-and-mouse",
+    name: "The Lion and the Mouse",
+    originalSource: halmFable(256),
+    sourceAnchor: "chap01",
+    moral: "Even the smallest friend can offer help the strongest cannot.",
+    examples: {
+      retell: "A lion caught a mouse that had disturbed his sleep and let it go when it begged for mercy. Later the lion roared for help from inside a net. The mouse heard him and chewed through the ropes.",
+      shift: "A mouse wakes a sleeping lion, and the lion traps him under a paw. The mouse begs for mercy and offers to repay him, which amuses the lion enough to let him go. Later the lion gets caught in a net, and the mouse chews him free.",
+      expand: "“You’ll repay me?” The lion raised one claw and studied the creature under it. “I would like to see that.” Days later the mouse found him with his mane tangled in a net. “Hold still,” she said, taking a rope between her teeth. For once, the lion did exactly as he was told.",
+      compress: "A lion spared a mouse, and the mouse later repaid him by chewing through the net that trapped him.",
+      moral: ["Opening moral. The help you need may come from someone whose abilities you have overlooked.", "Closing moral. The lion learned that a mouse’s teeth could do what his own strength could not."],
+      pair: "A senior curator spent an afternoon helping a new volunteer. Months later, when a recorded interview proved hard to identify, the volunteer recognized her old neighbor’s voice. Like the mouse, she had a skill that mattered when the usual sources of authority couldn’t help.",
+      confirm: "Think about why the lion needs the mouse. He can roar and pull all he wants, but the mouse has the teeth to cut the ropes. So when your team gets stuck, ask who can do the job you need done. The answer might surprise you.",
+      refute: "If the story promises that every kindness will be repaid, its happy ending depends on luck. The mouse happens to hear the roar and to be able to cut the net. Kindness can create an opportunity for help without guaranteeing that help will come."
+    }
+  },
+  {
+    id: "dog-and-his-reflection",
+    name: "The Dog and His Reflection",
+    originalSource: halmFable(233),
+    sourceAnchor: "chap16",
+    moral: "Greed for what you only seem to see can cost you what you already have.",
+    examples: {
+      retell: "A dog with meat in his mouth looked into a stream and mistook his reflection for a rival carrying a bigger piece. He lunged for the other dog’s meat. As soon as he opened his jaws, the stream took his own.",
+      shift: "A dog crosses a stream with meat in his mouth. He sees his reflection and thinks another dog has a bigger piece. He snaps at it, and the current carries away his dinner.",
+      expand: "The dog stopped above a quiet pool. The dog below stopped too. “That piece ought to be mine,” he thought, edging closer. For a moment the two noses nearly touched. Then he snapped, the water broke into rings, and his own dinner spun downstream.",
+      compress: "Trying to snatch the meat in his reflection, a dog dropped the real meat he already held.",
+      moral: ["Opening moral. Before risking what you have, find out whether the thing you want is real.", "Closing moral. The dog traded his dinner for a reflection. Make sure a tempting gain exists before you give up something for it."],
+      pair: "A buyer canceled a confirmed booking to claim a cheaper room on a copycat website. After the payment disappeared, the original room had sold. Like the dog, the buyer let go of a sure thing for an apparent bargain.",
+      confirm: "Check what a tempting opportunity rests on before risking a sure gain. The dog acts on a single glimpse, and opening his mouth costs him the meat whether or not the rival is real. A quick check is especially valuable when taking the offer requires giving something up.",
+      refute: "The dog’s mistake does not prove that aiming higher is foolish. His would-be prize is a reflection he has mistaken for food. Someone who checks that a better offer is genuine has addressed the mistake that drives this story."
+    }
+  },
+  {
+    id: "crow-and-pitcher",
+    name: "The Crow and the Pitcher",
+    originalSource: {
+      label: "Ancient Greek · Bianor, Greek Anthology 9.272",
+      url: "https://anthologiagraeca.org/passages/urn:cts:greekLit:tlg7000.tlg001.ag:9.272/"
+    },
+    sourceAnchor: "chap192",
+    moral: "Ingenuity and persistence can overcome an obstacle that seems out of reach.",
+    examples: {
+      retell: "A crow found water in a pitcher too deep for her to drink from. She began dropping stones into it. As the stones took up space, the water rose within reach.",
+      shift: "A thirsty crow finds a pitcher with water at the bottom. Her beak cannot reach it. She drops pebbles into the pitcher until the water rises high enough to drink.",
+      expand: "The crow’s beak clicked against the dry clay. “One stone,” she said, dropping it in. Nothing seemed to happen until she noticed a fine dark line just above the old water mark. She went back for another, then another, until she could drink without stretching.",
+      compress: "A thirsty crow dropped pebbles into a pitcher until its water rose within reach.",
+      moral: ["Opening moral. When the direct approach fails, find one small action that changes the problem.", "Closing moral. Each pebble raised the water a little. Small steps are worth taking when their effects add up."],
+      pair: "A club could not afford to replace its broken piano. Each month it set aside the proceeds from one concert until the repair was affordable. Each concert moved the club closer, as each pebble moved the water closer to the crow.",
+      confirm: "Small actions can solve a large problem when each makes measurable progress. Every pebble takes up space and lifts the water a little. A savings plan works on the same principle when each deposit adds to the last.",
+      refute: "Persistence has limits. If the pitcher leaked, the crow could add pebbles all day without reaching the water. Repeating an action is good advice only when it steadily improves the situation."
+    }
+  },
+  {
+    id: "fox-and-grapes",
+    name: "The Fox and the Grapes",
+    originalSource: halmFable(33),
+    sourceAnchor: "chap196",
+    moral: "It is easy to scorn what you cannot have.",
+    examples: {
+      retell: "A fox wanted some grapes he saw above his head. He jumped several times and found he could not reach them. As he left, he claimed he would not have liked them anyway.",
+      shift: "A hungry fox spies a bunch of grapes. He jumps for them until he tires, but they stay beyond his reach. As he walks away, he says they must be sour.",
+      expand: "The grapes hung just past the tip of the fox’s nose. He backed up, took a run, and landed in the dust. Behind him a sparrow asked, “Were they worth the trouble?” The fox brushed dirt from his chest. “I could smell how sour they were,” he said, without looking back.",
+      compress: "A fox called some grapes sour after failing to reach them.",
+      moral: ["Opening moral. When you lose out on something you wanted, take care how quickly you change your opinion of it.", "Closing moral. The fox discovered the grapes were sour at exactly the moment he stopped being able to get them."],
+      pair: "A player spent weeks trying out for a team. When she was cut, she told her friends the team was too disorganized to be worth joining. Like the fox, she found a reason to scorn the prize only after it was beyond reach.",
+      confirm: "Disappointment can change the way we judge what we wanted. The fox gets no new evidence about the grapes between his final jump and his verdict. Ask what you thought of a prize before the setback and what evidence, if any, has changed.",
+      refute: "The story does not prove that changing your mind after a setback is dishonest. You might discover genuine drawbacks only after trying something. The fox invites suspicion because his opinion changes without fresh evidence."
+    }
+  },
+  {
+    id: "shepherd-boy-and-wolf",
+    name: "The Shepherd Boy and the Wolf",
+    originalSource: halmFable(353),
+    sourceAnchor: "chap55",
+    moral: "People may doubt a habitual liar even when he tells the truth.",
+    examples: {
+      retell: "A boy twice got the villagers to run to his pasture by calling out about a wolf that wasn’t there. Each time he laughed at them. When a wolf finally appeared, the villagers assumed it was another trick and the flock went unprotected.",
+      shift: "A shepherd boy calls the villagers to the pasture twice with false alarms, and laughs both times. Then a wolf really comes. The boy cries for help, but the villagers stay home and the wolf scatters the sheep.",
+      expand: "At the second alarm the baker came running, his sleeves white with flour. He found the boy on a wall, laughing. The next night a sheep bleated sharply at the edge of the pasture. “Wolf!” shouted the boy. Down in the village the baker paused with his hand on the latch, then went back to his bread.",
+      compress: "After a shepherd boy twice raised a false alarm, nobody answered when a wolf really came.",
+      moral: ["Opening moral. Every false alarm makes it harder to get help when danger is real.", "Closing moral. When the boy finally told the truth, his earlier lies were all the villagers had to go on."],
+      pair: "A project lead labeled several routine emails urgent so colleagues would answer sooner. When a deadline really moved up and she used the same label, people left the email unread. Like the shepherd boy, she had taught her audience to ignore her warning.",
+      confirm: "If you want people to take a warning seriously, save it for when they need it. The villagers run to help at first. After two false alarms, they stop coming. Think about your inbox. If every email is marked urgent, how will you know which one to open first?",
+      refute: "If the lesson is that warnings from a liar should be ignored, consider the cost of guessing wrong. The villagers could have sent one person to look. A dubious warning may still deserve a proportionate check when the stakes are high."
+    }
+  },
+  {
+    id: "north-wind-and-sun",
+    name: "The North Wind and the Sun",
+    originalSource: halmFable(82),
+    sourceAnchor: "chap243",
+    moral: "Persuasion often succeeds where force fails.",
+    examples: {
+      retell: "The Wind and the Sun decided that whoever could get a traveler to remove his cloak would win. The Wind blew, and the traveler held it tighter. When the Sun warmed him, he took it off of his own accord.",
+      shift: "The North Wind and the Sun choose a traveler’s cloak as a test of strength. The Wind blows, and the traveler clutches the cloak. The Sun comes out and warms the road until the traveler takes it off.",
+      expand: "“Look how the cloth pulls,” said the Wind, whipping one corner of the cloak into the air. The traveler caught it with both hands and held tight. When the gust died, the Sun warmed the stones along the road. Before long the traveler unfastened his cloak and slung it over his shoulder.",
+      compress: "The Wind’s gusts made a traveler clutch his cloak, but the Sun’s warmth made him take it off.",
+      moral: ["Opening moral. To change someone’s behavior, give them a reason to act willingly.", "Closing moral. The Wind made the traveler defend his cloak. The Sun made him want to remove it."],
+      pair: "A librarian scolded readers for leaving books on tables and saw little change. When she put a return cart by the exit, readers began using it. Like the Sun, she changed the conditions that shaped what people wanted to do.",
+      confirm: "Pressure can strengthen the resistance it is meant to overcome. Every harder gust gives the traveler more reason to hold his cloak. If a policy is meant to encourage voluntary participation, it helps to remove an obstacle or give people a positive reason to join.",
+      refute: "Does this mean a gentle approach always works? Think about a storm warning. That’s exactly when you want a loud alarm. What the Wind gets wrong is that each gust gives the traveler a better reason to hang on to his cloak."
+    }
+  },
+  {
+    id: "ants-and-grasshopper",
+    name: "The Ants and the Grasshopper",
+    originalSource: halmFable(401),
+    sourceAnchor: "chap11",
+    moral: "Prepare for hard times while you have the chance.",
+    examples: {
+      retell: "All summer the ants gathered grain while a grasshopper sang. When winter came, he had nothing to eat and asked the ants for help. They asked why he hadn't gathered food, and when he told them, they sent him away.",
+      shift: "The ants gather grain all summer while the grasshopper sings. When winter comes, the grasshopper goes hungry and asks for grain. The ants learn how he spent the summer and send him away.",
+      expand: "The ants spread their grain in the thin winter sun. Between two icy stalks they heard a voice. 'Could you spare a little?' asked the grasshopper. An ant waited for him to say more. 'I spent the summer singing,' he said. 'Then dance this winter,' the ant answered, and went back to the grain.",
+      compress: "A grasshopper who sang while the ants gathered grain went hungry when winter came and the ants turned him away.",
+      moral: ["Opening moral. Use times of plenty to prepare for what comes next.", "Closing moral. By the time the grasshopper needed a store of grain, the season for gathering it was over."],
+      pair: "A café had more customers than it could seat in July and spent every day's earnings. By January its tables were empty and it had nothing set aside for rent. Like the grasshopper, it let the season of plenty go by without preparing for the lean one.",
+      confirm: "Prepare for a need while you still have a chance to meet it. The grasshopper can't gather summer grain in winter. In the same way, setting aside some money during a busy season helps a shop pay the bills when business slows.",
+      refute: "You could hear the ants as saying anyone who needs help deserves to go hungry. But illness or a failed harvest could leave even a careful worker without food. Prepare for bad times when you can, and remember why someone might still need help."
+    }
+  },
+  {
+    id: "fox-and-crane",
+    name: "The Fox and the Crane",
+    originalSource: halmFable(34),
+    sourceAnchor: "chap245",
+    moral: "If you make a joke at a guest’s expense, expect them to remember it.",
+    examples: {
+      retell: "The fox gave the crane a plate of soup she couldn't drink. The crane invited him to dinner and brought out a jar with a long, narrow neck. This time the crane ate while the fox watched.",
+      shift: "A fox invites a crane to dinner and serves soup on a plate. The crane can't eat it. She invites him back and serves food in a jar his muzzle can't fit into, then eats it herself.",
+      expand: "The fox licked the plate clean. 'Too hot for you?' he asked. The crane tapped her bill against the rim and said nothing. The next evening the fox smelled dinner before he saw the jar. He tried his muzzle against the opening. 'Too hot for you?' the crane asked.",
+      compress: "A fox served the crane food she couldn't reach, so the crane gave him a dinner he couldn't eat either.",
+      moral: ["Opening moral. Before you play a trick on someone, imagine sitting in their place.", "Closing moral. The fox finally understood the joke when he was the one who went home hungry."],
+      pair: "A host invited a friend to a game and kept the rules secret so he could win. At their next meeting, the friend chose a game the host didn't know and kept the rules to herself. Like the crane, she showed her guest what his own hospitality felt like.",
+      confirm: "A welcome has to take the guest into account. The fox puts food out, but the crane can't eat it from that plate. At a shared meal, asking what guests can eat makes the invitation something they can actually accept.",
+      refute: "If we take the lesson to be that every slight deserves revenge, both diners just end up hungry. If the fox had made an honest mistake, the crane could have asked for a jar. I’d keep the lesson about putting yourself in your guest's place."
+    }
+  },
+  {
+    id: "oak-and-reeds",
+    name: "The Oak and the Reeds",
+    originalSource: halmFable(179),
+    sourceAnchor: "chap129",
+    moral: "Flexibility can carry you through what sheer strength cannot withstand.",
+    examples: {
+      retell: "The wind uprooted an oak and hurled it among the reeds. The oak wondered how the reeds were still standing. They explained that they had bent when the oak had tried to stand firm.",
+      shift: "The wind rips an oak out of the ground and throws it into a stream. The oak asks the reeds why they're still standing. They tell it that they bend with the wind.",
+      expand: "The oak hit the stream hard enough to splash the reeds. 'How are you still standing?' it asked. A reed uncurled as the gust died. 'You heard the same wind we did,' it said. 'We just let it pass.'",
+      compress: "A storm uprooted the oak that resisted it, while the reeds survived by bending.",
+      moral: ["Opening moral. Sometimes the best way to stand through a storm is to bend.", "Closing moral. The reeds survived because they could do what the sturdy oak couldn't. They yielded."],
+      pair: "When its meeting room flooded, one group kept trying to make the room usable that evening. Another moved its meeting to a borrowed classroom. The first group lost the night, while the second bent around the obstacle like the reeds.",
+      confirm: "Change your method when the pressure makes it impossible to keep going the same way. The reeds stay rooted because they bend above the water. If a meeting room closes, switching rooms can preserve the meeting itself.",
+      refute: "If the lesson is to yield every time someone pushes, it goes too far. The wind can't be persuaded, but a bad decision at work might change if someone objects. Bend when it helps you keep what matters."
+    }
+  },
+  {
+    id: "town-mouse-and-country-mouse",
+    name: "The Town Mouse and the Country Mouse",
+    originalSource: halmFable(297),
+    sourceAnchor: "chap229",
+    moral: "Peace and safety can be worth more than luxury.",
+    examples: {
+      retell: "A country mouse shared her ordinary food with a visitor from town. In the city her friend showed her a feast, but they kept having to flee before they could eat. The country mouse went home, where she could finish a meal in peace.",
+      shift: "A country mouse offers a town mouse a simple meal. The town mouse takes her to a house filled with fine food, but every sound drives them into hiding. The country mouse leaves for home.",
+      expand: "The country mouse had just touched a crumb of cake when the door latch lifted. 'Under the cupboard,' whispered the town mouse. In the dark her guest waited until she could hear her own breath. 'Do we hide at every meal?' she asked. They were halfway back to the cake when the latch lifted again.",
+      compress: "A country mouse gave up a city feast for a quiet meal at home after repeatedly having to run and hide.",
+      moral: ["Opening moral. Count the cost of enjoying a luxury before you decide it's worth having.", "Closing moral. The country mouse would rather finish a plain dinner than flee from a fine one."],
+      pair: "Someone moved into a beautiful apartment over a late-night music venue. After a month without a full night's sleep, she chose a smaller place on a quiet street. Like the mouse, she had learned what the better-looking option actually cost her.",
+      confirm: "Judge a luxury by how it feels to live with it. The town mice have food in reach, but they can't sit still long enough to eat it. An impressive apartment loses much of its value if you can't sleep there.",
+      refute: "If this is meant to prove that city life is miserable, one frightening dining room is a poor sample. The country mouse could find another house. A fairer lesson is to compare what you give up with what you gain."
+    }
+  },
+  {
+    id: "wolf-and-lamb",
+    name: "The Wolf and the Lamb",
+    originalSource: halmFable("274b"),
+    sourceAnchor: "chap02",
+    moral: "Someone set on harming you can always invent a pretext.",
+    examples: {
+      retell: "A wolf decided to eat a lamb and accused it of dirtying the stream. The lamb showed that the water couldn't flow uphill. The wolf invented another charge, and when that failed, he attacked anyway.",
+      shift: "A wolf stops a lamb at a stream and blames it for muddying his water. The lamb points out which way the water flows. The wolf tries another charge, hears another answer, and seizes the lamb anyway.",
+      expand: "'You're muddying my water,' said the wolf. The lamb looked down at a leaf turning slowly past his feet. 'It came from you to me,' he said. The wolf watched the leaf as if considering the point. Then he stepped closer. 'There was the insult last year, then.'",
+      compress: "A wolf attacked a lamb after its answers exposed each of his accusations as an excuse.",
+      moral: ["Opening moral. When someone has decided against you, watch whether their reasons keep changing.", "Closing moral. The wolf needed an excuse only until he could get what he wanted without one."],
+      pair: "A club president refused a new member because the form lacked a signature. When she brought the signature, he said the deadline had passed, although it hadn't. Like the wolf, he kept replacing a reason he couldn't defend.",
+      confirm: "Take a shifting accusation as a reason to look for an independent decision-maker. The lamb answers each charge, but the wolf simply invents the next one. When an appeal goes to someone who has already made up their mind, a neutral reviewer may give the facts a better hearing.",
+      refute: "The lamb's answers don't save him, but that doesn't make answering an accusation pointless. In front of witnesses they might have revealed what the wolf was doing. Good reasons need someone with the power and willingness to listen."
+    }
+  },
+  {
+    id: "fox-and-goat",
+    name: "The Fox and the Goat",
+    originalSource: halmFable(45),
+    sourceAnchor: "chap31",
+    moral: "Before you jump into an opportunity, ask how you will get out.",
+    examples: {
+      retell: "A trapped fox persuaded a goat to jump into a well by praising the water. Once the goat was down, the fox used him as a ladder. The fox escaped and left the goat behind.",
+      shift: "A fox falls into a well. When a thirsty goat comes by, the fox tells him how good the water is, and the goat jumps in. The fox climbs up the goat's back and over the rim.",
+      expand: "'Best water for miles,' the fox called. The goat put his nose over the stones and could already smell the cool water. 'Is it easy to climb back up?' he asked. 'Come taste it first,' the fox said. A moment later there was a splash, and the fox began to study the goat's horns.",
+      compress: "A fox lured a goat into a well so he could climb out on the goat's back and leave him there.",
+      moral: ["Opening moral. Find the exit before you take someone's invitation to jump in.", "Closing moral. The goat asked whether the water was good. He ought to have asked how he was going to get back out."],
+      pair: "A seller offered a gym membership for a dollar a month, and a customer signed immediately. Only later did he discover the contract made leaving expensive. Like the goat, he asked what it cost to get in and assumed getting out would be simple.",
+      confirm: "Ask what happens if you need to back out. The goat has a real reason to want water, but drinking solves only half his problem. Before signing a lease with a low introductory rent, check how long the commitment lasts.",
+      refute: "If we take the story to mean never trust anyone already in trouble, we’d rule out useful advice from people who know the situation well. The goat's mistake is acting on the fox's word before checking the exit for himself."
+    }
+  },
+  {
+    id: "father-and-his-sons",
+    name: "The Father and His Sons",
+    originalSource: halmFable(103),
+    sourceAnchor: "chap05",
+    moral: "People who stand together are harder to defeat.",
+    examples: {
+      retell: "A father got tired of urging his sons to stop quarrelling. He showed them that each stick broke easily, while none of them could break the sticks as a bundle. That was how their family worked too, he told them.",
+      shift: "A father asks his quarrelling sons to break a bundle of sticks. They try, and none can do it. He unties the bundle, hands them the sticks one at a time, and shows them how easily each one snaps.",
+      expand: "The eldest son braced the bundle against his knee. The sticks creaked but held. 'Give me that,' said his brother, and fared no better. Their father pulled the cord loose and handed each of them a twig. The small cracks came so quickly that none of the boys spoke.",
+      compress: "A father showed his quarrelling sons that sticks break easily one at a time but hold together in a bundle.",
+      moral: ["Opening moral. What none of us can withstand alone may be easy to withstand together.", "Closing moral. When the sons heard the sticks snap one by one, they heard what their quarrelling was doing to the family."],
+      pair: "Three tenants complained separately about a broken front door and got three promises. When they brought the same request to the landlord together, they got a repair date. Like the bundled sticks, they were harder to deal with one at a time once they stood together.",
+      confirm: "Working together can make a group harder to ignore. Each stick is easy to break when the others can't support it. When neighbors ask for the same repair together, it is harder to treat the problem as an isolated complaint.",
+      refute: "A bundle of sticks can't disagree about where it's going. People can, and sometimes they should. The lesson works when the group shares a good purpose and its members can still speak up about how to reach it."
+    }
+  },
+  {
+    id: "two-frogs",
+    name: "The Two Frogs",
+    originalSource: halmFable(74),
+    sourceAnchor: "chap141",
+    moral: "Consider what you will do if today's solution stops working.",
+    examples: {
+      retell: "Two frogs went looking for water after their pond dried up. They came to a well, and one was ready to move in. The other asked how they could ever climb back out if it dried up too.",
+      shift: "Two frogs leave a dried-up pond and find a deep well. One wants to jump in. The other looks at the steep sides and asks how they'll get out if the well runs dry.",
+      expand: "One frog leaned over the rim and saw the water bright at the bottom. 'Come on,' he said, shifting his feet for a jump. The other frog put a foot against the smooth stone. 'If it dries up,' she asked, 'which of those stones will you grip on the way back?'",
+      compress: "When two frogs found a well after their pond dried up, one asked how they would escape if the well dried up too.",
+      moral: ["Opening moral. Before you settle on an answer, think about what will happen if it fails.", "Closing moral. The first frog saw a place to live today. The second asked how they would leave it tomorrow."],
+      pair: "A shop moved its customer records to a new service. Before deleting the old copies, one employee asked how they would take the records with them if the new service closed. Like the cautious frog, she wanted to see a way back out.",
+      confirm: "Take a moment to plan for the failure you have just encountered. The first pond already dried up, so the chance that water can disappear is no surprise. If a freezer has broken once, make sure there is somewhere to take the food if the replacement fails.",
+      refute: "The cautious frog has a good question, but standing on the rim is no plan if both frogs are already drying out. The lesson is to weigh the danger of jumping against the danger of waiting, then find a way to act."
+    }
+  }
+];
+
+// Townsend’s Project Gutenberg edition and the Halm/First1KGreek edition.
+// The Crow and the Pitcher uses Bianor from the Paton Greek Anthology.
+const fableTexts = {
+  "chap97": {
+    "englishTitle": "The Fox and the Crow",
+    "english": [
+      "A CROW having stolen a bit of meat, perched in a tree and held it in her beak. A Fox, seeing this, longed to possess the meat himself, and by a wily stratagem succeeded. “How handsome is the Crow,” he exclaimed, “in the beauty of her shape and in the fairness of her complexion! Oh, if her voice were only equal to her beauty, she would deservedly be considered the Queen of Birds!” This he said deceitfully; but the Crow, anxious to refute the reflection cast upon her voice, set up a loud caw and dropped the flesh. The Fox quickly picked it up, and thus addressed the Crow: “My good Crow, your voice is right enough, but your wit is wanting.”"
+    ],
+    "greek": [
+      "Κόραξ κρέας ἁρπάσας ἐπί τινος δένδρου ἐκάθισεν· ἀλώπηξ δὲ θεασαμένη αὐτὸν καὶ βουλομένη τοῦ κρέως περιγενέσθαι, στᾶσα ἐπῄνει αὐτὸν ὡς εὐμεγέθη τε καὶ καλὸν, λέγουσα καὶ, ὡς πρέπει αὐτῷ μάλιστα τῶν ὀρνέων βασιλεύειν, καὶ τοῦτο πάντως ἄν γένοιτο, εἰ φωνὴν εἶχεν. Ὁ δὲ παραστῆσαι αὐτῇ βουλόμενος, ὅτι καὶ φωνὴν ἔχει, βαλὼν τὸ κρέας μεγάλως ἐκεκράγει· ἐκείνη δὲ προσδραμοῦσα καὶ τὸ κρέας ἁρπάσασα ἔφη· „ὦ κόραξ, ἔχεις τὰ πάντα· νοῦν μόνον κτῆσαι.“",
+      "Πρὸς ἄνδρα ἀνόητον ὁ λόγος εὔκαιρος."
+    ]
+  },
+  "chap12": {
+    "englishTitle": "The Hare and the Tortoise",
+    "english": [
+      "A HARE one day ridiculed the short feet and slow pace of the Tortoise, who replied, laughing: “Though you be swift as the wind, I will beat you in a race.” The Hare, believing her assertion to be simply impossible, assented to the proposal; and they agreed that the Fox should choose the course and fix the goal. On the day appointed for the race the two started together. The Tortoise never for a moment stopped, but went on with a slow but steady pace straight to the end of the course. The Hare, lying down by the wayside, fell fast asleep. At last waking up, and moving as fast as he could, he saw the Tortoise had reached the goal, and was comfortably dozing after her fatigue.",
+      "Slow but steady wins the race."
+    ],
+    "greek": [
+      "Χελώνη καὶ λαγωὸς περὶ ὀξύτητος ἢριζον· καὶ δὴ προθεσμίαν στήσαντες καὶ τόπον ἀπηλλάγησαν. Ὁ μὲν οὖν λαγωὸς διὰ τὴν φυσικὴν ὠκύτητα ἀμελήσας τοῦ δρόμου, πεσὼν παρὰ τὴν ὁδὸν ἐκοιμᾶτο, ἡ δὲ χελώνη συνειδυῖα ἑαυτῇ τὴν βραδύτητα, οὐ διἐλιπε τρέχουσα, καὶ οὕτω κοιμώμενον τὸν λαγωὸν παραδραμοῦσα εἰς τὸ βραβεῖον τῆς νίκης ἀφίκετο.",
+      "Ὁ λόγος δηλοῖ, ὅτι πολλάκις φύσιν ἀμελοῦσαν ὁ πόνος ἐνίκησε."
+    ]
+  },
+  "chap01": {
+    "englishTitle": "The Lion And The Mouse",
+    "english": [
+      "A LION was awakened from sleep by a Mouse running over his face. Rising up angrily, he caught him and was about to kill him, when the Mouse piteously entreated, saying: “If you would only spare my life, I would be sure to repay your kindness.” The Lion laughed and let him go. It happened shortly after this that the Lion was caught by some hunters, who bound him by strong ropes to the ground. The Mouse, recognizing his roar, came and gnawed the rope with his teeth, and set him free, exclaiming:",
+      "“You ridiculed the idea of my ever being able to help you, not expecting to receive from me any repayment of your favour; now you know that it is possible for even a Mouse to confer benefits on a Lion.”"
+    ],
+    "greek": [
+      "Λέοντος κοιμωμένου μῦς τῷ στόματι ἐπέδραμεν· ὁ δὲ ἐξαναστὰς καὶ συλλαβὼν αὐτὸν ἔμελλε καταθοινήσασθαι. Ὁ δʼ ἐδεήθη αὐτοῦ μὴ φαγεῖν αὐτὸν, λέγων, ὅτι σωθεὶς πολλὰς χάριτας αὐτῷ ἀποδώσει· γελάσας δὲ αὐτὸν ἀπέλυσε. Συνέβη οὖν αὐτὸν μετʼ οὐ πολὺ τῇ τοῦ μυὸς χάριτι περισωθῆναι. Ἐπειδὴ γὰρ συλληφθεὶς ὑπό τινων κυνηγῶν κάλῳ ἐδέθη ἐπί τινι δένδρῳ, τηνικαῦτα ὁ μῦς ἀκούσας αὐτοῦ στένοντος ἐλθὼν τὸν κάλων περιέτρωγε, καὶ λύσας ἔφη· „σὺ μὲν οὖν τότε μου κατεγέλασας, ὡς μὴ προσδοκῶν παρʼ ἐμοῦ ἀμοιβὴν κομίσασθαι· νῦν δʼ ἴσθι, ὅτι ἐστὶ καὶ παρὰ μυσὶ χάρις.“",
+      "Ὁ μῦθος δηλοῖ, ὅτι ἐν καιρῷ μεταβολῆς καὶ οἱ σφόδρα δυνατοὶ τῶν ἀσθενεστέρων ἐνδεεῖς γίνονται."
+    ]
+  },
+  "chap16": {
+    "englishTitle": "The Dog and the Shadow",
+    "english": [
+      "A DOG, crossing a bridge over a stream with a piece of flesh in his mouth, saw his own shadow in the water and took it for that of another Dog, with a piece of meat double his own in size. He immediately let go of his own, and fiercely attacked the other Dog to get his larger piece from him. He thus lost both: that which he grasped at in the water, because it was a shadow; and his own, because the stream swept it away."
+    ],
+    "greek": [
+      "Κύων κρέας ἔχουσα ποταμὸν διέβαινε· θεασαμένη δὲ τὴν ἑαυτῆς σκιὰν κατὰ τοῦ ὕδατος, ὑπέλαβεν ἑτέραν κύνα εἶναι, μεῖζον κρέας ἔχουσαν· διόπερ ἀφεῖσα τὸ ἴδιον ὥρμησεν ὡς τὸ ἐκείνης ἀφαιρησομένη. Συνέβη δʼ αὐτῇ ἀμφοτέρων στερηθῆναι, τοῦ μὲν μὴ ἐφικομένῃ, διότι μηδὲ ἦν, τοῦ δʼ, ὅτι ὑπὸ τοῦ ποταμοῦ παρεσύρη.",
+      "Πρὸς ἂνδρα πλεονέκτην ὁ λόγος εὔκαιρος."
+    ]
+  },
+  "chap192": {
+    "englishTitle": "The Crow and the Pitcher",
+    "english": [
+      "A CROW perishing with thirst saw a pitcher, and hoping to find water, flew to it with delight. When he reached it, he discovered to his grief that it contained so little water that he could not possibly get at it. He tried everything he could think of to reach the water, but all his efforts were in vain. At last he collected as many stones as he could carry and dropped them one by one with his beak into the pitcher, until he brought the water within his reach and thus saved his life.",
+      "Necessity is the mother of invention."
+    ],
+    "greek": [
+      "Καρφαλέος δίψει Φοίβου λάτρις εὖτε γυναικὸς\nεἶδεν ὑπὲρ τύμβου κρωσσίον ὀμβροδόκον,\nκλάγξεν ὑπὲρ χείλους, ἀλλ’ οὐ γένυς ἥπτετο βυσσοῦ.\nΦοῖβε, σὺ δ’ εἰς τέχνην ὄρνιν ἐκαιρομάνεις·\nχερμάδα δὲ †ψαλμῶν σφαῖρον πότον ἅρπαγι χείλει\nἔφθανε μαιμάσσων λαοτίνακτον ὕδωρ."
+    ]
+  },
+  "chap196": {
+    "englishTitle": "The Fox and the Grapes",
+    "english": [
+      "A FAMISHED FOX saw some clusters of ripe black grapes hanging from a trellised vine. She resorted to all her tricks to get at them, but wearied herself in vain, for she could not reach them. At last she turned away, hiding her disappointment and saying: “The Grapes are sour, and not ripe as I thought.”"
+    ],
+    "greek": [
+      "Ἀλώπηξ λιμώττουσα ὡς ἐθεάσατο ἐπί τινος ἀναδενδράδος βότρυας κρεμαμένους, ἠβουλήθη αὐτῶν περιγενέσθαι, καὶ οὐκ ἡδύνατο· ἀπαλλαττομένη δὲ πρὸς ἑαυτὴν εἶπεν· ,,ὄμφακές εἰσιν.“",
+      "Οὕτω καὶ τῶν ἀνθρώπων ἔνιοι, τῶν πραγμάτων ἐφικέσθαι μὴ δυνάμενοι διʼ ἀσθένειαν, τοὺς καιροὺς αἰτιῶνται."
+    ]
+  },
+  "chap55": {
+    "englishTitle": "The Shepherd’s Boy and the Wolf",
+    "english": [
+      "A SHEPHERD-BOY, who watched a flock of sheep near a village, brought out the villagers three or four times by crying out, “Wolf! Wolf!” and when his neighbors came to help him, laughed at them for their pains. The Wolf, however, did truly come at last. The Shepherd-boy, now really alarmed, shouted in an agony of terror: “Pray, do come and help me; the Wolf is killing the sheep;” but no one paid any heed to his cries, nor rendered any assistance. The Wolf, having no cause of fear, at his leisure lacerated or destroyed the whole flock.",
+      "There is no believing a liar, even when he speaks the truth."
+    ],
+    "greek": [
+      "Παιδίον πρόβατα νέμον, ὡς λύκον ἐρχόμενον πρὸς διαφθορὰν ὁρῶν, ἐπικαλούμενον τούς ἀγρότας ἔλεγε· ,,βοηθεῖτε ὧδε· ἔρχεται λύκος.“ Οἱ δὲ ἀγρόται τρέχοντες τοῦτον εὕρισκον μὴ ἀληθεύειν. Τοῦτο δὲ ποιήσαντος πολλάκις, εὕρισκον ψευδόμενον. Μετὰ δὲ ταῦτα τοῦ λύκου προσελθόντος, καὶ τοῦ παιδὸς βοῶντος ,,δεῦτε, λύκος,“ οὐκέτι τις ἐπίστευε προσδραμεῖν αὐτῷ καὶ βοηθῆσαι. Ὁ δὲ λύκος εὐρηκὼς ἄδειαν τὴν ποίμνην πᾶσαν διέφθειρεν εὐκόλως.",
+      "Ὅτι τοσοῦτον ὄφελος τῷ ψεύστῃ, ὅτι καὶ ἀληθῆ λέγων πολλάκις οὐ πιστεύεται."
+    ]
+  },
+  "chap243": {
+    "englishTitle": "The North Wind and the Sun",
+    "english": [
+      "THE NORTH WIND and the Sun disputed as to which was the most powerful, and agreed that he should be declared the victor who could first strip a wayfaring man of his clothes. The North Wind first tried his power and blew with all his might, but the keener his blasts, the closer the Traveler wrapped his cloak around him, until at last, resigning all hope of victory, the Wind called upon the Sun to see what he could do. The Sun suddenly shone out with all his warmth. The Traveler no sooner felt his genial rays than he took off one garment after another, and at last, fairly overcome with heat, undressed and bathed in a stream that lay in his path.",
+      "Persuasion is better than Force."
+    ],
+    "greek": [
+      "Βορέας καὶ Ἥλιος περὶ δυνάμεως ἤριζον· ἔδοξε δὲ αὐτοῖς ἐκείνῳ τὴν νίκην ἀπονεῖμαι, ὃς ἂν αὐτῶν ἄνθρωπον ὁδοιπόρον ἐκδύσῃ. Καὶ ὁ Βορέας ἀρξάμενος σφοδρὸς ἦν· τοῦ δὲ ἀνθρώπου ἀντεχομένου τῆς ἐσθῆτος, μᾶλλον ἐπέκειτο. Ὁ δὲ, ὑπὸ τοῦ ψύχους καταπονούμενος ἔτι μᾶλλον, καὶ περιττοτέραν ἐσθῆτα προσελάμβανεν, ἕως ἀποκαμών ὁ Βορέας τῷ Ἡλίῳ μετὰ τοῦτο παρέδωκε. Κἀκεῖνος τὸ μὲν πρῶτον μετρίως προσέλαμψε· τοῦ δὲ ἀνθρώπου τὰ περισσὰ τῶν ἱματίων ἀποτιθεμένου, σφοδρότερον τὸ καῦμα ἐπέτεινε, μέχρις οὐ πρὸς τὴν ἀλέαν ἀντέχειν μὴ δυνάμενος, ἀποδυσάμενος ποταμοῦ ῥέοντος ἐπὶ λουτρὸν ἀπῄει.",
+      "Ὁ λόγος δηλοῖ, ὅτι πολλάκις τὸ πείθειν τοῦ βιάζεσθαι ἀνυτικώτερόν ἐστι."
+    ]
+  },
+  "chap11": {
+    "englishTitle": "The Ants and the Grasshopper",
+    "english": [
+      "THE ANTS were spending a fine winter’s day drying grain collected in the summertime. A Grasshopper, perishing with famine, passed by and earnestly begged for a little food. The Ants inquired of him, “Why did you not treasure up food during the summer?” He replied, “I had not leisure enough. I passed the days in singing.” They then said in derision: “If you were foolish enough to sing all the summer, you must dance supperless to bed in the winter.”"
+    ],
+    "greek": [
+      "Χειμῶνος ὥρᾳ, τῶν σίτων βραχέντων, οἴ μύρμηκες ἔψυχον, τέττιξ δὲ λιμώττων ᾔτει αὐτούς τροφήν. Οί δὲ μύρμηκες εἶπον αὐτῷ· ,,διὰ τί τὸ θέρος οὐ συνῆγες τροφήν;“· Ο δὲ εἶπεν· ,,οὐκ ἐσχόλαζον, ἀλλʼ δὸν μουσικῶς.“ Οί δὲ γελάσαντες εἶπον· ,,ἀλλʼ εἰ θέρους ὥραις ηὔλεις, χειμῶνος ὀρχοῦ.“",
+      "Ὁ μῦθος δηλοῖ, ὅτι οὐ δεῖ τινα ἀμελεῖν ἐν παντὶ πράγματι, ἵνα μὴ λυπηθῇ καὶ κινδυνεύσῃ."
+    ]
+  },
+  "chap245": {
+    "englishTitle": "The Fox and the Crane",
+    "english": [
+      "A FOX invited a Crane to supper and provided nothing for his entertainment but some soup made of pulse, which was poured out into a broad flat stone dish. The soup fell out of the long bill of the Crane at every mouthful, and his vexation at not being able to eat afforded the Fox much amusement. The Crane, in his turn, asked the Fox to sup with him, and set before her a flagon with a long narrow mouth, so that he could easily insert his neck and enjoy its contents at his leisure. The Fox, unable even to taste it, met with a fitting requital, after the fashion of her own hospitality."
+    ],
+    "greek": [
+      "Οἱ τοιαῦτα προβλήματα καθιέντες οὐδὲν ἂν τῆς Αἰσωπείου γεράνου καὶ ἀλώπεκος ἐπιεικέστεροι πρὸς κοινωνίαν φανεῖεν· ὧν ἡ μὲν ἔτνος τι λιπαρὸν κατὰ λίθου πλατείας καταχεαμένη, ἠνία ἅμα γέλωτα παρέχουσαν· ἐξέφευγε γὰρ ὑγρότητι τὸ ἔτνος τὴν λεπτότητα τοῦ στόματος αὐτῆς. Ἐν μέρει τοίνυν ἡ γέρανος αὐτῇ καταγγείλασα δεῖπνον, ἐν λαγυνίδι προὔθηκε λεπτὸν ἐχούσῃ καὶ μακρὸν τράχηλον, ὥστε αὐτὴν μὲν καθιέναι τὸ στόμα ῥᾳδίως καὶ ἀπολαύειν, τὴν δὲ ἀλώπεκα, μὴ δυναμένην, κομίζεσθαι συμβολὰς πρεπούσας.",
+      "Οὕτω τοίνυν, ὅταν οἱ φιλόσοφοι παρὰ πότον εἰς λεπτὰ καὶ διαλεκτικὰ προβλήματα καταδύντες, ἐνοχλῶσι τοῖς πολλοῖς ἕπεσθαι μὴ δυναμένοις, ἐκεῖνοι δὲ πάλιν ἐπʼ ᾠδάς τινας καὶ διηγήματα φλυαρώδη καὶ λόγους βαναύσους καὶ ἀγοραίους ἐμβάλωσιν ἑαυτοὺς, οἴχεται τῆς συμποτικῆς κοινωνίας τὸ τέλος καὶ καθύβρισται Διόνυσος."
+    ]
+  },
+  "chap129": {
+    "englishTitle": "The Oak and the Reeds",
+    "english": [
+      "A VERY LARGE OAK was uprooted by the wind and thrown across a stream. It fell among some Reeds, which it thus addressed: “I wonder how you, who are so light and weak, are not entirely crushed by these strong winds.” They replied, “You fight and contend with the wind, and consequently you are destroyed; while we on the contrary bend before the least breath of air, and therefore remain unbroken, and escape.”",
+      "Stoop to conquer."
+    ],
+    "greek": [
+      "Δρῦν ἄνεμος ἐκριζώσας ἐν ποταμῷ ἔῤῥιψεν. Ἡ δὲ φερομένη τοὺς καλάμους ἐρωτᾷ· „πῶς ὑμεῖς, ἀσθενεῖς ὄντες καὶ λεπτοὶ, ὑπὸ τῶν βιαίων ἀνέμων οὐκ ἐκριζοῦσθε;“ Οἱ δὲ εἶπον· „ὑμεῖς τοῖς ἀνέμοις μάχεσθε καὶ ἀνθίστασθε, καὶ διὰ τοῦτο ἐκριζοῦσθε· ἡμεῖς δὲ, παντὶ ἀνέμῳ ὑποπίπτοντες, ἀβλαβεῖς διαμένομεν.“",
+      "Ὅτι οὐ δεῖ ἀνθίστασθαι τοῖς κρατοῦσιν, ἀλλʼ ὑποτάττεσθαι καὶ ὑπακούειν."
+    ]
+  },
+  "chap229": {
+    "englishTitle": "The Town Mouse and the Country Mouse",
+    "english": [
+      "A COUNTRY MOUSE invited a Town Mouse, an intimate friend, to pay him a visit and partake of his country fare. As they were on the bare plowlands, eating there wheat-stocks and roots pulled up from the hedgerow, the Town Mouse said to his friend, “You live here the life of the ants, while in my house is the horn of plenty. I am surrounded by every luxury, and if you will come with me, as I wish you would, you shall have an ample share of my dainties.” The Country Mouse was easily persuaded, and returned to town with his friend. On his arrival, the Town Mouse placed before him bread, barley, beans, dried figs, honey, raisins, and, last of all, brought a dainty piece of cheese from a basket. The Country Mouse, being much delighted at the sight of such good cheer, expressed his satisfaction in warm terms and lamented his own hard fate. Just as they were beginning to eat, someone opened the door, and they both ran off squeaking, as fast as they could, to a hole so narrow that two could only find room in it by squeezing. They had scarcely begun their repast again when someone else entered to take something out of a cupboard, whereupon the two Mice, more frightened than before, ran away and hid themselves. At last the Country Mouse, almost famished, said to his friend: “Although you have prepared for me so dainty a feast, I must leave you to enjoy it by yourself. It is surrounded by too many dangers to please me. I prefer my bare plowlands and roots from the hedgerow, where I can live in safety, and without fear.”"
+    ],
+    "greek": [
+      "Μῦς ἀρουραῖος ἀστικῷ γίνεται φίλος μυῒ, καὶ τὴν φιλίαν πιστούμενος πρῶτος εἰς ἀγρὸν τὸν ἀστικὸν παρελάμιβανε, καὶ ξενίαν αὐτῷ παρετίθει καὶ τράπεζαν, ἃ φέρειν οἶδε τοῖς ἐνοικοῦσιν ἀγρός. Ἀμειβόμενος δὲ τὴν ξενίαν ὁ ἀστικὸς εἰς ἄστυ τὸν ἀρουραῖον ἐκόμιζε, καὶ εἰς ἀνδρὸς εὐπόρου παρελάμβανεν οἶκον. Ὡς δὲ τῶν ὄντων ἤδη προσάπτεσθαι ἤθελον, προσιών τις ἀνέκοπτε· καὶ τοσαυτάκις τῆς ἐν τοῖς ὄψοις ἀπηλαύνοντο πείρας, ὁσάκις ἐπειρῶντο μεταλαμβάνειν. Καὶ τελευταῖον ὁ ἀρουραῖος„ ἄπειμι“ ἔφη, „τὴν ἐν ἀγροῖς προτιμῶν μετριότητα τῆς ἐν ἄστει τρυφῆς.“",
+      "Οὕτως οἱ μέτρια κτώμενοι τῶν πλουτούντων εἰσὶν αἱρετώτεροι."
+    ]
+  },
+  "chap02": {
+    "englishTitle": "The Wolf And The Lamb",
+    "english": [
+      "WOLF, meeting with a Lamb astray from the fold, resolved not to lay violent hands on him, but to find some plea to justify to the Lamb the Wolf’s right to eat him. He thus addressed him: “Sirrah, last year you grossly insulted me.” “Indeed,” bleated the Lamb in a mournful tone of voice, “I was not then born.” Then said the Wolf, “You feed in my pasture.” “No, good sir,” replied the Lamb, “I have not yet tasted grass.” Again said the Wolf, “You drink of my well.” “No,” exclaimed the Lamb, “I never yet drank water, for as yet my mother’s milk is both food and drink to me.” Upon which the Wolf seized him and ate him up, saying, “Well! I won’t remain supperless, even though you refute every one of my imputations.” The tyrant will always find a pretext for his tyranny."
+    ],
+    "greek": [
+      "Λύκος θεασάμενος ἄρνα ἀπό τινος ποταμοῦ πίνοντα, τοῦτον ἠβουλήθη μετά τινος εὐλόγου αἰτίας καταθοινήσασθαι. Διόπερ στὰς ἀνωτέρω ᾐτιᾶτο αὐτὸν ὡς θολοῦντα τὸ ὕδωρ, καὶ πίνειν αὐτὸν οὐκ ἐῶντα. Τοῦ δὲ λέγοντος, ὡς ἄκροις τοῖς χείλεσι πίνει, καὶ ἄλλως οὐ δυνατὸν, αὐτοῦ ἑστῶτος κάτω, ἐπάνω ταράσσειν τὸ ὕδωρ, ὁ λύκος ἀποτυχὼν ταύτης τῆς αἰτίας ἔφη· „ἀλλὰ πέρυσι τὸν πατέρα μου ἐλοιδόρησας.“ Εἰπόντος δὲ ἐκείνου, μηδέπω τότε γεννηθῆναι, ὁ λύκος ἔφη πρὸς αὐτόν· „κἂν σὺ ἀπολογιῶν εὐπορῇς, ἐγώ σε οὐχ ἧττον κατέδομαι.“",
+      "Ὁ λόγος δηλοῖ, ὅτι οἷς πρόθεσίς ἐστιν ἀδικεῖν, παρʼ αὐτοῖς οὐδὲ δικαία ἀπολογία ἰσχύει."
+    ]
+  },
+  "chap31": {
+    "englishTitle": "The Fox and the Goat",
+    "english": [
+      "A FOX one day fell into a deep well and could find no means of escape. A Goat, overcome with thirst, came to the same well, and seeing the Fox, inquired if the water was good. Concealing his sad plight under a merry guise, the Fox indulged in a lavish praise of the water, saying it was excellent beyond measure, and encouraging him to descend. The Goat, mindful only of his thirst, thoughtlessly jumped down, but just as he drank, the Fox informed him of the difficulty they were both in and suggested a scheme for their common escape. “If,” said he, “you will place your forefeet upon the wall and bend your head, I will run up your back and escape, and will help you out afterwards.” The Goat readily assented and the Fox leaped upon his back. Steadying himself with the Goat’s horns, he safely reached the mouth of the well and made off as fast as he could. When the Goat upbraided him for breaking his promise, he turned around and cried out, “You foolish old fellow! If you had as many brains in your head as you have hairs in your beard, you would never have gone down before you had inspected the way up, nor have exposed yourself to dangers from which you had no means of escape.”",
+      "Look before you leap."
+    ],
+    "greek": [
+      "Ἀλώπηξ πεσοῦσα εἰς φρέαρ, ἐπάναγκες ἔμενε, πρὸς ιὴν ἀνάβασιν ἀμηχανοῦσα· τράγος δὲ δίψῃ συνεχόμενος ὡς ἐγένετο κατὰ τὸ αὐτὸ φρέαρ, θεασάμενος αὐτὴν, ἐπυνθάνετο, εἰ καλὸν εἴη τὸ ὕδωρ· ἡ δὲ, τὴν δυστυχίαν ἀσμενισαμένη, πολὺν ἔπαινον τοῦ ὕδατος κατέτεινε, λέγουσα, ὡς χρηστὸν εἴη, καὶ καταβῆναι αὐτῷ παρῄνει. Ὁ δὲ ἀμελετήτως κατῆλθε διὰ μόνην ἐπιθυμίαν, καὶ ἅμα τῷ τὴν δίψαν σβέσαι, μετὰ τῆς ἀλώπεκος ἐσκόπει τὴν ἄνοδον· καὶ ἡ ἀλώπηξ χρήσιμον. τι ἔφη ἐπινενοηκέναι εἰς τὴν ἀμφοτέρων σωτηρίαν· „ εἰ γὰρ θελήσεις τοὺς ἐμπροσθίους πόδας τῷ τοίχῷ προσερεῖσαι, ἐγκλίνας τὰ κέρατα, ἀναδραμοῦσα αὐτὴ διὰ τοῦ σοῦ νώτου καὶ σὲ ἀναβιβάσω.“ Τοῦ δὲ καὶ πρὸς τὴν δευτέραν παραίνεσιν ἑτοίμως ὑπηρετήσαντος, ἡ ἀλώπηξ ἁλομένη διὰ τῶν σκελῶν αὐτοῦ ἐπὶ τὸν νῶτον ἀνέβη, καὶ ἀπʼ ἐκείνου ἐπὶ τὰ κέρατα διερεισαμένη, ἐπὶ τὸ στόμα τοῦ φρέατος ἀνελθοῦσα ἀπηλλάττετο. Τοῦ δὲ τράγου μεμφομένου αὐτὴν, ὡς τὰς ὁμολογίας παραβαίνουσαν, ἐπιστραφεῖσα εἶπεν· ,,ὦ οὗτος, ἀλλʼ εἰ τοσαύτας φρένας εἶχες, ὅσας ἐν τῷ πώγωνι τρίχας, οὐ πρότερον δὴ κατεβεβήκεις, πρὶν ἢ τὴν ἄνοδον ἐσκέψω.“",
+      "Οὕτω καὶ τῶν ἀνθρώπων τοὺς φρονίμους δεῖ πρότερον τὰ τέλη τῶν πραγμάτων σκοπεῖν, εἶθʼ οὕτως αὐτοῖς ἐπιχειρεῖν."
+    ]
+  },
+  "chap05": {
+    "englishTitle": "The Father And His Sons",
+    "english": [
+      "A FATHER had a family of sons who were perpetually quarreling among themselves. When he failed to heal their disputes by his exhortations, he determined to give them a practical illustration of the evils of disunion; and for this purpose he one day told them to bring him a bundle of sticks. When they had done so, he placed the faggot into the hands of each of them in succession, and ordered them to break it in pieces. They tried with all their strength, and were not able to do it. He next opened the faggot, took the sticks separately, one by one, and again put them into his sons’ hands, upon which they broke them easily. He then addressed them in these words: “My sons, if you are of one mind, and unite to assist each other, you will be as this faggot, uninjured by all the attempts of your enemies; but if you are divided among yourselves, you will be broken as easily as these sticks.”"
+    ],
+    "greek": [
+      "Γεωργοῦ παῖδες ἐστασίαζον· ὁ δʼ, ὡς πολλὰ παραινῶν οὐκ ἡδύνατο πεῖσαι αὐτούς λόγοις μεταβάλλεσθαι, ἔγνω δεῖν πρᾶγμα τοῦτο πρᾶξαι. Καὶ παρηῄνεσεν αὐτοῖς ῥάβδων δέσμην κομίσαι. Τῶν δὲ τὸ προσταχθὲν ποιησάντων, τὸ μὲν πρῶτον δοὺς αὐτοῖς ἀθρόας τὰς ῥάβδους ἐκέλευσε κατεάσσειν· ἐπειδὴ δὲ καὶ περιβιαζόμενοι οὐκ ἠδύναντο, ἐκ δευτέρου λύσας τὴν δέσμην ἀνὰ μίαν αὐτοῖς ῥάβδον ἐδίδου· τῶν δὲ ῥᾳδίως κατακλώντων, ἔφη· ,,ἀτὰρ οὖν καὶ ὑμεῖς, ὦ παῖδες, ἐὰν μὲν ὁμοφρονῆτε, ἀχείρωτοι τοῖς ἐχθροῖς ἔσεσθε· ἐὰν δὲ στασιάζητε, εὐάλωτοι.“",
+      "Ὁ λόγος δηλοῖ, ὅτι τοσοῦτον ἰσχυρότερόν ἐστιν ἡ ὁμόνοια, ὅσον εὐκαταγώνιστος ἡ στάσις."
+    ]
+  },
+  "chap141": {
+    "englishTitle": "The Two Frogs",
+    "english": [
+      "TWO FROGS dwelt in the same pool. When the pool dried up under the summer’s heat, they left it and set out together for another home. As they went along they chanced to pass a deep well, amply supplied with water, and when they saw it, one of the Frogs said to the other, “Let us descend and make our abode in this well: it will furnish us with shelter and food.” The other replied with greater caution, “But suppose the water should fail us. How can we get out again from so great a depth?”",
+      "Do nothing without a regard to the consequences."
+    ],
+    "greek": [
+      "Βάτραχοι δύο ἐν λίμνῃ ἐνέμοντο· θέρους δὲ ξηρανθείσης τῆς λίμνης, ἐκείνην καταλιπόντες ἐπεζήτουν ἑτέραν. Καὶ δὴ βαθεῖ περιέτυχον φρέατι, ὅπερ ἰδὼν ἅτερος θατέρῳ φησί· ,,συγκατέλθωμεν, ὦ οὗτος, εἰς τόδε τὸ φρέαρ.“ Ὁ δὲ ὑπολαβών εἶπεν· „ἂν οὖν καὶ τὸ ἐνθάθε ὕδωρ ξηρανθῇ, πῶς ἀναβησόμεθα;“",
+      "Ὁ μῦθος δηλοῖ, ὅτι οὐ δεῖ ἀπερισκέπτως προσιέναι τοῖς πράγμασιν."
+    ]
+  }
+};
+
+
+const exerciseKeys = Object.keys(exercises);
+const byId = (id) => document.getElementById(id);
+const fableTitle = byId("fable-title");
+const exerciseTitle = byId("exercise-title");
+const fullFable = byId("full-fable");
+const workedExample = byId("worked-example");
+const shareLink = byId("share-link");
+const drawLink = byId("draw-link");
+const linkFeedback = byId("link-feedback");
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+
+function draw(options, previous) {
+  const pool = options.filter((option) => option !== previous);
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+let fable;
+let exerciseKey;
+
+function drawUrl() {
+  const url = new URL(location.pathname, location.origin);
+  url.searchParams.set("fable", fable.id);
+  url.searchParams.set("exercise", exerciseKey);
+  if (fullFable.open) url.searchParams.set("full", "1");
+  if (!workedExample.open) url.searchParams.set("example", "0");
+  return url;
+}
+
+function rememberDraw(method = "replaceState") {
+  const url = drawUrl();
+  if (url.href !== location.href) history[method](null, "", url);
+}
+
+function clearShareLink() {
+  shareLink.hidden = true;
+  linkFeedback.textContent = "";
+}
+
+function restoreDraw(announce = false) {
+  const params = new URLSearchParams(location.search);
+  fable = fables.find((item) => item.id === params.get("fable")) ?? draw(fables);
+  const requestedExercise = params.get("exercise");
+  exerciseKey = exerciseKeys.includes(requestedExercise) ? requestedExercise : draw(exerciseKeys);
+  fullFable.open = params.get("full") === "1";
+  workedExample.open = params.get("example") !== "0";
+  clearShareLink();
+  render(announce);
+  rememberDraw();
+}
+
+function fillParagraphs(id, texts) {
+  const paragraphs = texts.map((text) => {
+    const paragraph = document.createElement("p");
+    paragraph.textContent = text;
+    return paragraph;
+  });
+  byId(id).replaceChildren(...paragraphs);
+}
+
+function render(announce = false) {
+  const exercise = exercises[exerciseKey];
+  fableTitle.textContent = fable.name;
+  exerciseTitle.textContent = exercise.name;
+  byId("moral").textContent = fable.moral;
+  const fableSource = byId("fable-source");
+  fableSource.href = fable.originalSource.url;
+  fableSource.textContent = fable.originalSource.label;
+  fableSource.hreflang = "grc";
+
+  const fableTranslation = byId("fable-translation");
+  fableTranslation.href = aesopEdition + "#" + fable.sourceAnchor;
+  fableTranslation.setAttribute("aria-label", fable.name + " in Townsend’s English edition");
+
+  const edition = fableTexts[fable.sourceAnchor];
+  byId("english-title").textContent = edition.englishTitle;
+  fillParagraphs("english-text", edition.english);
+  fillParagraphs("greek-text", edition.greek);
+
+  const exerciseSource = byId("exercise-source");
+  exerciseSource.href = exercise.source.url;
+  exerciseSource.textContent = exercise.source.label;
+  const sourceNote = byId("exercise-source-note");
+  sourceNote.textContent = exercise.sourceNote ?? "";
+  sourceNote.hidden = !exercise.sourceNote;
+
+  const steps = exercise.steps.map((step) => {
+    const item = document.createElement("li");
+    item.textContent = step;
+    return item;
+  });
+  byId("instructions").replaceChildren(...steps);
+
+  fillParagraphs("example", [fable.examples[exerciseKey]].flat());
+  if (announce) byId("announcement").textContent = fable.name + ". Exercise: " + exercise.name + ".";
+}
+
+function animate(reel) {
+  if (motion.matches) return;
+  reel.getAnimations().forEach((animation) => animation.cancel());
+  reel.animate(
+    [{ opacity: .1, transform: "translateY(-65%)" }, { opacity: 1, transform: "translateY(0)" }],
+    { duration: 270, easing: "cubic-bezier(.2, .8, .3, 1)" }
+  );
+}
+
+function spin(reels) {
+  if (reels.includes("fable")) {
+    fable = draw(fables, fable);
+    fullFable.open = false;
+    animate(fableTitle);
+  }
+  if (reels.includes("exercise")) {
+    exerciseKey = draw(exerciseKeys, exerciseKey);
+    animate(exerciseTitle);
+  }
+  clearShareLink();
+  render(true);
+  rememberDraw("pushState");
+}
+
+async function copyDrawLink() {
+  const url = drawUrl();
+  drawLink.value = url.href;
+  shareLink.hidden = false;
+  try {
+    await navigator.clipboard.writeText(url.href);
+    if (!shareLink.hidden && url.href === drawLink.value) linkFeedback.textContent = "Link copied.";
+  } catch {
+    if (shareLink.hidden || url.href !== drawLink.value) return;
+    drawLink.focus();
+    drawLink.select();
+    linkFeedback.textContent = "Copy the selected link.";
+  }
+}
+
+byId("spin-all").addEventListener("click", () => spin(["fable", "exercise"]));
+byId("spin-fable").addEventListener("click", () => spin(["fable"]));
+byId("spin-exercise").addEventListener("click", () => spin(["exercise"]));
+byId("copy-link").addEventListener("click", copyDrawLink);
+for (const disclosure of [fullFable, workedExample]) {
+  disclosure.addEventListener("toggle", () => {
+    if (drawUrl().href !== location.href) clearShareLink();
+    rememberDraw();
+  });
+}
+window.addEventListener("popstate", () => restoreDraw(true));
+byId("fable-count").textContent = fables.length;
+restoreDraw();
+</script>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <p class="eyebrow">The Progymnasmata <span aria-hidden="true">/</span> <span lang="grc">μῦθος</span></p>
+      <h1>Fable Slot Machine</h1>
+      <p class="intro">Spin for one of <span id="fable-count"></span> fables and a classical speaking exercise. Then respond aloud in your own words.</p>
+    </header>
+
+    <section class="machine" aria-label="Slot machine">
+      <div class="machine-top">
+        <div class="machine-heading">
+          <span class="asterisk" aria-hidden="true">✦</span>
+          <p class="eyebrow">Your draw</p>
+        </div>
+        <div class="machine-actions">
+          <button type="button" id="copy-link">Copy link</button>
+          <button class="spin-all" type="button" id="spin-all">Spin all</button>
+        </div>
+      </div>
+      <div class="reels">
+        <div class="reel">
+          <div class="reel-top">
+            <p class="eyebrow">Fable reel</p>
+            <button type="button" id="spin-fable" aria-controls="fable-title moral fable-source fable-translation full-fable example">Spin fable</button>
+          </div>
+          <div class="window"><h2 id="fable-title"></h2></div>
+        </div>
+        <div class="reel">
+          <div class="reel-top">
+            <p class="eyebrow">Exercise reel</p>
+            <button type="button" id="spin-exercise" aria-controls="exercise-title instructions exercise-source example">Spin exercise</button>
+          </div>
+          <div class="window"><h2 id="exercise-title"></h2></div>
+        </div>
+      </div>
+      <p role="status" id="announcement" class="sr-only"></p>
+      <div id="share-link" class="share-link" hidden>
+        <label for="draw-link">Draw link</label>
+        <input type="url" id="draw-link" readonly spellcheck="false">
+        <p role="status" id="link-feedback" class="link-feedback"></p>
+      </div>
+    </section>
+
+    <div class="assignment">
+      <section class="instructions-panel" aria-labelledby="instruction-heading">
+        <h2 id="instruction-heading" class="eyebrow"><span aria-hidden="true">✦</span> How to do it</h2>
+        <ol id="instructions"></ol>
+        <p class="source-link"><strong>Exercise source</strong> <a id="exercise-source" target="_blank" rel="noopener"></a></p>
+        <p class="source-note" id="exercise-source-note" hidden></p>
+      </section>
+      <section class="story-panel" aria-labelledby="story-heading">
+        <h2 id="story-heading" class="eyebrow"><span aria-hidden="true">✦</span> The fable</h2>
+        <details id="full-fable" class="full-fable">
+          <summary><span class="when-closed">Show full fable</span><span class="when-open">Hide full fable</span></summary>
+          <div class="edition-text">
+            <h3>English · George Fyler Townsend</h3>
+            <p id="english-title" class="edition-title"></p>
+            <div id="english-text"></div>
+            <h3>Ancient Greek</h3>
+            <div id="greek-text" lang="grc"></div>
+            <p class="source-note">The English and Greek editions can differ in their wording and details.</p>
+          </div>
+        </details>
+        <p class="moral"><strong>Moral</strong> <span id="moral"></span></p>
+        <p class="source-link"><strong>Fable source</strong> <a id="fable-source" target="_blank" rel="noopener"></a></p>
+        <p class="source-note"><a id="fable-translation" target="_blank" rel="noopener">Townsend’s English version</a></p>
+      </section>
+      <details id="worked-example" class="worked-example" open>
+        <summary>Spoken example</summary>
+        <div id="example"></div>
+      </details>
+    </div>
+
+    <noscript><p>The slot machine needs JavaScript to draw fables and exercises.</p></noscript>
+    <footer>
+      <p>The Greek links point to surviving versions of the fables. The speaking prompts adapt the ancient exercises, and the spoken examples were made for this tool.</p>
+      <p>Greek texts from Halm’s edition use the <a href="https://github.com/OpenGreekAndLatin/First1KGreek/blob/master/data/tlg0096/tlg002/tlg0096.tlg002.1st1K-grc1.xml">First1KGreek transcription</a> under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+    </footer>
+  </main>
+</body>
+</html>
