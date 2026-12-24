@@ -133,7 +133,8 @@ li::marker { color: #3b5845; font-weight: 700; }
 .historical-passage + .historical-passage { border-top: 1px solid var(--rule); margin-top: .9rem; padding-top: .9rem; }
 .historical-passage h3 { margin: .25rem 0 0; font-size: 1rem; color: #3b5845; }
 .historical-work { margin: .1rem 0 .55rem; font-size: .875rem; color: var(--muted); }
-.historical-context, .historical-gloss { margin: .45rem 0 0; }
+.historical-context { margin: .45rem 0 0; }
+.historical-language { margin: .85rem 0 0; font-weight: 650; }
 .historical-passage blockquote { margin: .6rem 0; padding-left: .7rem; border-left: 3px solid var(--rule); font: 1.1rem/1.55 var(--serif); white-space: pre-line; }
 #example { padding: 0 .9rem .85rem; font: 1.09rem/1.55 var(--serif); }
 #example p { margin: 0; }
@@ -684,7 +685,12 @@ const historicalExamples = {
 Lehre.
 Hüte dich, wenn der Fuchs den Raben lobt. Hüte dich vor Schmeichlern, so schinden und schaben etc.`,
       language: "de",
-      gloss: "Watch out when the fox praises the raven.",
+      english: `A raven had stolen a cheese. He perched high in a tree and was about to eat it. But being a raven, he could not keep quiet as he ate. A fox heard him croaking over the cheese, ran up, and said, “Oh, Raven, in all my life I have never seen a bird with finer feathers or a handsomer form than yours. If only your singing voice were as beautiful, you would deserve to be crowned king of all the birds.”
+
+The praise and flattery tickled the raven. He set out to show off his lovely singing voice. As soon as he opened his beak, the cheese fell out. The fox snatched it up, gobbled it down, and laughed at the foolish raven.
+
+Moral.
+Watch out when the fox praises the raven. Beware of flatterers who fleece and scrape you, and the like.`,
       url: "https://www.nibelungenlied-gesellschaft.de/nlg/beitraege/martin-luthers-poetische-fabeln/#:~:text=Vom%20Raben%20und%20Fuchs",
       source: "Read Luther’s German text"
     },
@@ -800,7 +806,15 @@ D’estre le Rat, exempt d’ingratitude:
 J’entends, si Dieu te donne autant d’affaire,
 Qu’au grand Lyon: ce qu’il ne vueille faire`,
       language: "fr",
-      gloss: "Come see me now and play the lion. I’ll do my utmost to play the rat and repay your kindness.",
+      english: `So the rat found his chance to come to the aid of the lion who had helped him. “Hush, lion in bonds,” he said. “I’ll loose your bonds now. You deserve it, for you have a generous heart. You showed it well when you set me free. You helped me in fine lion fashion. Now you’ll be helped in rat fashion.”
+
+Then the lion opened his two great eyes wide and turned them a little toward the rat. “Oh, you poor little vermin,” he said, “you’ve brought no tool and have no means to help me. You’ve no knife, pruning hook, or little billhook to cut a rope or even a cord and get me out of this tight spot. Go and hide before the cat sees you.”
+
+“Sir Lion,” said the son of a mouse, “your speech did make me smile. Don’t worry. I have knives enough, made of fine white bone and sharper than a saw. My gums and mouth are their sheath. They’ll cut the rope that presses so close against you. I’ll see it done.”
+
+Then Sir Rat started biting through the thick rope. True, it kept him busy for quite a while. He gnawed at it time and again until at last the whole thing snapped. The lion made off at once, saying to himself that no kindness is ever wasted, wherever it is done.
+
+There’s the tale in rhyme. It’s a long tale, but an old one, as Aesop and more than a million others can attest. Now come see me and play the lion. I’ll give my effort, wit, and care to playing the rat and proving grateful. I mean, if God ever gives you as much trouble as he gave that great lion. May he never do so.`,
       url: "https://ipoesie.eu/epistre-a-son-amy-lyon/",
       source: "Read Marot’s full verse letter"
     }
@@ -814,10 +828,13 @@ Qu’au grand Lyon: ce qu’il ne vueille faire`,
       url: "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0607.tlg001.1st1K-grc1:3/",
       source: "Read Theon’s full exercise in Greek",
       language: "grc",
-      gloss: "You should note that often those hankering for greater things destroy themselves as well as losing what they have.",
+      english: `Here is how we add a moral. After telling a fable, we try to supply a maxim that fits it. For example, a dog was carrying a piece of meat beside a river. He saw his own reflection in the water and took it for another dog with a bigger piece. He dropped the meat he had, leapt into the river to snatch the other piece, and went under.
+
+We would draw the lesson this way. Those who reach for greater things often destroy themselves along with what they already have.
+
+A single fable can yield several morals if we take our starting point from each event in the story. Conversely, any number of fables can illustrate one moral. We can give students the plain meaning of a moral and ask them to make up a fable suited to the point we have given them. They will be able to do this readily once they have learned plenty of fables, some taken from old writings, some they have only heard, and some they have made up themselves.`,
       translationUrl: "https://www.sbl-site.org/wp-content/uploads/2024/11/KennedyProgymnasmata.pdf#page=44",
       translationSource: "Read Kennedy’s English translation",
-      glossLabel: "English excerpt"
     },
     {
       author: "Martin Luther",
@@ -833,7 +850,11 @@ Qu’au grand Lyon: ce qu’il ne vueille faire`,
       context: "Luther proposes discussing fables at the dinner table. For the dog, he gives the household a practical interpretation about risking what one already has.",
       passage: "Und daß ich ein Exempel gebe, der Fabeln wohl zu gebrauchen, wenn ein Hausvater über Tisch will Kurzweil haben, die nützlich ist, kann er sein Weib, Kind, Gesinde fragen: Was bedeutet diese oder diese Fabel? und beide sie und sich darin üben. Wie die fünfte Fabel, vom Hund mit dem Stück Fleisch im Maul, bedeutet: Wenn einem Knecht oder Magd zu wohl ist, und wills bessern, so gehts ihm wie dem Hund, daß sie das Gute verlieren, und jenes Bessere nicht kriegen. Item, wenn sich ein Knecht an den andern hängt und sich verführen läßt, daß es ihm gehe, wie dem Frosch an die Maus gebunden, in der dritten Fabel, die der Weihe alle beide fraß. Und so fortan in den andern Fabeln mit Lieb, mit Leid, mit Dräuen und Locken, wie man vermag, ohne daß wir müssen das Unsere bei ihnen tun.",
       language: "de",
-      gloss: "They lose the good thing they have and never get the better one.",
+      english: `Let me give an example of how to make good use of fables. If a father wants some useful amusement at the dinner table, he can ask his wife, child, and servants, “What does this fable or that one mean?” He can give them practice at it and get some practice himself.
+
+Take the fifth fable, about the dog with a piece of meat in its mouth. If a manservant or maidservant is doing quite well and wants to do still better, the same thing happens to them as to the dog. They lose the good thing they have and never get the better one. Again, if one servant attaches himself to another and lets himself be led astray, he may end up like the frog tied to the mouse in the third fable. The kite ate them both.
+
+And so on with the other fables, with affection and sorrow, with threats and enticements, as best one can, without our having to intervene ourselves.`,
       url: "https://ubdocs.aau.at/open/voll/altbestand/AC04512163.pdf#page=177",
       source: "Read Luther’s preface in the scanned German edition"
     }
@@ -849,8 +870,13 @@ Qu’au grand Lyon: ce qu’il ne vueille faire`,
       url: "https://ancientlibrary.net/aphthonius-progymnasmata/#:~:text=Θέρους%20ἦν%20ἀκμὴ",
       source: "Read Aphthonius’s exercise in Greek",
       language: "grc",
-      gloss: "Thus youth, if it will not work, fares badly in old age.",
-      glossLabel: "English excerpt",
+      english: `Fable began with poets and came into common use among orators as a way of giving advice. A fable is a made-up story that presents an image of the truth. It is called Sybaritic, Cilician, or Cyprian after those who devised it. It is more often called Aesopic, since Aesop wrote fables better than anyone else.
+
+One kind of fable is rational, another is ethical, and a third is mixed. A rational fable imagines a human being doing something. An ethical fable depicts the character of creatures without reason. A mixed fable includes both, creatures with reason and creatures without it. The advice for whose sake the fable is told is called an opening moral if you put it first, or a closing moral if you add it at the end.
+
+An ethical fable about cicadas and ants, urging young people to work.
+
+It was the height of summer. The cicadas struck up a loud song, while the ants went to work gathering produce to feed themselves through the winter. When winter came, the ants lived on what they had worked for, while the cicadas’ pleasure ended in want. So those who are unwilling to work in their youth fare badly in old age.`,
       translationUrl: "https://people.umass.edu/dfleming/E388%20Aphthonius%20Progymnasmata.pdf#page=1",
       translationSource: "Read Heath’s English translation"
     },
@@ -936,7 +962,26 @@ On threshed-out straw, and spelt and darnels ate.`,
 Lehre.
 Der Welt Lauf ist: Wer fromm sein will, der muss leiden, sollt man eine Sache vom alten Zaun brechen. Denn Gewalt geht vor Recht. Wenn man dem Hunde zu will, so hat er das Leder gefressen.`,
       language: "de",
-      gloss: "For force takes precedence over justice.",
+      english: `A wolf and a little lamb happened to come to the same brook to drink. The wolf drank upstream, while the lamb drank far below him. As soon as the wolf noticed the lamb, he ran up to it and said, “Why are you muddying my water so I can’t drink?”
+
+“How can I muddy your water?” asked the lamb. “You’re drinking upstream from me. You could muddy mine, if you wanted to.”
+
+“What?” said the wolf. “Are you cursing me as well?”
+
+“I’m not cursing you,” said the lamb.
+
+“Well, your father did the same thing to me six months ago,” said the wolf.
+
+“I wasn’t even born then,” said the lamb. “How can I pay for what my father did?”
+
+“Then you’ve been gnawing at my meadows and fields and spoiling them,” said the wolf.
+
+“How could I have?” said the lamb. “I haven’t any teeth.”
+
+“Well,” said the wolf, “say all you like to excuse yourself. I’m not going without a meal today.” And with that he killed the innocent little lamb and ate it.
+
+Moral.
+This is the way of the world. Those who mean to do right must suffer, even if someone has to dredge up an old quarrel to make them suffer. Force takes precedence over justice. When someone is out to get the dog, the dog has eaten the leather.`,
       url: "https://www.nibelungenlied-gesellschaft.de/nlg/beitraege/martin-luthers-poetische-fabeln/#:~:text=Denn%20Gewalt%20geht%20vor%20Recht",
       source: "Read Luther’s German text"
     },
@@ -1006,8 +1051,9 @@ Moral: Persuasion is better than Force. And Public Diplomacy is better than Gunb
       url: "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0545.tlg001.perseus-grc2:2/#:~:text=Λίβυες%20δὲ%20κόρακες",
       source: "Read Aelian’s account in Greek",
       language: "grc",
-      gloss: "And when the water gets too low they gather pebbles in their mouth and claws and drop them into the earthenware vessel.",
-      glossLabel: "English excerpt",
+      english: `The Egyptian ravens that live along the Nile at first look like beggars asking passing sailors for something to eat. If they get something, they settle down. If they get nothing, they swoop down together, perch on the yardarm, and chew through the ropes and their lashings.
+
+The ravens of Libya behave this way. When people, afraid of going thirsty, draw water, they fill their jars and set them on the rooftops, where the air keeps the water from spoiling. The ravens lean over and drink as far down as their beaks can reach. When the level drops, they carry pebbles in their beaks and claws and drop them into the clay jar. The weight forces the stones down, and they sink. The water, squeezed aside, rises. In this ingenious way the ravens get a drink. By some hidden instinct they know that two bodies cannot occupy the same space.`,
       translationUrl: "https://www.attalus.org/translate/animals2.html#48",
       translationSource: "Read Scholfield’s English translation"
     },
@@ -1146,16 +1192,16 @@ function renderHistoricalExamples() {
     passage.querySelector(".historical-work").textContent = entry.work;
     passage.querySelector(".historical-context").textContent = entry.context;
 
-    const quote = passage.querySelector("blockquote");
+    const quote = passage.querySelector(".historical-original");
     quote.textContent = entry.passage;
     quote.cite = entry.url;
     quote.lang = entry.language ?? "en";
 
-    if (entry.gloss) {
-      const gloss = passage.querySelector(".historical-gloss");
-      gloss.querySelector("strong").textContent = entry.glossLabel ?? "English gloss";
-      gloss.querySelector("span").textContent = entry.gloss;
-      gloss.hidden = false;
+    if (entry.english) {
+      const english = passage.querySelector(".historical-english");
+      english.querySelector("blockquote").textContent = entry.english;
+      english.hidden = false;
+      passage.querySelector(".historical-original-label").hidden = false;
     }
 
     const source = passage.querySelector(".source-link a");
@@ -1351,8 +1397,12 @@ restoreDraw();
         <h3></h3>
         <p class="historical-work"></p>
         <p class="historical-context"></p>
-        <blockquote></blockquote>
-        <p class="historical-gloss" hidden><strong></strong> <span></span></p>
+        <div class="historical-english" hidden>
+          <p class="historical-language">English translation</p>
+          <blockquote lang="en"></blockquote>
+        </div>
+        <p class="historical-language historical-original-label" hidden>Original text</p>
+        <blockquote class="historical-original"></blockquote>
         <p class="source-link"><a target="_blank" rel="noopener"></a></p>
         <p class="source-note historical-translation" hidden><a target="_blank" rel="noopener"></a></p>
         <p class="source-note historical-licence" hidden>Contains Parliamentary information licensed under the <a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/" target="_blank" rel="noopener">Open Parliament Licence v3.0</a>.</p>
