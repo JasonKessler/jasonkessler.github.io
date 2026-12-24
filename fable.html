@@ -127,7 +127,14 @@ li { padding-left: .25rem; }
 li + li { margin-top: .35rem; }
 li::marker { color: #3b5845; font-weight: 700; }
 .worked-example { border: 1px solid #d9c9a7; border-radius: .5rem; background: #efe5ce; }
-.worked-example summary { padding: .6rem .88rem; font-weight: 675; cursor: pointer; }
+.historical-examples { border: 1px solid var(--rule); border-radius: .5rem; background: #fcf7ec; }
+.worked-example summary, .historical-examples summary { padding: .6rem .88rem; font-weight: 675; cursor: pointer; }
+#historical-passages { padding: 0 .9rem .9rem; }
+.historical-passage + .historical-passage { border-top: 1px solid var(--rule); margin-top: .9rem; padding-top: .9rem; }
+.historical-passage h3 { margin: .25rem 0 0; font-size: 1rem; color: #3b5845; }
+.historical-work { margin: .1rem 0 .55rem; font-size: .875rem; color: var(--muted); }
+.historical-context, .historical-gloss { margin: .45rem 0 0; }
+.historical-passage blockquote { margin: .6rem 0; padding-left: .7rem; border-left: 3px solid var(--rule); font: 1.1rem/1.55 var(--serif); white-space: pre-line; }
 #example { padding: 0 .9rem .85rem; font: 1.09rem/1.55 var(--serif); }
 #example p { margin: 0; }
 #example p + p { margin-top: .6rem; }
@@ -666,12 +673,128 @@ const fableTexts = {
   }
 };
 
+const historicalExamples = {
+  "fox-and-crow": [
+    {
+      author: "Martin Luther",
+      work: "Fables, “Vom Raben und Fuchs” · 1530",
+      context: "Luther ends his German retelling by warning the reader about people who use praise for their own advantage.",
+      passage: "Hüte dich, wenn der Fuchs den Raben lobt.",
+      language: "de",
+      gloss: "Watch out when the fox praises the raven.",
+      url: "https://www.nibelungenlied-gesellschaft.de/nlg/beitraege/martin-luthers-poetische-fabeln/#:~:text=Vom%20Raben%20und%20Fuchs",
+      source: "Read Luther’s German text"
+    },
+    {
+      author: "Ben Jonson",
+      work: "Volpone, Act 5, Scene 8 · 1607 quarto",
+      context: "Volpone taunts the merchant Corvino by casting him as Aesop’s crow and himself as the fox laughing at the loss.",
+      passage: "Should not haue sung your shame; and dropt your cheese:\nTo let the FOXE laugh at your emptinesse.",
+      url: "https://hcmc.uvic.ca/eol/cambridge/benjonson/works/plays/ver_volpone_q_osp.html#:~:text=Should%20not%20haue%20sung",
+      source: "Read Volpone, Act 5, Scene 8"
+    }
+  ],
+  "lion-and-mouse": [
+    {
+      author: "Clément Marot",
+      work: "“Epistre à son amy Lyon” · sixteenth century",
+      context: "Marot asks his friend Lyon Jamet to play the part of the lion and come to his aid. He promises to repay him in the part of the rat.",
+      passage: "Or viens me veoir, pour faire le Lyon:\nEt je mettray peine, sens, et estude.\nD’estre le Rat, exempt d’ingratitude:",
+      language: "fr",
+      gloss: "Come see me now and play the lion. I’ll do my utmost to play the rat and repay your kindness.",
+      url: "https://ipoesie.eu/epistre-a-son-amy-lyon/",
+      source: "Read Marot’s full verse letter"
+    }
+  ],
+  "dog-and-his-reflection": [
+    {
+      author: "Aelius Theon",
+      work: "Progymnasmata, “On Fable” · Kennedy, p. 26",
+      context: "Theon models how to draw a moral from a fable. He later uses the same story to show how readers can challenge a moral that claims too much.",
+      passage: "You should note that often those hankering for greater things destroy themselves as well as losing what they have.",
+      url: "https://www.sbl-site.org/wp-content/uploads/2024/11/KennedyProgymnasmata.pdf#page=44",
+      source: "Read Theon’s exercise and its example"
+    },
+    {
+      author: "Martin Luther",
+      work: "The Freedom of a Christian · 1520",
+      context: "Luther uses the dog to illustrate his argument that relying on works for justification can cost a person what faith already gives.",
+      passage: "in trying with open mouth to seize it, loses the meat and its image at the same time.",
+      url: "https://ccel.org/ccel/luther/first_prin/first_prin.v.ii.ii.html#:~:text=Such%20folly%20is%20prettily",
+      source: "Read Luther’s argument in English"
+    },
+    {
+      author: "Martin Luther",
+      work: "Preface to Fables · 1530",
+      context: "Luther proposes discussing fables at the dinner table. For the dog, he gives the household a practical interpretation about risking what one already has.",
+      passage: "dass sie das Gute verlieren und jenes Bessere nicht kriegen.",
+      language: "de",
+      gloss: "They lose the good thing they have and never get the better one.",
+      url: "https://www.nibelungenlied-gesellschaft.de/nlg/beitraege/martin-luthers-poetische-fabeln/#:~:text=In%20seiner%20%E2%80%9AVorrede%E2%80%98",
+      source: "Read the passage from Luther’s preface"
+    }
+  ],
+  "ants-and-grasshopper": [
+    {
+      author: "Aphthonius",
+      work: "Progymnasmata 1, “Fable” · late antiquity",
+      context: "Aphthonius opens his handbook with the ants and crickets, a version of the grasshopper story. He uses it to show students how to end a fable with an explicit moral.",
+      passage: "Thus youth, if it will not work, fares badly in old age.",
+      url: "https://people.umass.edu/dfleming/E388%20Aphthonius%20Progymnasmata.pdf#page=1",
+      source: "Read Aphthonius’s model fable in English"
+    }
+  ],
+  "fox-and-crane": [
+    {
+      author: "Plutarch",
+      work: "Table Talk 1.1 · Moralia 614D–E",
+      context: "Plutarch retells the mismatched meals to argue that the host should choose topics that every guest can take part in.",
+      passage: "The conversation, like the wine, has to be something held in common, in which everyone will have a share.",
+      url: "https://emend.press/table-talk.html#:~:text=The%20conversation%2C%20like%20the%20wine",
+      source: "Read Plutarch’s dinner discussion"
+    }
+  ],
+  "oak-and-reeds": [
+    {
+      author: "Sophocles",
+      work: "Antigone, lines 712–714 · ancient parallel",
+      context: "In his appeal to Creon, Haemon contrasts trees that bend in a torrent with trees that resist and are uprooted. It is a parallel to the fable’s image of yielding under pressure.",
+      passage: "yield to it and save their branches, while the stiff and rigid perish root and all?",
+      url: "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0011.tlg002.perseus-eng2:631-780/#:~:text=You%20see%20how%20the%20trees",
+      source: "Read Haemon’s speech in Antigone"
+    }
+  ],
+  "town-mouse-and-country-mouse": [
+    {
+      author: "Horace",
+      work: "Satires 2.6, lines 77–117 · first century BCE",
+      context: "At dinner Cervius tells the story of the two mice when someone praises wealth without taking its troubles into account.",
+      passage: "Should some one be unwise enough to praise\nArellius’ toilsome wealth, he straightway says:",
+      url: "https://en.wikisource.org/wiki/The_Satires,_Epistles_%26_Art_of_Poetry_of_Horace/Sat2-6#:~:text=While%20neighbour%20Cervius",
+      source: "Read Horace’s satire in Conington’s translation"
+    }
+  ],
+  "wolf-and-lamb": [
+    {
+      author: "Martin Luther",
+      work: "Fables, “Vom Wolf und Lämmlein” · 1530",
+      context: "The wolf keeps inventing charges after the lamb answers each one. Luther’s moral puts the emphasis on how power can override justice.",
+      passage: "Denn Gewalt geht vor Recht.",
+      language: "de",
+      gloss: "For force takes precedence over justice.",
+      url: "https://www.nibelungenlied-gesellschaft.de/nlg/beitraege/martin-luthers-poetische-fabeln/#:~:text=Denn%20Gewalt%20geht%20vor%20Recht",
+      source: "Read Luther’s German text"
+    }
+  ]
+};
+
 
 const exerciseKeys = Object.keys(exercises);
 const byId = (id) => document.getElementById(id);
 const fableTitle = byId("fable-title");
 const exerciseTitle = byId("exercise-title");
 const workedExample = byId("worked-example");
+const historicalSection = byId("historical-examples");
 const shareLink = byId("share-link");
 const drawLink = byId("draw-link");
 const linkFeedback = byId("link-feedback");
@@ -690,6 +813,7 @@ function drawUrl() {
   url.searchParams.set("fable", fable.id);
   url.searchParams.set("exercise", exerciseKey);
   if (workedExample.open) url.searchParams.set("example", "1");
+  if (historicalSection.open && !historicalSection.hidden) url.searchParams.set("history", "1");
   return url;
 }
 
@@ -709,6 +833,7 @@ function restoreDraw(announce = false) {
   const requestedExercise = params.get("exercise");
   exerciseKey = exerciseKeys.includes(requestedExercise) ? requestedExercise : draw(exerciseKeys);
   workedExample.open = params.get("example") === "1";
+  historicalSection.open = params.get("history") === "1";
   clearShareLink();
   render(announce);
   rememberDraw();
@@ -721,6 +846,37 @@ function fillParagraphs(id, texts) {
     return paragraph;
   });
   byId(id).replaceChildren(...paragraphs);
+}
+
+function renderHistoricalExamples() {
+  const examples = historicalExamples[fable.id] ?? [];
+  historicalSection.hidden = examples.length === 0;
+  if (historicalSection.hidden) historicalSection.open = false;
+
+  const template = byId("historical-passage");
+  const passages = examples.map((entry) => {
+    const passage = template.content.cloneNode(true);
+    passage.querySelector("h3").textContent = entry.author;
+    passage.querySelector(".historical-work").textContent = entry.work;
+    passage.querySelector(".historical-context").textContent = entry.context;
+
+    const quote = passage.querySelector("blockquote");
+    quote.textContent = entry.passage;
+    quote.cite = entry.url;
+    quote.lang = entry.language ?? "en";
+
+    if (entry.gloss) {
+      const gloss = passage.querySelector(".historical-gloss");
+      gloss.querySelector("span").textContent = entry.gloss;
+      gloss.hidden = false;
+    }
+
+    const source = passage.querySelector("a");
+    source.href = entry.url;
+    source.textContent = entry.source;
+    return passage;
+  });
+  byId("historical-passages").replaceChildren(...passages);
 }
 
 function render(announce = false) {
@@ -741,6 +897,7 @@ function render(announce = false) {
   byId("english-title").textContent = edition.englishTitle;
   fillParagraphs("english-text", edition.english);
   fillParagraphs("greek-text", edition.greek);
+  renderHistoricalExamples();
 
   const exerciseSource = byId("exercise-source");
   exerciseSource.href = exercise.source.url;
@@ -772,6 +929,7 @@ function animate(reel) {
 function spin(reels) {
   if (reels.includes("fable")) {
     fable = draw(fables, fable);
+    historicalSection.open = false;
     animate(fableTitle);
   }
   if (reels.includes("exercise")) {
@@ -803,10 +961,12 @@ byId("spin-all").addEventListener("click", () => spin(["fable", "exercise"]));
 byId("spin-fable").addEventListener("click", () => spin(["fable"]));
 byId("spin-exercise").addEventListener("click", () => spin(["exercise"]));
 byId("copy-link").addEventListener("click", copyDrawLink);
-workedExample.addEventListener("toggle", () => {
-  if (drawUrl().href !== location.href) clearShareLink();
-  rememberDraw();
-});
+for (const section of [workedExample, historicalSection]) {
+  section.addEventListener("toggle", () => {
+    if (drawUrl().href !== location.href) clearShareLink();
+    rememberDraw();
+  });
+}
 window.addEventListener("popstate", () => restoreDraw(true));
 byId("fable-count").textContent = fables.length;
 restoreDraw();
@@ -880,11 +1040,26 @@ restoreDraw();
         <p class="source-link"><strong>Fable source</strong> <a id="fable-source" target="_blank" rel="noopener"></a></p>
         <p class="source-note"><a id="fable-translation" target="_blank" rel="noopener">Townsend’s English version</a></p>
       </section>
+      <details id="historical-examples" class="historical-examples" hidden>
+        <summary>Historical Examples</summary>
+        <div id="historical-passages"></div>
+      </details>
       <details id="worked-example" class="worked-example">
         <summary>Example Solution</summary>
         <div id="example"></div>
       </details>
     </div>
+
+    <template id="historical-passage">
+      <article class="historical-passage">
+        <h3></h3>
+        <p class="historical-work"></p>
+        <p class="historical-context"></p>
+        <blockquote></blockquote>
+        <p class="historical-gloss" hidden><strong>English gloss</strong> <span></span></p>
+        <p class="source-link"><a target="_blank" rel="noopener"></a></p>
+      </article>
+    </template>
 
     <noscript><p>The slot machine needs JavaScript to draw fables and exercises.</p></noscript>
     <footer>
