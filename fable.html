@@ -114,6 +114,18 @@ button:focus-visible, summary:focus-visible, a:focus-visible {
 .source-link { margin: .65rem 0 0; }
 .source-link strong { margin-right: .35em; }
 .source-note { margin: .25rem 0 0; }
+.exercise-source-examples { margin-top: 1rem; }
+.exercise-source-examples h3 { margin: 0 0 .5rem; color: #3b5845; font-size: 1rem; }
+.exercise-source-example { padding: .8rem .95rem; border: 1px solid var(--rule); border-radius: .5rem; background: #fcf7ec; }
+.exercise-source-example + .exercise-source-example { margin-top: .65rem; }
+.exercise-source-example h4 { margin: 0; color: #3b5845; font-size: .9rem; }
+.exercise-sample-note { margin: .35rem 0 .65rem; }
+.exercise-sample-editions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.exercise-sample-language { margin: 0 0 .25rem; font-size: .8rem; font-weight: 650; color: var(--muted); }
+.exercise-sample-editions blockquote { margin: 0; padding-left: .65rem; border-left: 2px solid var(--rule); font: 1.05rem/1.55 var(--serif); white-space: pre-line; }
+@media (max-width: 640px) {
+  .exercise-sample-editions { grid-template-columns: 1fr; gap: .65rem; }
+}
 .fable-editions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: .75rem; border: 1px solid var(--rule); border-radius: .5rem; background: #fcf7ec; }
 .edition-text { padding: .9rem 1rem; }
 .edition-text + .edition-text { border-left: 1px solid var(--rule); }
@@ -180,46 +192,135 @@ function halmFable(number) {
   };
 }
 
+const ancientExerciseSources = {
+  "theon": {
+    "label": "Theon, “On Fable” · Spengel’s Greek edition",
+    "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0607.tlg001.1st1K-grc1:3/"
+  },
+  "hermogenes": {
+    "label": "Pseudo-Hermogenes, “On Fable” · Rabe’s Greek edition",
+    "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0592.tlg001.1st1K-grc1:1/"
+  },
+  "aphthonius": {
+    "label": "Aphthonius, “On Fable” · Ancient Greek text",
+    "url": "https://ancientlibrary.net/aphthonius-progymnasmata/#:~:text=Τὴν%20δὲ%20παραίνεσιν"
+  },
+  "aristotle": {
+    "label": "Aristotle, Rhetoric 2.20.5 · Ross’s Greek edition",
+    "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0086.tlg038.perseus-grc2/section:2.20.5/"
+  }
+};
+
 const exercises = {
   retell: {
     name: "Retell the fable",
     source: handbookSource("Theon", 42),
+    sourceExamples: [
+      {
+        source: ancientExerciseSources.theon,
+        note: "Theon recommends a plain style, memorizing good fables, and starting directly with a vivid moment in the story, as Hesiod does with the hawk and the nightingale.",
+        english: "In fables, expression should be simpler and flowing, and, as far as possible, unadorned and clear. For that reason one should first learn by heart as many fables as one can find told this way by the ancients. […] As Hesiod does: “Thus the hawk addressed the speckled-necked nightingale.” From the words added afterward, “Foolish is he who wishes to compete with those who are stronger,” it becomes clear that a nightingale had been quarreling with a hawk, and that the hawk, angered by this, seized her and spoke these words.",
+        greek: "ἐν δὲ τοῖς μύθοις ἁπλουστέραν τὴν ἑρμηνείαν εἶναι δεῖ καὶ προσρυῇ, καὶ ὡς δυνατόν, ἀκατάσκευόν τε καὶ σαφῆ· διὸ καὶ προεκμανθάνειν δεῖ, ὅσους καὶ παρὰ τοῖς παλαιοῖς ἐστιν εὑρεῖν οὕτως ἀπηγγελμένους· […] ὥσπερ Ἡσίοδος ὧδʼ ἵρηξ προσέειπεν ἀηδόνα ποικιλόδειρον· ἐκ μὲν γὰρ τῶν ἐπενεχθέντων, ἄφρων δʼ ὅς κʼ ἐθέλῃ πρὸς κρείσσονας ἀντιφερίζειν, δηλοῦται, ὅτι ἄρα ἤριζεν ἀηδὼν πρὸς ἱέρακα· κἄπειτα ἀγανακτήσας ὁ ἱέραξ καὶ συναρπάσας αὐτὴν οὕτω τάδε εἶπε."
+      }
+    ],
     steps: ["Read the fable, then look away. Recall who is involved, what they do, and how it ends.", "Tell the story aloud in three or four sentences. Keep the events in order and let the ending speak for itself."]
   },
   shift: {
     name: "Change the grammatical form",
     source: handbookSource("Theon", 43),
     sourceNote: "Theon varies Greek case and number. This exercise uses tense in spoken English.",
+    sourceExamples: [
+      {
+        source: ancientExerciseSources.theon,
+        note: "Theon quotes Phaedo’s Zopyrus to illustrate a switch from accusative-and-infinitive indirect speech to a nominative construction.",
+        english: "Such is the fable in the Socratic philosopher Phaedo’s Zopyrus. It begins in the accusative: “They say, Socrates, that the youngest son of a king gave someone a lion cub.” A little further on he changes to the nominative, like this: “And it seems to me that the lion, having been brought up with the boy, followed him wherever he went even when he had grown into a young man, so that the Persians said that the lion loved the boy,” and so on.",
+        greek: "ὁποῖός ἐστι καὶ παρὰ τῷ Σωκρατικῷ Φαίδωνι μῦθος ἐν τῷ Ζωπύρῳ· τὴν μὲν γὰρ ἀρχὴν ἀπὸ τῆς αἰτιατικῆς ἔχει. φασὶ τοίνυν, ὦ Σώκρατες, τὸν νεώτατον βασιλέως υἱὸν χαρίσασθαί τινι λέοντος σκύμνον· μικρὸν δὲ ὑποβὰς μετέβαλεν εἰς τὴν εὐθεῖαν οὕτω· καί μοι δοκεῖ ὁ λέων σύντροφος ὢν τῷ παιδὶ νεανίσκῳ ἤδη ὄντι ἀκολουθεῖν ὅ που βαδίζοι, ὥστε οἵ γε Πέρσαι ἐρᾶν ἔφασαν τοῦ παιδὸς αὐτόν, καὶ τὰ ἑξῆς."
+      }
+    ],
     steps: ["Tell the fable aloud in the present tense, as if your listeners are watching it happen.", "Keep the characters, sequence, and outcome. If you slip into the past tense, repeat that part in the present."]
   },
   expand: {
     name: "Expand the fable",
     source: handbookSource("Theon", 43),
+    sourceExamples: [
+      {
+        source: ancientExerciseSources.hermogenes,
+        note: "Pseudo-Hermogenes expands the short fable of the apes by inventing an advocate’s speech and asks the learner to invent the old ape’s opposing speech.",
+        english: "If you wish to expand it, proceed in this way: “The apes gathered to deliberate about founding a city. One came forward and made a public speech arguing that they too ought to have a city. ‘For you see,’ he said, ‘how happy human beings are because of this. Each has a house, and when they all attend the assembly and the theatre, they delight their minds with all manner of sights and sounds.’” Go on in this way, dwelling on the details, saying that the decree was also drawn up, and invent a speech for the old ape as well.",
+        greek: "εἰ δὲ ἐκτείνειν βούλοιο, ταύτῃ πρόαγε· ῾οἱ πίθηκοι συνελθόντες ἐβουλεύοντο περὶ πόλεως οἰκισμοῦ. καὶ δή τις παρελθὼν ἐδημηγόρησεν, ὅτι χρὴ καὶ αὐτοὺς πόλιν ἔχειν· ὁρᾶτε γάρ, φησίν, ὡς εὐδαίμονες διὰ τοῦτο οἱ ἄνθρωποι· καὶ οἶκον ἔχει ἕκαστος αὐτῶν καὶ εἰς ἐκκλησίαν οἱ σύμπαντες καὶ εἰς θέατρον ἀναβαίνοντες τέρπουσι τὰς ψυχὰς αὐτῶν θεάμασί τε καὶ ἀκούσμασι παντοδαποῖς᾿, καὶ οὕτω πρόαγε διατρίβων καὶ λέγων, ὅτι καὶ τὸ ψήφισμα ἐγέγραπτο, καὶ λόγον πλάττε καὶ παρὰ τοῦ γέροντος πιθήκου."
+      }
+    ],
     steps: ["Retell the fable aloud and slow down at the turning point. Add a detail your listeners can picture.", "Give a character a line that reveals what they want. Pause or change your tone as you switch from narrator to character, and keep the original ending."]
   },
   compress: {
     name: "Compress the fable",
     source: handbookSource("Pseudo-Hermogenes", 92),
+    sourceExamples: [
+      {
+        source: ancientExerciseSources.hermogenes,
+        note: "Pseudo-Hermogenes gives a complete short version of the same fable before expanding the dialogue in his next example.",
+        english: "For example, to make it clear to you by a model: “The apes gathered to deliberate about whether they should found a city. When they had agreed to do so, they were about to set to work. But an old ape stopped them, saying that they would be more easily captured if they were enclosed within walls.” This is how you might shorten it.",
+        greek: "οἶον, ἵνα σοι καὶ ἐπὶ παραδείγματος γένηται φανερόν, ῾ οἱ πίθηκοι συνελθόντες ἐβουλεύοντο περὶ τοῦ χρῆναι πόλιν οἰκίζειν· καὶ ἐπειδὴ ἔδοξεν αὐτοῖς, ἤμελλον ἅπτεσθαι τοῦ ἔργου. γέρων οὖν πίθηκος ἐπέσχεν αὐτοὺς εἰπών, ὅτι ῥᾷον ἁλώσονται περιβόλων ἐντὸς ἀποληφθέντες᾿. οὕτως ἂν συντέμοις."
+      }
+    ],
     steps: ["Pick out the main choice and what happens because of it. Leave out details your listener can do without.", "Tell the whole fable aloud in one sentence. A listener hearing it for the first time should understand why it ends as it does."]
   },
   moral: {
     name: "Frame the moral",
     source: handbookSource("Aphthonius", 114),
+    sourceExamples: [
+      {
+        source: ancientExerciseSources.aphthonius,
+        note: "Aphthonius defines the opening and closing moral and then demonstrates a closing moral with the cicadas and the ants.",
+        english: "The advice for whose sake the fable is told, if you place it at the beginning, you will call a promythion, and if you add it at the end, an epimythion.\n\nAn ethical fable about the cicadas and ants, urging young people to work. It was the height of summer. The cicadas struck up a loud song, while the ants went to work gathering produce to feed themselves through the winter. When winter came, the ants lived on what they had worked for, while the cicadas’ pleasure ended in want. So those who are unwilling to work in their youth fare badly in old age.",
+        greek: "Τὴν δὲ παραίνεσιν, διʼ ἣν ὁ μῦθος τέτακται, προτάττων μὲν ὀνομάσεις προμύθιον, ἐπιμύθιον δὲ τελευταῖον ἐπενεγκών.\n\nἨθικὸς μῦθος ὁ τῶν τεττίγων καὶ τῶν μυρμήκων προτρέπων τοὺς νέους εἰς πόνους. Θέρους ἦν ἀκμὴ καὶ οἱ μὲν τέττιγες μουσικὴν ἀνεβάλλοντο σύντονον, τοῖς μύρμηξι δὲ πονεῖν ἐπῄει καὶ συλλέγειν καρπούς, ἐξ ὧν ἔμελλον τοῦ χειμῶνος τραφήσεσθαι. χειμῶνος δὲ ἐπιγεγονότος μύρμηκες μὲν οἷς ἐπόνουν ἐτρέφοντο, τοῖς δὲ ἡ τέρψις ἐτελεύτα πρὸς ἔνδειαν. Οὕτω νεότης πονεῖν οὐκ ἐθέλουσα παρὰ τὸ γῆρας κακοπραγεῖ."
+      }
+    ],
     steps: ["Say the lesson in one sentence, using your own words.", "Tell the fable aloud twice. First, lead with the lesson so your listeners know what to listen for (promythion). Then tell the story and end with the lesson (epimythion)."]
   },
   pair: {
     name: "Pair it with a narrative",
     source: handbookSource("Theon", 43),
+    sourceExamples: [
+      {
+        source: ancientExerciseSources.theon,
+        note: "Theon illustrates the transition from an animal fable about a camel to the historical story of Croesus of Lydia.",
+        english: "We weave the two together in this way. Having given the fable, we introduce a narrative, as seems appropriate, or conversely put the narrative first and then the fable. For example, suppose we have invented the story that a camel desired horns and was deprived even of its ears. Having told this first, we introduce the narrative in this manner: “Croesus the Lydian seems to me to have suffered something very like what happened to this camel,” and we then tell the whole story about him.",
+        greek: "συμπλέκομεν δὲ ὧδε ἐκθέμενοι τὸν μῦθον ἐπιφέρομεν διήγημα, ὡς ἔοικε, ἢ ἀνάπαλιν τὸ μὲν διήγημα πρότερον, ὕστερον δὲ τὸν μῦθον, οἷον πεπλασμένον, ὅτι κάμηλος ἐπιθυμήσασα κεράτων καὶ τῶν ὤτων ἐστερήθη· τοῦτο προειπόντες ἐποίσομεν τὸ διήγημα τοῦτον τὸν τρόπον· παραπλήσιόν μοι δοκεῖ τι παθεῖν τῇ καμήλῳ ταύτῃ καὶ Κροῖσος ὁ Λυδός, καὶ ὅλον ἐφεξῆς τὸ διήγημα τὸ περὶ αὐτόν."
+      }
+    ],
     steps: ["Tell a short human story aloud in which someone makes a similar choice or faces a similar consequence.", "End by telling your listeners what the two stories have in common. Name a choice or consequence that appears in both."]
   },
   confirm: {
     name: "Defend the fable",
     source: handbookSource("Theon", 44),
+    sourceExamples: [
+      {
+        source: ancientExerciseSources.theon,
+        note: "Theon explains the principle of defending a fable: make the opposite case to one that attacks its plausibility and usefulness.",
+        english: "We shall refute and confirm in this way. Since the fable-maker himself admits that he writes things that are false and impossible, though plausible and useful, one should refute the fable by showing that he says things that are implausible and harmful, and confirm it by arguing from the opposites. These are the most general heads, under which the particular points fall.",
+        greek: "ἀνασκευάσομεν δὲ καὶ κατασκευάσομεν τοῦτον τὸν τρόπον ἐπεὶ γὰρ καὶ αὐτὸς ὁ μυθοποιὸς ὁμολογεῖ καὶ ψευδῆ καὶ ἀδύνατα συγγράφειν, πιθανὰ δὲ καὶ ὠφέλιμα, ἀνασκευαστέον μὲν δεικνύντας, ὅτι ἀπίθανα καὶ ἀσύμφορα λέγει· κατασκευαστέον δὲ ἐκ τῶν ἐναντίων· ταῦτα γάρ ἐστι τὰ ἀνωτάτω κεφάλαια, εἰς ἃ τὰ κατὰ μέρος ἐμπίπτει."
+      },
+      {
+        source: ancientExerciseSources.aristotle,
+        note: "For a practical example, Aristotle reports how Stesichorus argues from the horse and stag fable that granting Phalaris a bodyguard would be dangerous.",
+        english: "When the people of Himera had elected Phalaris general with absolute powers and were about to grant him a personal bodyguard, Stesichorus, after discussing other matters, told them a fable. A horse had a meadow all to himself. A stag came and damaged the pasture. Wanting to take revenge on the stag, the horse asked a man if he could help him do so. The man said he could, if the horse accepted a bridle and let him mount with javelins. The horse agreed. When the man mounted, instead of taking revenge the horse became the man’s slave. “So you too,” he said, “take care that in wishing to punish your enemies you do not suffer what the horse did. You already have the bridle, since you have elected a general with absolute powers. If you give him a bodyguard and let him mount you, you will become slaves of Phalaris.”",
+        greek: "Στησίχορος μὲν γὰρ ἑλομένων στρατηγὸν αὐτοκράτορα τῶν Ἱμεραίων Φάλαριν καὶ μελλόντων φυλακὴν διδόναι τοῦ σώματος, τἆλλα διαλεχθεὶς εἶπεν αὐτοῖς λόγον ὡς ἵππος κατεῖχε λειμῶνα μόνος, ἐλθόντος δʼ ἐλάφου καὶ διαφθείροντος τὴν νομὴν βουλόμενος τιμωρήσασθαι τὸν ἔλαφον ἠρώτα τινὰ ἄνθρωπον εἰ δύναιτʼ ἂν μετʼ αὐτοῦ τιμωρήσασθαι τὸν ἔλαφον, ὁ δʼ ἔφησεν, ἐὰν λάβῃ χαλινὸν καὶ αὐτὸς ἀναβῇ ἐπʼ αὐτὸν ἔχων ἀκόντια· συνομολογήσας δὲ καὶ ἀναβάντος ἀντὶ τοῦ τιμωρήσασθαι αὐτὸς ἐδούλευσε τῷ ἀνθρώπῳ. οὕτω δὲ καὶ ὑμεῖς, ἔφη, ὁρᾶτε μὴ βουλόμενοι τοὺς πολεμίους τιμωρήσασθαι τὸ αὐτὸ πάθητε τῷ ἵππῳ· τὸν μὲν γὰρ χαλινὸν ἔχετε ἤδη, ἑλόμενοι στρατηγὸν αὐτοκράτορα· ἑὰν δὲ φυλακὴν δῶτε καὶ ἀναβῆναι ἐάσητε, δουλεύσετε ἤδη Φαλάριδι."
+      }
+    ],
     steps: ["Make a short case aloud for the fable’s lesson. State the advice and point to one thing that happens in the story that supports it.", "Give your listeners a situation where they could follow the advice. Explain why it would help there."]
   },
   refute: {
     name: "Challenge the fable",
     source: handbookSource("Theon", 44),
+    sourceExamples: [
+      {
+        source: ancientExerciseSources.theon,
+        note: "Theon gives a concrete objection to an overgeneralized lesson of the dog and its reflection: reaching for more does not invariably lead to losing what one already has.",
+        english: "The heads of argument from dissimilarity and from falsehood refute only the conclusion. We argue from dissimilarity when the things in the fable do not resemble the conclusion at all or in every respect. We argue from falsehood when what the fable-maker says does not hold in every case—for example, that those who strive for greater things are also deprived of the things they already possess. For this is not always true.",
+        greek: "οἱ δὲ ἐκ τοῦ ἀνομοίου καὶ τοῦ ψευδοῦς μόνον εἰσὶ τοῦ ἐπιλόγου ἀνασκευαστικοί· ἐκ μὲν οὖν τοῦ ἀνομοίου, ἐπειδὰν τὰ ἐν τῷ μύθῳ κατὰ μηδὲν ἤ μὴ πάντη τῷ ἐπιλόγῳ προσεοικότα ὑπάρχῃ· ἐκ δὲ τοῦ ψευδοῦς, ὅταν μὴ κατὰ πᾶν συμβαίνῃ, ὥς φησιν ὁ μυθογράφος, ὅτι οἱ τῶν πλειόνων ὀρεγόμενοι καὶ τῶν ὄντων στερίσκονται· οὐ γὰρ ἀεὶ τοῦτο ἀληθές ἐστιν."
+      }
+    ],
     steps: ["Say what the fable seems to teach. Then give your listeners one reason to question it, such as a situation where following the advice would backfire.", "Explain why your objection matters. End by saying what advice, if any, you would keep."]
   }
 };
@@ -1854,6 +1955,24 @@ function renderHistoricalExamples() {
   byId("historical-passages").replaceChildren(...passages);
 }
 
+function renderExerciseSources(exercise) {
+  const template = byId("exercise-source-example");
+  const samples = exercise.sourceExamples.map((entry) => {
+    const sample = template.content.cloneNode(true);
+    const link = sample.querySelector("h4 a");
+    link.textContent = entry.source.label;
+    link.href = entry.source.url;
+    sample.querySelector(".exercise-sample-note").textContent = entry.note;
+    const english = sample.querySelector(".exercise-sample-english");
+    english.textContent = entry.english;
+    const greek = sample.querySelector(".exercise-sample-greek");
+    greek.textContent = entry.greek;
+    greek.cite = entry.source.url;
+    return sample;
+  });
+  byId("exercise-source-examples").replaceChildren(...samples);
+}
+
 function render(announce = false) {
   const exercise = exercises[exerciseKey];
   fableTitle.textContent = fable.name;
@@ -1880,6 +1999,7 @@ function render(announce = false) {
   const sourceNote = byId("exercise-source-note");
   sourceNote.textContent = exercise.sourceNote ?? "";
   sourceNote.hidden = !exercise.sourceNote;
+  renderExerciseSources(exercise);
 
   const steps = exercise.steps.map((step) => {
     const item = document.createElement("li");
@@ -1977,7 +2097,7 @@ restoreDraw();
         <div class="reel">
           <div class="reel-top">
             <p class="eyebrow">Exercise reel</p>
-            <button type="button" id="spin-exercise" aria-controls="exercise-title instructions exercise-source example">Spin exercise</button>
+            <button type="button" id="spin-exercise" aria-controls="exercise-title instructions exercise-source exercise-source-examples example">Spin exercise</button>
           </div>
           <div class="window"><h2 id="exercise-title"></h2></div>
         </div>
@@ -1996,6 +2116,10 @@ restoreDraw();
         <ol id="instructions"></ol>
         <p class="source-link"><strong>Exercise source</strong> <a id="exercise-source" target="_blank" rel="noopener"></a></p>
         <p class="source-note" id="exercise-source-note" hidden></p>
+        <section class="exercise-source-examples" aria-labelledby="exercise-source-examples-heading">
+          <h3 id="exercise-source-examples-heading">Examples from the original sources</h3>
+          <div id="exercise-source-examples"></div>
+        </section>
       </section>
       <section class="story-panel" aria-labelledby="story-heading">
         <h2 id="story-heading" class="eyebrow"><span aria-hidden="true">✦</span> The fable</h2>
@@ -2024,6 +2148,23 @@ restoreDraw();
         <div id="example"></div>
       </details>
     </div>
+
+    <template id="exercise-source-example">
+      <article class="exercise-source-example">
+        <h4><a target="_blank" rel="noopener" hreflang="grc"></a></h4>
+        <p class="exercise-sample-note"></p>
+        <div class="exercise-sample-editions">
+          <div>
+            <p class="exercise-sample-language">English translation</p>
+            <blockquote class="exercise-sample-english" lang="en"></blockquote>
+          </div>
+          <div>
+            <p class="exercise-sample-language">Original Greek</p>
+            <blockquote class="exercise-sample-greek" lang="grc"></blockquote>
+          </div>
+        </div>
+      </article>
+    </template>
 
     <template id="historical-passage">
       <article class="historical-passage">
