@@ -114,8 +114,9 @@ button:focus-visible, summary:focus-visible, a:focus-visible {
 .source-link { margin: .65rem 0 0; }
 .source-link strong { margin-right: .35em; }
 .source-note { margin: .25rem 0 0; }
-.exercise-source-examples { margin-top: 1rem; }
-.exercise-source-examples h3 { margin: 0 0 .5rem; color: #3b5845; font-size: 1rem; }
+.exercise-source-examples { margin-top: 1rem; border: 1px solid var(--rule); border-radius: .5rem; background: #fcf7ec; }
+.exercise-source-examples summary { padding: .6rem .88rem; font-weight: 675; color: #3b5845; cursor: pointer; }
+#exercise-source-examples { padding: 0 .85rem .85rem; }
 .exercise-source-example { padding: .8rem .95rem; border: 1px solid var(--rule); border-radius: .5rem; background: #fcf7ec; }
 .exercise-source-example + .exercise-source-example { margin-top: .65rem; }
 .exercise-source-example h4 { margin: 0; color: #3b5845; font-size: .9rem; }
@@ -1861,6 +1862,7 @@ const fableTitle = byId("fable-title");
 const exerciseTitle = byId("exercise-title");
 const workedExample = byId("worked-example");
 const historicalSection = byId("historical-examples");
+const exerciseSourceDetails = byId("exercise-source-details");
 const shareLink = byId("share-link");
 const drawLink = byId("draw-link");
 const linkFeedback = byId("link-feedback");
@@ -1880,6 +1882,7 @@ function drawUrl() {
   url.searchParams.set("exercise", exerciseKey);
   if (workedExample.open) url.searchParams.set("example", "1");
   if (historicalSection.open && !historicalSection.hidden) url.searchParams.set("history", "1");
+  if (exerciseSourceDetails.open) url.searchParams.set("sources", "1");
   return url;
 }
 
@@ -1900,6 +1903,7 @@ function restoreDraw(announce = false) {
   exerciseKey = exerciseKeys.includes(requestedExercise) ? requestedExercise : draw(exerciseKeys);
   workedExample.open = params.get("example") === "1";
   historicalSection.open = params.get("history") === "1";
+  exerciseSourceDetails.open = params.get("sources") === "1";
   clearShareLink();
   render(announce);
   rememberDraw();
@@ -2029,6 +2033,7 @@ function spin(reels) {
   }
   if (reels.includes("exercise")) {
     exerciseKey = draw(exerciseKeys, exerciseKey);
+    exerciseSourceDetails.open = false;
     animate(exerciseTitle);
   }
   workedExample.open = false;
@@ -2056,7 +2061,7 @@ byId("spin-all").addEventListener("click", () => spin(["fable", "exercise"]));
 byId("spin-fable").addEventListener("click", () => spin(["fable"]));
 byId("spin-exercise").addEventListener("click", () => spin(["exercise"]));
 byId("copy-link").addEventListener("click", copyDrawLink);
-for (const section of [workedExample, historicalSection]) {
+for (const section of [workedExample, historicalSection, exerciseSourceDetails]) {
   section.addEventListener("toggle", () => {
     if (drawUrl().href !== location.href) clearShareLink();
     rememberDraw();
@@ -2097,7 +2102,7 @@ restoreDraw();
         <div class="reel">
           <div class="reel-top">
             <p class="eyebrow">Exercise reel</p>
-            <button type="button" id="spin-exercise" aria-controls="exercise-title instructions exercise-source exercise-source-examples example">Spin exercise</button>
+            <button type="button" id="spin-exercise" aria-controls="exercise-title instructions exercise-source exercise-source-details example">Spin exercise</button>
           </div>
           <div class="window"><h2 id="exercise-title"></h2></div>
         </div>
@@ -2116,10 +2121,10 @@ restoreDraw();
         <ol id="instructions"></ol>
         <p class="source-link"><strong>Exercise source</strong> <a id="exercise-source" target="_blank" rel="noopener"></a></p>
         <p class="source-note" id="exercise-source-note" hidden></p>
-        <section class="exercise-source-examples" aria-labelledby="exercise-source-examples-heading">
-          <h3 id="exercise-source-examples-heading">Examples from the original sources</h3>
+        <details class="exercise-source-examples" id="exercise-source-details">
+          <summary>Examples from the original sources</summary>
           <div id="exercise-source-examples"></div>
-        </section>
+        </details>
       </section>
       <section class="story-panel" aria-labelledby="story-heading">
         <h2 id="story-heading" class="eyebrow"><span aria-hidden="true">✦</span> The fable</h2>
