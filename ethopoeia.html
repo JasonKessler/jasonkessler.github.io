@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Practice ancient Greek ethopoeia aloud with classical speaking situations, traditional exercises, primary-source models, and example speeches.">
+<meta name="theme-color" content="#f6f0e3">
+<title>Ethopoeia Slot Machine</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f6f0e3;
+  --ink: #222b24;
+  --muted: #5b6052;
+  --rule: #d5cbb8;
+  --green: #263b31;
+  --green-deep: #1b2b24;
+  --gold: #efd796;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.55;
+}
+.page { max-width: 70rem; margin-inline: auto; padding: 2.45rem 2rem 1.5rem; }
+.masthead { position: relative; padding: .8rem 0 1.6rem; text-align: center; }
+.eyebrow {
+  margin: 0;
+  font: 700 .875rem/1.35 var(--sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.masthead .eyebrow { color: #526355; }
+.masthead .eyebrow span { margin-inline: .22em; }
+header h1 {
+  margin: .3rem 0 .35rem;
+  font: 500 clamp(2.6rem, 7.2vw, 5.5rem)/1.03 var(--serif);
+  letter-spacing: -.065em;
+}
+.intro { margin: 0; color: var(--muted); font-size: clamp(1rem, 2.2vw, 1.125rem); }
+.machine {
+  padding: 1rem 1.25rem 1.25rem;
+  border: 1px solid #172d21;
+  border-radius: 1.125rem;
+  background: var(--green);
+  color: #fbf6e9;
+  box-shadow: 0 6px 0 #ded3bd;
+}
+.machine-top, .machine-heading, .reel-top { display: flex; align-items: center; }
+.machine-top, .reel-top { justify-content: space-between; gap: .6rem; }
+.machine-top { padding: 0 .15rem .85rem; }
+.machine-heading { gap: .65rem; }
+.machine-actions { display: flex; gap: .45rem; }
+.share-link:not([hidden]) { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: .3rem .65rem; margin: .65rem .15rem 0; font-size: .875rem; }
+.share-link input { width: 100%; min-height: 2.4rem; padding: .3rem .55rem; border: 1px solid #ae9b74; border-radius: .35rem; background: #faf6ea; color: var(--ink); font: inherit; }
+.share-link input:focus-visible { outline: 2px solid #fff0b9; outline-offset: 2px; }
+.link-feedback { grid-column: 2; margin: 0; color: var(--gold); }
+.asterisk { color: var(--gold); font-size: 1.2rem; }
+.reels { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
+.reel { min-width: 0; padding: .65rem; border: 1px solid #566759; border-radius: .7rem; background: var(--green-deep); }
+.reel-top { padding: 0 .13rem .5rem; }
+.reel-top .eyebrow { letter-spacing: .09em; color: #dbe0d1; }
+button {
+  min-height: 2.65rem;
+  padding: .35rem .65rem;
+  border: 1px solid #6e8070;
+  border-radius: .35rem;
+  background: transparent;
+  color: inherit;
+  font: 650 .875rem/1.2 var(--sans);
+  cursor: pointer;
+}
+button:hover { background: #41594a; }
+button:active { transform: translateY(1px); }
+button:focus-visible, summary:focus-visible, a:focus-visible {
+  outline: 2px solid #b36d19;
+  outline-offset: 3px;
+}
+.machine button:focus-visible { outline-color: #fff0b9; }
+.spin-all {
+  background: var(--gold);
+  color: var(--green-deep);
+  border-color: var(--gold);
+  min-width: 7rem;
+  font-size: 1rem;
+}
+.spin-all:hover { background: #ffe8ac; }
+.window {
+  display: grid;
+  min-height: 6.1rem;
+  place-items: center;
+  padding: .6rem .75rem;
+  border: 1px solid #ae9b74;
+  border-radius: .35rem;
+  overflow: hidden;
+  background: linear-gradient(#e9dec4, #faf6ea 24%, #faf6ea 76%, #e9dec4);
+  color: var(--ink);
+  text-align: center;
+  box-shadow: inset 0 0 0 3px #332f1f16;
+}
+.window h2 { margin: 0; font: 500 clamp(1.4rem, 3.5vw, 2.25rem)/1.13 var(--serif); letter-spacing: -.03em; }
+.assignment { display: grid; gap: 1.25rem; margin-top: 1.9rem; }
+.assignment .eyebrow { color: #3b5845; }
+.assignment .eyebrow span { color: #8c572d; margin-right: .25rem; }
+.instructions-panel { padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
+.moral { margin: .85rem 0 0; padding-top: .7rem; border-top: 1px solid var(--rule); }
+.moral strong { color: #3b5845; margin-right: .4em; }
+.source-link, .source-note { color: var(--muted); font-size: .875rem; }
+.source-link { margin: .65rem 0 0; }
+.source-link strong { margin-right: .35em; }
+.source-note { margin: .25rem 0 0; }
+.exercise-source-examples { margin-top: 1rem; border: 1px solid var(--rule); border-radius: .5rem; background: #fcf7ec; }
+.exercise-source-examples summary { padding: .6rem .88rem; font-weight: 675; color: #3b5845; cursor: pointer; }
+#exercise-source-examples { padding: 0 .85rem .85rem; }
+.exercise-source-example { padding: .8rem .95rem; border: 1px solid var(--rule); border-radius: .5rem; background: #fcf7ec; }
+.exercise-source-example + .exercise-source-example { margin-top: .65rem; }
+.exercise-source-example h4 { margin: 0; color: #3b5845; font-size: .9rem; }
+.exercise-sample-note { margin: .35rem 0 .65rem; }
+.exercise-sample-editions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.exercise-sample-language { margin: 0 0 .25rem; font-size: .8rem; font-weight: 650; color: var(--muted); }
+.exercise-sample-editions blockquote { margin: 0; padding-left: .65rem; border-left: 2px solid var(--rule); font: 1.05rem/1.55 var(--serif); white-space: pre-line; }
+@media (max-width: 640px) {
+  .exercise-sample-editions { grid-template-columns: 1fr; gap: .65rem; }
+}
+.fable-editions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: .75rem; border: 1px solid var(--rule); border-radius: .5rem; background: #fcf7ec; }
+.edition-text { padding: .9rem 1rem; }
+.edition-text + .edition-text { border-left: 1px solid var(--rule); }
+.edition-text h3 { margin: 0 0 .45rem; font-size: .9rem; color: #3b5845; }
+.edition-text p { margin: 0; }
+.edition-text p + p, .edition-text .source-note { margin-top: .5rem; }
+.edition-text .edition-title { font-weight: 650; margin-bottom: .3rem; }
+#english-text, #greek-text { font: 1.1rem/1.6 var(--serif); white-space: pre-line; }
+ol { margin: .65rem 0 0; padding-left: 1.3rem; }
+li { padding-left: .25rem; }
+li + li { margin-top: .35rem; }
+li::marker { color: #3b5845; font-weight: 700; }
+.worked-example { border: 1px solid #d9c9a7; border-radius: .5rem; background: #efe5ce; }
+.historical-examples { border: 1px solid var(--rule); border-radius: .5rem; background: #fcf7ec; }
+.worked-example summary, .historical-examples summary { padding: .6rem .88rem; font-weight: 675; cursor: pointer; }
+#historical-passages { padding: 0 .9rem .9rem; }
+.historical-passage + .historical-passage { border-top: 1px solid var(--rule); margin-top: .9rem; padding-top: .9rem; }
+.historical-passage h3 { margin: .25rem 0 0; font-size: 1rem; color: #3b5845; }
+.historical-work { margin: .1rem 0 .55rem; font-size: .875rem; color: var(--muted); }
+.historical-context { margin: .45rem 0 0; }
+.historical-language { margin: .85rem 0 0; font-weight: 650; }
+.historical-passage blockquote { margin: .6rem 0; padding-left: .7rem; border-left: 3px solid var(--rule); font: 1.1rem/1.55 var(--serif); white-space: pre-line; }
+#example { padding: 0 .9rem .85rem; font: 1.09rem/1.55 var(--serif); }
+#example p { margin: 0; }
+#example p + p { margin-top: .6rem; }
+footer { margin-top: 1.65rem; padding-top: .75rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .875rem; }
+footer p { margin: 0; }
+footer p + p { margin-top: .4rem; }
+a { color: #354f3e; text-underline-offset: .18em; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 700px) {
+  .page { padding: 1.4rem .9rem; }
+  .fable-editions { grid-template-columns: minmax(0, 1fr); }
+  .edition-text + .edition-text { border-left: 0; border-top: 1px solid var(--rule); }
+}
+@media (max-width: 480px) {
+  .machine { padding: .65rem; }
+  .reels { gap: .45rem; }
+  .reel { padding: .38rem; }
+  .reel-top { flex-direction: column; align-items: stretch; gap: .28rem; }
+  .reel-top .eyebrow { padding: .18rem 0; text-align: center; letter-spacing: .035em; }
+  .window { padding-inline: .35rem; min-height: 6rem; }
+}
+@media (max-width: 360px) {
+  .machine-top { flex-wrap: wrap; }
+  .machine-heading { gap: .35rem; }
+  .machine-actions { margin-left: auto; }
+  .spin-all { min-width: 0; }
+}
+.reels { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.window h2 { font-size: clamp(1.25rem, 3vw, 2rem); }
+.prompt { margin:.55rem 0 .65rem; font: 500 clamp(1.55rem,3.5vw,2.2rem)/1.25 var(--serif); }
+.context { margin:.4rem 0; }
+.exercise-description { margin:.5rem 0; }
+.audience { margin:.55rem 0; }
+.audience strong { color:#3b5845; }
+.example-note { font: .85rem/1.5 var(--sans); color:var(--muted); padding:.3rem 0 .6rem; }
+.exercise-sample-editions.single { grid-template-columns:1fr; }
+.exercise-sample-editions blockquote { overflow-wrap:anywhere; }
+@media(max-width:640px) {
+  .reels { grid-template-columns:1fr; gap:.5rem; }
+  .reel { display:grid; grid-template-columns:7.3rem minmax(0,1fr); gap:.6rem; align-items:center; padding:.45rem; }
+  .reel-top { flex-direction:column; align-items:stretch; gap:.2rem; padding:0; }
+  .reel-top .eyebrow { text-align:center; }
+  .window { min-height:4.3rem; }
+  .window h2 { font-size:1.35rem; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="masthead">
+<p class="eyebrow">The Progymnasmata <span aria-hidden="true">/</span> <span lang="grc">ἠθοποιία</span></p>
+<h1>Ethopoeia Slot Machine</h1>
+<p class="intro">Spin a speaker, occasion and classical exercise. Imagine what the speaker would say, then deliver the speech aloud.</p>
+</header>
+<section class="machine" aria-label="Slot machine">
+<div class="machine-top"><div class="machine-heading"><span class="asterisk" aria-hidden="true">✦</span><p class="eyebrow">Your draw</p></div>
+<div class="machine-actions"><button type="button" id="copy-link">Copy link</button><button type="button" class="spin-all" id="spin-all">Spin all</button></div></div>
+<div class="reels">
+<div class="reel"><div class="reel-top"><p class="eyebrow">Speaker</p><button id="spin-speaker" type="button">Spin speaker</button></div><div class="window"><h2 id="speaker-title"></h2></div></div>
+<div class="reel"><div class="reel-top"><p class="eyebrow">Occasion</p><button id="spin-occasion" type="button">Spin occasion</button></div><div class="window"><h2 id="occasion-title"></h2></div></div>
+<div class="reel"><div class="reel-top"><p class="eyebrow">Exercise</p><button id="spin-exercise" type="button">Spin exercise</button></div><div class="window"><h2 id="exercise-title"></h2></div></div>
+</div>
+<p class="sr-only" id="announcement" role="status"></p>
+<div id="share-link" class="share-link" hidden><label for="draw-link">Draw link</label><input type="url" id="draw-link" readonly spellcheck="false"><p id="link-feedback" class="link-feedback" role="status"></p></div>
+</section>
+<div class="assignment">
+<section class="instructions-panel" aria-labelledby="instruction-heading">
+<h2 id="instruction-heading" class="eyebrow"><span aria-hidden="true">✦</span> How to do it</h2>
+<p class="exercise-description" id="exercise-description"></p>
+<ol id="instructions"></ol>
+<p class="source-note">Take a moment to prepare, then speak for about 1–2 minutes. The traditional progression is present → past → future.</p>
+<p class="source-link"><strong>Exercise sources</strong> <a href="https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0592.tlg001.1st1K-grc1:9/" target="_blank" rel="noopener">Pseudo-Hermogenes §9</a> · <a href="https://ancientlibrary.net/aphthonius-progymnasmata/#:~:text=Ἠθοποιία%20ἐστὶ%20μίμησις" target="_blank" rel="noopener">Aphthonius §11</a> · <a href="https://www.sbl-site.org/wp-content/uploads/2024/11/KennedyProgymnasmata.pdf#page=103" target="_blank" rel="noopener">Kennedy’s English edition</a></p>
+<details class="exercise-source-examples" id="source-details"><summary>Examples from the original sources</summary><div id="exercise-source-examples"></div></details>
+</section>
+<section aria-labelledby="situation-heading">
+<h2 id="situation-heading" class="eyebrow"><span aria-hidden="true">✦</span> Your speaking situation</h2>
+<h3 class="prompt" id="prompt"></h3>
+<p class="context" id="context"></p>
+<p class="audience"><strong>Address</strong> <span id="audience"></span></p>
+<p class="source-link"><strong>Primary source for the occasion</strong> <a id="occasion-source" target="_blank" rel="noopener"></a></p>
+</section>
+<details id="worked-example" class="worked-example"><summary>Example Solution</summary><div id="example"></div></details>
+</div>
+<footer><p><span id="counts"></span>. Each example solution is a newly composed speech in the speaker’s voice. The ancient handbooks distinguish named and anonymous speakers, and solitary reflections and addresses to others.</p><p>More speaking exercises · <a href="fable.html">Fable Slot Machine</a> · <a href="chreia.html">Chreia Slot Machine</a></p></footer>
+</main>
+<script>
+const hermogenes = {label:"Pseudo-Hermogenes, Progymnasmata §9",url:"https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0592.tlg001.1st1K-grc1:9/"};
+const aphthonius = {label:"Aphthonius, Progymnasmata §11",url:"https://ancientlibrary.net/aphthonius-progymnasmata/#:~:text=Ἠθοποιία%20ἐστὶ%20μίμησις"};
+const handbook = "https://www.sbl-site.org/wp-content/uploads/2024/11/KennedyProgymnasmata.pdf";
+const niobeModel = {
+  source: aphthonius, heading:"Niobe over her dead children · complete ancient exercise",
+  note:"Aphthonius gives this speech as his worked example, moving from her present loss, through the fortunes of her family, to a possible future as a stone.",
+  greek:`Οἵαν ἀνθʼ οἵας ἀλλάσσομαι τύχην ἄπαις ἡ πρὶν εὔπαις δοκοῦσα; καὶ περιέστη τὸ πλῆθος εἰς ἔνδειαν καὶ μήτηρ ἑνὸς οὐχ ὑπάρχω παιδὸς ἡ πολλῶν τοῦτο δόξασα πρότερον. ὡς ἔδει τὴν ἀρχὴν μὴ τεκεῖν ἢ τίκτειν εἰς δάκρυα. τῶν οὐ τεκόντων οἱ στερηθέντες εἰσὶν ἀτυχέστεροι· τὸ γὰρ εἰς πεῖραν ἧκον ἀνιαρὸν εἰς ἀφαίρεσιν.
+
+Ἀλλʼ οἴμοι, παραπλησίαν ἔχω τῷ τεκόντι τὴν τύχην. Ταντάλου προῆλθον, ὃς συνδιῃτᾶτο μὲν θεοῖς, θεῶν δὲ μετὰ τὴν συνουσίαν ἐξέπιπτε, καὶ καταστᾶσα Ταντάλου βεβαιῶ τὸ γένος τοῖς ἀτυχήμασι· συνήφθην Λητοῖ καὶ διὰ ταύτην κακοπραγῶ καὶ τὴν ὁμιλίαν εἰς ἀφαίρεσιν εἴληφα παίδων καὶ τελευτᾷ μοι πρὸς συμφορὰς συνουσία θεοῦ. πρὶν εἰς πεῖραν ἀφικέσθαι Λητοῦς ζηλωτοτέρα μήτηρ ὑπῆρχον, καταστᾶσα δὲ γνώριμος ἀπορῶ γονῆς, ἣν πρὸ τῆς πείρας εἶχον εἰς πλῆθος· καὶ νῦν ἑκατέρων παίδων κεῖταί μοι γόνος καὶ θρηνεῖν ἀπορώτερον, ὃ κατέστη σεμνότερον. Ποῖ τράπωμαι; τίνων ἀνθέξομαι; ποῖος ἀρκέσει μοι τάφος πρὸς ὄλων παίδων κειμένων ὄλεθρον; ἐπιλείπουσι πρὸς τὰς συμφορὰς αἱ τιμαί.
+
+Ἀλλὰ τί ταῦτα ὀδύρομαι, παρὸν αἰτῆσαι θεοὺς ἑτέραν ἀλλάξασθαι φύσιν; μίαν τῶν ἀτυχημάτων τεθέαμαι λύσιν, μεταστῆναι πρὸς τὰ μηδὲν αἰσθανόμενα· ἀλλὰ μᾶλλον δέδοικα, μὴ καὶ τοῦτο φανεῖσα μείνω δακρύουσα.`,
+  english:`What a change from one fortune to another! I am childless, though once I seemed blessed in my children. My abundance has become want, and I who once was thought the mother of many am the mother of not even one. Better never to have borne children than to have borne them for tears. The bereaved are more unfortunate than those who never bore children; what we have experienced brings pain when it is taken away.
+
+Alas, my fortune resembles my father's. I come from Tantalus, who lived with gods but fell from their company after sharing it; as his daughter I establish my lineage through my misfortunes. I became acquainted with Leto and through her I suffer. From the association I have received the loss of my children; dealings with a goddess end in disaster for me. Before I came into contention with Leto I was the more enviable mother, but now that she knows me I lack the offspring I once had in abundance. Now the children of both sexes lie dead, and the more pride I took in them, the more helpless I am to mourn them. Where shall I turn? What shall I cling to? What grave will suffice for the destruction of all my children? My honors fail me in my calamity.
+
+But why do I bewail these things, when I may ask the gods to change my nature? I see one release from my misfortunes: to be transformed into something that feels nothing. But I fear all the more that even in such a form I shall remain in tears.`
+};
+const exercisePassage = {
+  source: hermogenes,
+  heading:"The three traditional kinds of ethopoeia",
+  note:"The handbook gives an ancient prompt for each kind of speech.",
+  greek:"Εἰσὶ δὲ αἳ μὲν ἠθικαί, αἳ δὲ παθητικαί, αἳ δὲ μικταί· ἠθικαὶ μέν, ἐν αἷς ἐπικρατεῖ διόλου τὸ ἦθος, οἷον τίνας ἂν εἴποι λόγους γεωργὸς πρῶτον ἰδὼν ναῦν· παθητικαὶ δέ, ἐν αἷς διόλου τὸ πάθος, οἷον ποίους ἂν εἴποι λόγους Ἀνδρομάχη ἐπὶ Ἕκτορι· μικταὶ δὲ αἱ σύνοδον ἔχουσαι ἤθους καὶ πάθους, οἷον τίνας ἂν εἴποι λόγους Ἀχιλλεὺς ἐπὶ Πατρόκλῳ· καὶ γὰρ τὸ πάθος διὰ τὴν τοῦ Πατρόκλου σφαγὴν καὶ τὸ ἦθος, ἐν ᾧ περὶ τοῦ πολέμου βουλεύεται.",
+  english:"Some ethopoeiae are ethical, some pathetic, and some mixed. The ethical are those in which character predominates throughout, for example, what words a farmer would say upon first seeing a ship. The pathetic are those in which emotion predominates throughout, for example, what words Andromache would say over Hector. The mixed combine character and emotion, for example, what words Achilles would say over Patroclus: emotion because of the slaughter of Patroclus, and character in his deliberation about the war."
+};
+const timePassage = {
+  source: hermogenes, heading:"How to organize the speech", note:"Use the three times and language appropriate to the person.",
+  greek:"Ἡ δὲ ἐργασία κατὰ τοὺς τρεῖς χρόνους πρόεισι· καὶ ἄρξῃ γε ἀπὸ τῶν παρόντων, ὅτι χαλεπά· εἶτα ἀναδραμῇ πρὸς τὰ πρότερα, ὅτι πολλῆς εὐδαιμονίας μετέχοντα· εἶτα ἐπὶ τὰ μέλλοντα μετάβηθι, ὅτι πολλῷ δεινότερα τὰ καταληψόμενα. Ἔστω δὲ καὶ σχήματα καὶ λέξεις πρόσφοροι τοῖς ὑποκειμένοις προσώποις.",
+  english:"The composition proceeds through the three times. Begin with the present, showing how difficult it is; then turn back to earlier events, which enjoyed much prosperity; finally pass to the future, showing that the things to come will be far more terrible. Let the figures and words be appropriate to the persons proposed."
+};
+const exercises = {
+  ethical:{label:"Ethical · Character",greek:"ἠθική",description:"Let the speaker’s settled character, habits and values dominate the whole speech.",steps:["Speak in the first person. Establish whom you are addressing, if anyone, and react in a way characteristic of the role.","Present — express what you think or judge about the immediate situation.","Past — recall an experience, habit or principle that explains your judgment.","Future — declare how someone with your character will act. Keep your vocabulary and delivery true to the role."],models:[exercisePassage,timePassage]},
+  pathetic:{label:"Pathetic · Emotion",greek:"παθητική",description:"Let one overwhelming feeling dominate the whole speech. Shape its rhythm to the character’s circumstances.",steps:["Speak in the first person. Choose the strongest feeling suited to this occasion, such as grief, fear, wonder or joy.","Present — give immediate voice to that feeling through specific details, questions or exclamations.","Past — recall what has been lost, gained or changed, deepening the feeling.","Future — imagine what lies ahead and let it intensify, resolve or transform the emotion."],models:[exercisePassage,niobeModel,timePassage]},
+  mixed:{label:"Mixed · Character and Emotion",greek:"μικτή",description:"Join powerful emotion with the speaker’s distinctive values and deliberation about what to do.",steps:["Speak in the first person. Give the situation a strong emotional stake and a choice.","Present — show what you feel and why the crisis matters to you personally.","Past — recall the experiences, bonds or principles that now shape your character.","Future — deliberate, resolve or act in a manner that expresses both feeling and character."],models:[exercisePassage,timePassage]}
+};
+const iliad = "https://www.gutenberg.org/files/2199/2199-h/2199-h.htm";
+const odyssey = "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm";
+const apology = "https://classics.mit.edu/Plato/apology.html";
+const crito = "https://classics.mit.edu/Plato/crito.html";
+const ovid = "https://www.poetryintranslation.com/PITBR/Latin/Metamorph6.php";
+const xenophon = "https://www.gutenberg.org/files/1177/1177-h/1177-h.htm";
+const caesar = "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Caesar*.html";
+const line = (id,title,context,audience,source,ethical,pathetic,mixed) => ({id,title,context,audience,source,solutions:{ethical:ethical.split("|"),pathetic:pathetic.split("|"),mixed:mixed.split("|")}});
+const src=(label,url)=>({label,url});
+const speakers = [
+{id:"achilles",name:"Achilles",occasions:[
+line("patroclus","Over the body of Patroclus","Patroclus has been slain by Hector while wearing your armor. You have withdrawn from battle after quarreling with Agamemnon.","Your mother Thetis",src("Homer, Iliad XVIII; also Pseudo-Hermogenes §9",iliad),
+"I have prized honor above peace, and now my friend lies dead. What is a prize worth when its defense has cost me Patroclus?|I withdrew because a king had disgraced me. Patroclus fought because he could not bear the ruin of our companions.|I shall return to the field. Let the Greeks see that Achilles answers for his own choices.",
+"Mother, look upon him! His hands, which yesterday could grasp mine, lie still. No shout of victory can make him rise.|We came to Troy together, and I thought to bring him safely home. How readily he smiled when I promised it!|What home is left for me? Let the days come quickly, for every one of them will be empty.",
+"Mother, my grief has become so great that I can no longer endure my own tent.|I held back my strength for the sake of honor, yet Patroclus spent his life for my companions. His courage has shown me what my anger has cost.|I know my death waits beyond Hector’s. I shall go nevertheless; I cannot live by the honor of a spear I refused to raise."),
+line("priam","Priam begging for Hector’s body","The old king of Troy has come alone to your shelter to ask for the body of his son Hector, whom you killed.","Priam",src("Homer, Iliad XXIV",iliad),
+"Rise, old man. Even the enemy who asks justice at my hearth has the protection of the gods.|My father taught me that courage includes reverence for age. I have remembered it less often in this war than I ought.|You shall carry your son home, and your people shall have time to bury him.",
+"Your tears have undone me, Priam. When you speak of your son, I hear my own father's voice.|Once I left my father's house with a promise of glory. He will soon wait for a son who never comes.|Let us sit a little while and weep together. Tomorrow you can bear Hector home; I cannot bring Patroclus back.",
+"Old king, my anger cannot withstand your grief. I behold my father's face in yours.|You lost Hector to me, and I lost Patroclus to Hector. Our hands have brought sorrow into both houses.|I shall yield his body and grant your rites. A warrior must know when to lay down his hatred.")
+]},
+{id:"andromache",name:"Andromache",occasions:[
+line("departure","Hector departing for battle","Hector has come to the city walls. You have already lost your family and fear that Troy's defender will be killed.","Hector",src("Homer, Iliad VI",iliad),
+"Consider your house, Hector, as carefully as you consider the walls. The safety of our son rests with you.|I have known what happens when a warrior falls and leaves no protector behind. This city is now my only shelter.|Choose a position where you can defend Troy and still preserve the strength your people will need tomorrow.",
+"Do not go, Hector! Look at this child who laughs at your helmet and knows nothing of spears.|My father and brothers fell before I came to this city. You are all the family left to me.|What shall I tell our son when he looks for you? I cannot bear to imagine his little hands reaching for an empty place.",
+"I love your courage, Hector, and fear it at the same time. All Troy calls you outward; this child calls you home.|I have seen an entire family carried away by war. I know that a warrior’s glory is paid for by those who remain.|If you must fight, defend the men beside you and remember the life that waits here. Let love guide your courage."),
+line("hector","Learning that Hector has died","You see Hector's body being dragged away from Troy. Your son Astyanax is still a small child.","The women of Troy",src("Homer, Iliad XXII",iliad),
+"Women of Troy, we have lost the man who guarded our city. It falls to us to care for those left helpless.|Hector took responsibility for strangers as well as for his own household. I have watched his example throughout our marriage.|Let us honor him by protecting the children, and by giving his body the rites our city owes him.",
+"Is that Hector on the ground? Where is his bright helmet, where the voice I knew among a thousand men?|This morning I was weaving at home. How could my hands have worked so calmly while he was dying?|Our child will never run into his arms again. I hear his future sorrow already and cannot hush it.",
+"Alas, my husband lies beneath an enemy's chariot, and my child has lost his father.|Hector fought because he believed Troy and our household depended upon him. Now the debt of his courage rests with us.|I will mourn him, but I will also stand beside his son. Let no one think Hector’s house has been emptied of love.")
+]},
+{id:"odysseus",name:"Odysseus",occasions:[
+line("nausicaa","Meeting Nausicaa after a shipwreck","After a storm, you have reached an unknown shore. You encounter a young princess and her attendants while seeking help.","Nausicaa",src("Homer, Odyssey VI",odyssey),
+"Lady, I approach you with respect. I will keep my distance, for a stranger ought never to make his need a burden on another's honor.|Long travel has taught me that prudent words often save a man when strength fails.|Tell me the way to the city, and if the gods grant it, I shall remember your kindness in my own household.",
+"Lady, forgive the trembling of my voice. I have only just risen from the wreck of everything I possessed.|The waves stripped away my companions and tossed me through a night that seemed without an end.|If I can find a place to rest and one friendly voice, perhaps I may yet see my own land again!",
+"Lady, the gods have brought me to your feet, and the sight of another human face almost overcomes me.|I have known courts and commanded ships; today neither name nor strength can supply even a cloak.|I ask only what it is decent for a stranger to ask. Grant me direction, and I will seek the city's protection."),
+line("cyclops","Escaping the Cyclops","Your companions are rowing away from Polyphemus, who has killed several of your men. The blinded giant is still within shouting distance.","Your surviving crew",src("Homer, Odyssey IX",odyssey),
+"Keep the oars level and the vessel steady. Our enemy can hear us though he cannot see.|We survived his cave through foresight and restraint; brute strength would have left us all dead.|Once we have rounded the headland, I shall count our men and set a course home.",
+"Row, my friends, row! I can still hear the giant's voice crashing over the water.|We left good men in that awful cave. I see their faces when I close my eyes.|Let us only reach open sea. I will not endure another scream from one of you.",
+"We are free, yet anger and shame tear at me when I think of the men we lost.|Our escape demanded patience and cunning; I must remember that even when grief urges me to seek revenge.|My first duty is to those who still live. Pull hard, and let the sea carry our grief away from this shore.")
+]},
+{id:"penelope",name:"Penelope",occasions:[
+line("weaving","Asked about the unfinished shroud","The suitors have pressed you to remarry after Odysseus's disappearance. A stranger asks about the weaving trick by which you delayed them.","The stranger in your hall",src("Homer, Odyssey XIX",odyssey),
+"A household cannot be handed away as carelessly as a garment. I have asked time to finish a duty to Laertes.|Every evening I loosened the threads I had bound during the day. Necessity taught me this small resource.|I shall seek further means of keeping my house safe while there is any reasonable hope of my husband's return.",
+"How weary I am of this loom! The threads pass through my fingers, and the years slip away with them.|Once I wove in a house filled with joy. Now every morning brings the voices of men who would seize it.|When I have no more cloth to unravel, what refuge will be left to me?",
+"I am tired of this deceit, stranger, but I will not surrender my house while hope remains.|The shroud I promised for Laertes has bought me precious years. By night I undid what day demanded of me.|If they force me to decide, I will devise a test that only a worthy man could meet."),
+line("bed","The secret of the marriage bed","A man claims to be Odysseus. You have tested him by suggesting your bed be moved, and he has revealed its peculiar construction.","Odysseus",src("Homer, Odyssey XXIII",odyssey),
+"You know the secret of our bed. No man who learned only your name or face could have answered as you have.|Your absence compelled me to examine each rumor and each stranger carefully. Trust is precious because it can be stolen.|Now I can open this house to its rightful master and give you the welcome I have withheld.",
+"It is you! How often I imagined hearing those words, and how firmly I tried to silence that hope!|The bed was our secret when we were young. For twenty years it seemed the last thing of you that no stranger could take.|Come close. Let morning find us still speaking, as if all those nights apart could be gathered into one.",
+"Forgive my caution, husband. Joy has almost robbed me of the speech with which I meant to greet you.|I guarded our home because I remembered the man who built our bed with his own hands. I feared dishonoring him by believing too readily.|Now come inside. We will begin our life together again, and our household will know peace.")
+]},
+{id:"socrates",name:"Socrates",occasions:[
+line("verdict","After the death sentence","An Athenian jury has condemned you to death. You are allowed to address the citizens before being taken away.","The jurors",src("Plato, Apology 38c–42a",apology),
+"Citizens, your verdict concerns my life; my inquiry concerns the quality of that life. Every man ought to examine his judgments.|I have spent many years asking my fellow citizens what they mean by wisdom and justice. My own ignorance remains a teacher.|I shall accept the sentence in the hope that you continue the inquiry when my voice is gone.",
+"My friends, the hour of our separation is near. I see the sorrow in faces that have listened to me for years.|How many mornings we have spent discovering that what seemed certain was difficult! Those conversations have been dear to me.|If death keeps us apart, remember the affection with which we searched together, and let it sustain you.",
+"Citizens, I feel the sadness of leaving my friends, but I do not know enough about death to call it an evil.|All my life I have questioned men who claimed a wisdom they did not possess. Today I must submit my own fears to that inquiry.|I will go as the law directs. If my life has taught anything, let it be the courage to examine oneself."),
+line("escape","Crito proposing an escape from prison","Your friend Crito has arranged a possible escape. You have been sentenced to death according to Athenian law.","Crito",src("Plato, Crito 43a–54d",crito),
+"Dear Crito, let us examine whether escape is just. The urgency of an hour cannot determine the rightness of an action.|We have always agreed that doing wrong damages the soul, even when a man has been wronged himself.|If our argument still stands, we must obey it today and accept the consequences.",
+"Crito, your concern moves me deeply. To know that friends have risked so much for me is a great comfort in this cell.|When we first met, neither of us expected that affection would bring you here before dawn to save my life.|Whatever fate comes to us, I hope the love you have shown will remain a consolation to you.",
+"My dear friend, the prospect of departing with you is tempting, and your distress troubles me more than my own danger.|For years I have maintained that justice must guide conduct even under injury. Can I now abandon that belief because I fear death?|Let us reason together once more. If escape is unjust, our friendship must be strong enough to bear my refusal.")
+]},
+{id:"niobe",name:"Niobe",occasions:[
+line("boast","Boasting of your children before Leto","You are the mother of many children and have challenged the honors paid to Leto, mother of Apollo and Artemis.","The women of Thebes",src("Ovid, Metamorphoses VI.146–203",ovid),
+"Women, look at the household of your queen. I have been blessed with children and lineage, and I expect the honor due to them.|The prosperity of our house has long been visible throughout Thebes. I have never concealed its greatness.|Continue to uphold the dignity of this city and of the family that reigns over it.",
+"How my heart swells when my children stand before the altar! Every one of them is a delight to me.|I remember each birth, each first word, each day when the house grew louder with their laughter.|May the whole world see them flourish and may my joy increase with all their years!",
+"My heart exults at the sight of my children, women of Thebes. Why should my voice be silent about such abundance?|I have looked upon Leto’s two children and upon my own numerous sons and daughters, and I have grown proud of my fortune.|Let the city know how great a mother it honors. I will claim the esteem I believe my house deserves."),
+line("dead-children","Over the bodies of your children","Apollo and Artemis have killed your children after your challenge to their mother Leto. You confront the ruin of your house.","A solitary lament",aphthonius,
+"My house is emptied. My pride in my lineage has become a measure of my folly.|I believed that the number of my children proved that I stood above another mother. I mistook a gift for a possession.|If my story survives, let it warn those who measure their greatness against the gods.",
+"Where are your voices, my children? Why is this house so terribly quiet? I cannot count you without counting my wounds.|Yesterday the rooms rang with your footsteps. I thought there could never be a day without them.|What future can a mother have when every face she longs to see is gone? Let the gods turn my heart to stone.",
+"My children, grief has made my former pride unbearable. I would give all my honor to hear one of you breathe.|I boasted of your number and provoked Leto, believing your lives were a crown upon my head.|Now I ask for the silence of stone, and yet I fear that even stone will remember and weep.")
+]},
+{id:"heracles",name:"Heracles",occasions:[
+line("labors","Receiving the orders of Eurystheus","Eurystheus imposes another dangerous task upon you. Aphthonius uses Heracles receiving commands as a traditional named-person prompt.","Eurystheus",aphthonius,
+"Give me the command, Eurystheus. I shall hear it with the resolve appropriate to a man who must complete his task.|I have learned from previous trials that strength is nothing without endurance and practical judgment.|I will prepare what the undertaking requires and fulfill the charge as best I can.",
+"Another labor? How long will my bones ache before I am permitted to rest?|Each victory has scarcely brought me home before a fresh command drives me away. Not even sleep is mine for long.|Yet if the gods place another monster in my road, I hope there will be a final day when I can breathe freely.",
+"I am weary of your commands, Eurystheus, but I will hear this one. Anger has never lightened the weight of a task.|My former labors taught me both the power and the limits of a man's strength.|I will undertake what is required of me. Let my endurance prove greater than the humiliation I feel."),
+line("choice","Choosing between Virtue and Vice","At a crossroads, two women personifying Virtue and Vice have offered you different paths through life.","Virtue and Vice, at the crossroads",src("Xenophon, Memorabilia II.1.21–34",xenophon),
+"I have heard both your promises and will judge them by the kind of man each road makes.|The pleasures that come without effort have never trained my body or strengthened my purpose.|I choose the life that requires work, for I would rather earn the esteem of others and of myself.",
+"How splendid the gentle path looks! Yet I tremble to imagine an old age spent regretting an idle youth.|Ever since I was a boy I have been drawn to feats of strength and delighted by the thought of overcoming obstacles.|I yearn for a life that will make my heart rejoice even after the strength of my body has gone.",
+"Ease charms me, and your promise of effort frightens me, Virtue. But something in me recoils from the easy road.|Every trial I have faced has made me stronger. Every pleasure I pursued without thought has vanished too soon.|I will follow you, Virtue, taking the fear along with me, and discover what my strength can accomplish.")
+]},
+{id:"caesar",name:"Julius Caesar",occasions:[
+line("rubicon","At the Rubicon","You stand at the river marking the boundary of your provincial command. Crossing it with your troops will precipitate conflict.","Your officers",src("Plutarch, Life of Caesar 32",caesar),
+"Here lies the boundary our political enemies wish to make the limit of our fortunes. Let us weigh the consequences of each course.|We have won many victories together, and the Senate now demands that I surrender my command.|I shall cross the river and bear the responsibility for the decision. To advance, we must advance in order.",
+"My friends, how small the stream looks beside the great upheaval it threatens to unleash!|We have returned from years of campaigning with the hope of honors and safety for ourselves and our families.|Once we cross, no one can tell whether we shall return in triumph or lie unburied in Roman soil.",
+"I confess this little river awes me: a single step may change Rome and all of our lives.|For years we have endured war together; now my enemies threaten the rank and security I believe those services earned.|I shall cross. I know the fear of civil conflict, and I accept the burden of having chosen it."),
+line("brutus","Recognizing Brutus among your attackers","Conspirators have surrounded you during a meeting of the Senate. You recognize Brutus in the group.","Brutus and the conspirators",src("Plutarch, Life of Caesar 66",caesar),
+"Brutus, if you judge my rule unjust, speak your judgment in the Senate where citizens may hear it.|I have faced adversaries on fields throughout the world, and treated many defeated Romans with clemency.|What order can Rome hope to establish when its disagreements are decided with hidden blades?",
+"Brutus! Is this the hand that reaches for my life? I could have borne a thousand other faces.|We have stood together in Rome, and I thought there was room for affection after the bitterness of war.|Now I can barely imagine a tomorrow. May the gods have pity on the city we have loved.",
+"That you are here, Brutus, wounds me before your blade can. I have spent an entire life among enemies and friends.|I believed generosity might close the wounds of civil war, and that old adversaries could become partners.|If you mean to kill me for the sake of Rome, I fear what Rome will become when she learns to answer her disputes in blood.")
+]},
+{id:"general",name:"A victorious general",occasions:[
+line("solitary","Returning alone from victory","After a long campaign, your army has prevailed. You pause by yourself before receiving the honors of victory.","A solitary reflection",hermogenes,
+"The victory is ours, and I must see that we enjoy it with discipline. The honor of command is inseparable from its duties.|I remember the mistakes of earlier campaigns and how costly a thoughtless order can be.|I will inspect our losses and ensure that every man receives the recognition he has earned.",
+"At last the field is quiet. How strange to hear birds after the cries and clash of arms!|Yesterday we feared we might never see our homes again. Some of those who began the campaign with me will not return.|I long for the moment when our families see us, and dread the doors at which no one will knock.",
+"Victory brings a joy that is mixed with sorrow. I cannot rejoice fully while the dead lie around me.|My men trusted my orders when they marched into danger. Every surviving face reminds me what that trust cost.|I will give thanks for our deliverance and see to the fallen before I accept a single honor for myself."),
+line("troops","Addressing your troops after victory","You have returned victorious and are addressing the soldiers who made that victory possible.","Your assembled army",hermogenes,
+"Soldiers, you have proved the worth of discipline, steadiness and mutual trust in the face of danger.|You endured hard marches and obeyed orders even when the result was uncertain.|Carry that discipline home. Let us share the rewards fairly and remember that victory brings obligations.",
+"Men, look around you! We stand together on the day we hardly dared hope would come.|How many cold nights we passed, how many friends we lost before seeing this morning!|Soon your families will hear that you are coming home. Let them rejoice, and let us carry the names of the fallen with us.",
+"Soldiers, I am proud to stand among you, and I am deeply moved by the spaces in our ranks.|You endured hardships under my command, and our victory belongs to all who shared them, including those who cannot hear me.|We will celebrate with dignity, care for our wounded, and return with the honor your courage has won.")
+]},
+{id:"farmer",name:"An inland farmer",occasions:[
+line("ship","Seeing a ship for the first time","You know the life of fields and villages, but have never encountered a ship until today. This is Pseudo-Hermogenes’ ethical prompt.","A local sailor",hermogenes,
+"Tell me, friend, how do those timbers hold together when water beats against them? I understand a good cart, but this contrivance puzzles me.|On my farm I learned never to trust a plough until I understood its joints. Every craft must have its own rules.|Show me how your ship is steered, and I may learn something worth carrying home.",
+"By the gods, is that a house moving upon the water? I cannot stop staring at it.|Never in my life have I seen anything greater than the mill or the largest cart in our village.|When I tell my children about this enormous wooden creature, they will scarcely believe their father's eyes!",
+"I am astonished by this ship, friend, though a farmer's habit makes me wonder first how it works.|I have spent my life learning from the shapes of trees and the strength of tools.|Teach me what keeps it upright. I would like to return home with knowledge as well as a marvelous tale."),
+line("sea","Seeing the sea for the first time","You reach the coast after a lifetime inland. Aphthonius cites the inland man seeing the sea as an ethical prompt.","A fellow traveler",aphthonius,
+"Friend, this water stretches farther than I can see. How does a man judge its seasons and its dangers?|I have learned to read clouds and wind by the condition of my fields. Surely the sea has signs a sailor can understand.|I shall ask the people here about their labor before I take a step aboard a vessel.",
+"Look at it! The water keeps coming and coming, and the earth seems to vanish before my eyes.|All my life the largest water I knew was the stream beyond our pasture. Nothing had prepared me for this roar.|I shall remember this sight until my last day, even if I never see the sea again.",
+"I marvel that the sea is so immense, and I fear the force of its waves.|I have known storms on land and watched floods spoil our fields, but I could always find solid ground.|Before I venture out I shall learn from those who know the water. Wonder is a fine reason to ask questions.")
+]}
+];
+exercises.ethical.models.splice(1,0,{
+  source:src("Plato, Apology 28b–29b",apology+"#415"),
+  heading:"Socrates before the jury · literary model",
+  note:"In Plato’s account, Socrates exemplifies settled character by defending his chosen way of life even when death threatens.",
+  translation:"Benjamin Jowett, English translation",
+  english:`Someone will say: And are you not ashamed, Socrates, of a course of life which is likely to bring you to an untimely end? To him I may fairly answer: There you are mistaken: a man who is good for anything ought not to calculate the chance of living or dying; he ought only to consider whether in doing anything he is doing right or wrong - acting the part of a good man or of a bad. Whereas, according to your view, the heroes who fell at Troy were not good for much, and the son of Thetis above all, who altogether despised danger in comparison with disgrace; and when his goddess mother said to him, in his eagerness to slay Hector, that if he avenged his companion Patroclus, and slew Hector, he would die himself - "Fate," as she said, "waits upon you next after Hector"; he, hearing this, utterly despised danger and death, and instead of fearing them, feared rather to live in dishonor, and not to avenge his friend. "Let me die next," he replies, "and be avenged of my enemy, rather than abide here by the beaked ships, a scorn and a burden of the earth." Had Achilles any thought of death and danger? For wherever a man's place is, whether the place which he has chosen or that in which he has been placed by a commander, there he ought to remain in the hour of danger; he should not think of death or of anything, but of disgrace. And this, O men of Athens, is a true saying.`,
+  original:src("Greek text · Plato, Apology 28b","https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0059.tlg002.perseus-grc2:28b/")
+});
+exercises.mixed.models.splice(1,0,{
+  source:src("Homer, Iliad XVIII",iliad+"#chap18"),
+  heading:"Achilles to Thetis · literary model",
+  note:"Achilles moves from grief and regret to deliberation and a decision to pursue Hector. The handbook uses this very subject as its mixed example.",
+  translation:"Samuel Butler, English translation",
+  english:`I would die here and now, in that I could not save my comrade. He has fallen far from home, and in his hour of need my hand was not there to help him. What is there for me? Return to my own land I shall not, and I have brought no saving neither to Patroclus nor to my other comrades of whom so many have been slain by mighty Hector; I stay here by my ships a bootless burden upon the earth, I, who in fight have no peer among the Achaeans, though in council there are better than I. Therefore, perish strife both from among gods and men, and anger, wherein even a righteous man will harden his heart—which rises up in the soul of a man like smoke, and the taste thereof is sweeter than drops of honey. Even so has Agamemnon angered me. And yet—so be it, for it is over; I will force my soul into subjection as I needs must; I will go; I will pursue Hector who has slain him whom I loved so dearly, and will then abide my doom when it may please Jove and the other gods to send it. Even Hercules, the best beloved of Jove—even he could not escape the hand of death, but fate and Juno’s fierce anger laid him low, as I too shall lie when I am dead if a like doom awaits me. Till then I will win fame, and will bid Trojan and Dardanian women wring tears from their tender cheeks with both their hands in the grievousness of their great sorrow; thus shall they know that he who has held aloof so long will hold aloof no longer. Hold me not back, therefore, in the love you bear me, for you shall not move me.`,
+  original:src("Greek text · Homer, Iliad 18.98–126","https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:18.98-18.126/")
+});
+const chapterAnchors={patroclus:"chap18",priam:"chap24",departure:"chap06",hector:"chap22",nausicaa:"chap06",cyclops:"chap09",weaving:"chap19",bed:"chap23"};
+for (const speaker of speakers) for (const occasion of speaker.occasions) {
+  if (chapterAnchors[occasion.id]) occasion.source.url += "#"+chapterAnchors[occasion.id];
+  if (occasion.id==="boast") occasion.source.url="https://www.gutenberg.org/files/21765/21765-h/21765-h.htm#bookVI_fableII";
+  if (occasion.id==="choice") occasion.source.url=xenophon+"#link2H_4_0003";
+  if (occasion.id==="rubicon") occasion.source.url=caesar+"#32";
+  if (occasion.id==="brutus") occasion.source.url=caesar+"#66";
+}
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const sources = $("source-details"), example = $("worked-example");
+const modes = Object.keys(exercises);
+const choose = (items, previous) => {
+  const alternatives = items.filter(item => item !== previous);
+  return alternatives[Math.floor(Math.random()*alternatives.length)];
+};
+let state;
+function fromUrl() {
+  const params = new URLSearchParams(location.search);
+  const speaker = speakers.find(item => item.id === params.get("speaker")) || choose(speakers);
+  const occasion = speaker.occasions.find(item => item.id === params.get("occasion")) || choose(speaker.occasions);
+  return {speaker,occasion,mode:modes.includes(params.get("exercise"))?params.get("exercise"):choose(modes),sources:params.get("sources")==="1",example:params.get("example")==="1"};
+}
+function urlForState() {
+  const url = new URL(location.href);
+  url.search = new URLSearchParams({speaker:state.speaker.id,occasion:state.occasion.id,exercise:state.mode});
+  if(state.sources) url.searchParams.set("sources","1");
+  if(state.example) url.searchParams.set("example","1");
+  return url.href;
+}
+function writeUrl(push=false) {
+  const url = urlForState();
+  if(url !== location.href) history[push?"pushState":"replaceState"](null,"",url);
+  $("draw-link").value = url;
+}
+function make(tag,text,className) {
+  const node=document.createElement(tag);
+  if(text!==undefined) node.textContent=text;
+  if(className) node.className=className;
+  return node;
+}
+function link(source) {
+  const a=make("a",source.label);
+  a.href=source.url; a.target="_blank"; a.rel="noopener";
+  return a;
+}
+function edition(text,title,language) {
+  const div=make("div");
+  div.append(make("p",title,"exercise-sample-language"));
+  const quotation=make("blockquote",text);
+  quotation.lang=language;
+  div.append(quotation);
+  return div;
+}
+function renderSources(models) {
+  const panel=$("exercise-source-examples");
+  panel.replaceChildren();
+  for(const model of models) {
+    const article=make("article",undefined,"exercise-source-example");
+    article.append(make("h4",model.heading),make("p",model.note,"exercise-sample-note"));
+    const columns=make("div",undefined,"exercise-sample-editions"+(model.greek?"":" single"));
+    columns.append(edition(model.english,model.translation||"English translation of the Greek","en"));
+    if(model.greek) columns.append(edition(model.greek,"Original Greek","grc"));
+    article.append(columns);
+    const citation=make("p",undefined,"source-link");
+    citation.append(link(model.source));
+    if(model.original) citation.append(" · ",link(model.original));
+    article.append(citation);
+    panel.append(article);
+  }
+}
+function render() {
+  const {speaker,occasion,mode}=state;
+  const exercise=exercises[mode];
+  $("speaker-title").textContent=speaker.name;
+  $("occasion-title").textContent=occasion.title;
+  $("exercise-title").textContent=exercise.label;
+  $("exercise-description").textContent=exercise.description+" ("+exercise.greek+")";
+  $("instructions").replaceChildren(...exercise.steps.map(step=>make("li",step)));
+  $("prompt").textContent="What words would "+speaker.name+" say on this occasion?";
+  $("context").textContent=occasion.context;
+  $("audience").textContent=occasion.audience;
+  $("occasion-source").textContent=occasion.source.label;
+  $("occasion-source").href=occasion.source.url;
+  renderSources(exercise.models);
+  $("example").replaceChildren(make("p","Newly composed model for this exact draw.","example-note"),...occasion.solutions[mode].map(part=>make("p",part)));
+  sources.open=state.sources;
+  example.open=state.example;
+  $("announcement").textContent=speaker.name+" — "+occasion.title+" — "+exercise.label;
+}
+function spin(kind) {
+  if(kind==="all"||kind==="speaker") {
+    state.speaker=choose(speakers,state.speaker);
+    state.occasion=choose(state.speaker.occasions);
+  } else if(kind==="occasion") state.occasion=choose(state.speaker.occasions,state.occasion);
+  if(kind==="all"||kind==="exercise") {
+    state.mode=choose(modes,state.mode);
+    state.sources=false;
+  }
+  state.example=false;
+  $("link-feedback").textContent="";
+  render(); writeUrl(true);
+}
+for(const kind of ["all","speaker","occasion","exercise"]) $("spin-"+kind).addEventListener("click",()=>spin(kind));
+for(const [key,details] of [["sources",sources],["example",example]]) details.addEventListener("toggle",()=>{
+  if(state[key]!==details.open) {state[key]=details.open;writeUrl();}
+});
+$("copy-link").addEventListener("click",async()=>{
+  $("share-link").hidden=false;
+  const input=$("draw-link");
+  input.value=urlForState();
+  try {
+    await navigator.clipboard.writeText(input.value);
+    $("link-feedback").textContent="Link copied.";
+  } catch {
+    input.focus();input.select();
+    $("link-feedback").textContent="Select and copy this link.";
+  }
+});
+window.addEventListener("popstate",()=>{state=fromUrl();render();writeUrl();});
+const occasionCount=speakers.reduce((total,speaker)=>total+speaker.occasions.length,0);
+$("counts").textContent=speakers.length+" speakers · "+occasionCount+" occasions · "+modes.length+" traditional kinds · "+occasionCount*modes.length+" possible draws";
+state=fromUrl();render();writeUrl();
+</script>
+</body>
+</html>
