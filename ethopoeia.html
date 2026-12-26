@@ -237,7 +237,6 @@ a { color: #354f3e; text-underline-offset: .18em; }
 <script>
 const hermogenes = {label:"Pseudo-Hermogenes, Progymnasmata §9",url:"https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0592.tlg001.1st1K-grc1:9/"};
 const aphthonius = {label:"Aphthonius, Progymnasmata §11",url:"https://ancientlibrary.net/aphthonius-progymnasmata/#:~:text=Ἠθοποιία%20ἐστὶ%20μίμησις"};
-const handbook = "https://www.sbl-site.org/wp-content/uploads/2024/11/KennedyProgymnasmata.pdf";
 const niobeModel = {
   source: aphthonius, heading:"Niobe over her dead children · complete ancient exercise",
   note:"Aphthonius gives this speech as his worked example, moving from her present loss, through the fortunes of her family, to a possible future as a stone.",
@@ -320,7 +319,7 @@ line("bed","The secret of the marriage bed","A man claims to be Odysseus. You ha
 "Forgive my caution, husband. Joy has almost robbed me of the speech with which I meant to greet you.|I guarded our home because I remembered the man who built our bed with his own hands. I feared dishonoring him by believing too readily.|Now come inside. We will begin our life together again, and our household will know peace.")
 ]},
 {id:"socrates",name:"Socrates",occasions:[
-line("verdict","After the death sentence","An Athenian jury has condemned you to death. You are allowed to address the citizens before being taken away.","The jurors",src("Plato, Apology 38c–42a",apology),
+line("verdict","After the death sentence","An Athenian jury has condemned you to death. You are allowed to address the citizens before being taken away.","The jurors",src("Plato, Apology 38c–42a",apology+"#756"),
 "Citizens, your verdict concerns my life; my inquiry concerns the quality of that life. Every man ought to examine his judgments.|I have spent many years asking my fellow citizens what they mean by wisdom and justice. My own ignorance remains a teacher.|I shall accept the sentence in the hope that you continue the inquiry when my voice is gone.",
 "My friends, the hour of our separation is near. I see the sorrow in faces that have listened to me for years.|How many mornings we have spent discovering that what seemed certain was difficult! Those conversations have been dear to me.|If death keeps us apart, remember the affection with which we searched together, and let it sustain you.",
 "Citizens, I feel the sadness of leaving my friends, but I do not know enough about death to call it an evil.|All my life I have questioned men who claimed a wisdom they did not possess. Today I must submit my own fears to that inquiry.|I will go as the law directs. If my life has taught anything, let it be the courage to examine oneself."),
@@ -400,7 +399,7 @@ const chapterAnchors={patroclus:"chap18",priam:"chap24",departure:"chap06",hecto
 for (const speaker of speakers) for (const occasion of speaker.occasions) {
   if (chapterAnchors[occasion.id]) occasion.source.url += "#"+chapterAnchors[occasion.id];
   if (occasion.id==="boast") occasion.source.url="https://www.gutenberg.org/files/21765/21765-h/21765-h.htm#bookVI_fableII";
-  if (occasion.id==="choice") occasion.source.url=xenophon+"#link2H_4_0003";
+  if (occasion.id==="choice") occasion.source.url=xenophon+"#link2H_4_0004:~:text=When%20Heracles%20was%20emerging%20from%20boyhood";
   if (occasion.id==="rubicon") occasion.source.url=caesar+"#32";
   if (occasion.id==="brutus") occasion.source.url=caesar+"#66";
 }
