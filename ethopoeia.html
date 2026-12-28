@@ -244,7 +244,7 @@ a { color: #354f3e; text-underline-offset: .18em; }
 <details class="exercise-source-examples more-context" id="context-details"><summary>More context</summary><p id="more-context"></p></details>
 <p class="audience"><strong>Address</strong> <span id="audience"></span></p>
 <p class="source-link"><strong>Primary source for the occasion</strong> <a id="occasion-source" target="_blank" rel="noopener"></a></p>
-<section class="profile-section" aria-labelledby="profile-heading"><h3 id="profile-heading" class="eyebrow">People and places</h3><div id="profile-cards" class="profile-grid"></div></section>
+<section id="profile-section" class="profile-section" aria-labelledby="profile-heading" hidden><h3 id="profile-heading" class="eyebrow">People and places</h3><div id="profile-cards" class="profile-grid"></div></section>
 </section>
 <details id="worked-example" class="worked-example"><summary>Example Solution</summary><div id="example"></div></details>
 </div>
@@ -486,8 +486,6 @@ const profiles = {
   rome: ["Rome", "Ancient city", "The capital of the Roman Republic and seat of its Senate. During Caesar’s lifetime its politics were transformed by military rivalry and civil war."],
   brutus: ["Marcus Junius Brutus", "Roman politician · c. 85–42 BCE", "A Roman senator and former supporter of Pompey who was pardoned by Caesar. He became one of the principal conspirators in Caesar’s assassination."],
   theatre: ["Theatre of Pompey", "Roman public complex", "A large theater and public complex dedicated by Pompey in 55 BCE. Caesar was assassinated in the adjoining meeting hall where the Senate had assembled."],
-  general: ["A victorious general", "Traditional speaker type", "An anonymous military commander from Pseudo-Hermogenes’ handbook. His responsibilities after victory provide material for private reflection or a public address."],
-  farmer: ["An inland farmer", "Traditional speaker type", "An anonymous agricultural worker used by the ancient rhetorical handbooks to demonstrate how occupation and familiar surroundings shape a person’s response to novelty."],
 };
 const occasionProfiles = {
   patroclus:["achilles","patroclus","thetis","hector","agamemnon","briseis","apollo","euphorbus","myrmidons","troy"],
@@ -506,10 +504,10 @@ const occasionProfiles = {
   choice:["heracles","virtue","vice","prodicus","socrates","xenophon"],
   rubicon:["caesar","pompey","rubicon","gaul","italy","rome"],
   brutus:["caesar","brutus","pompey","rome","theatre"],
-  solitary:["general"],
-  troops:["general"],
-  ship:["farmer"],
-  sea:["farmer"]
+  solitary:[],
+  troops:[],
+  ship:[],
+  sea:[]
 };
 
 const chapterAnchors={patroclus:"chap18",priam:"chap24",departure:"chap06",hector:"chap22",nausicaa:"chap06",cyclops:"chap09",weaving:"chap19",bed:"chap23"};
@@ -598,6 +596,7 @@ function renderProfiles(occasion) {
     return card;
   });
   $("profile-cards").replaceChildren(...cards);
+  $("profile-section").hidden=cards.length===0;
 }
 function render() {
   const {speaker,occasion,mode}=state;
