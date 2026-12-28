@@ -180,6 +180,8 @@ a { color: #354f3e; text-underline-offset: .18em; }
 .window h2 { font-size: clamp(1.25rem, 3vw, 2rem); }
 .prompt { margin:.55rem 0 .65rem; font: 500 clamp(1.55rem,3.5vw,2.2rem)/1.25 var(--serif); }
 .context { margin:.4rem 0; }
+.more-context { margin:.65rem 0; }
+#more-context { margin:0; padding:0 .88rem .7rem; }
 .exercise-description { margin:.5rem 0; }
 .audience { margin:.55rem 0; }
 .audience strong { color:#3b5845; }
@@ -227,6 +229,7 @@ a { color: #354f3e; text-underline-offset: .18em; }
 <h2 id="situation-heading" class="eyebrow"><span aria-hidden="true">✦</span> Your speaking situation</h2>
 <h3 class="prompt" id="prompt"></h3>
 <p class="context" id="context"></p>
+<details class="exercise-source-examples more-context" id="context-details"><summary>More context</summary><p id="more-context"></p></details>
 <p class="audience"><strong>Address</strong> <span id="audience"></span></p>
 <p class="source-link"><strong>Primary source for the occasion</strong> <a id="occasion-source" target="_blank" rel="noopener"></a></p>
 </section>
@@ -395,6 +398,28 @@ exercises.mixed.models.splice(1,0,{
   english:`I would die here and now, in that I could not save my comrade. He has fallen far from home, and in his hour of need my hand was not there to help him. What is there for me? Return to my own land I shall not, and I have brought no saving neither to Patroclus nor to my other comrades of whom so many have been slain by mighty Hector; I stay here by my ships a bootless burden upon the earth, I, who in fight have no peer among the Achaeans, though in council there are better than I. Therefore, perish strife both from among gods and men, and anger, wherein even a righteous man will harden his heart—which rises up in the soul of a man like smoke, and the taste thereof is sweeter than drops of honey. Even so has Agamemnon angered me. And yet—so be it, for it is over; I will force my soul into subjection as I needs must; I will go; I will pursue Hector who has slain him whom I loved so dearly, and will then abide my doom when it may please Jove and the other gods to send it. Even Hercules, the best beloved of Jove—even he could not escape the hand of death, but fate and Juno’s fierce anger laid him low, as I too shall lie when I am dead if a like doom awaits me. Till then I will win fame, and will bid Trojan and Dardanian women wring tears from their tender cheeks with both their hands in the grievousness of their great sorrow; thus shall they know that he who has held aloof so long will hold aloof no longer. Hold me not back, therefore, in the love you bear me, for you shall not move me.`,
   original:src("Greek text · Homer, Iliad 18.98–126","https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0133:book=18:card=98")
 });
+const moreContexts = {
+  "patroclus": "Agamemnon had taken Achilles’ captive Briseis, prompting Achilles to withdraw his Myrmidons from the fighting. Patroclus persuaded him to lend his armor to rally the Greeks, but Apollo, Euphorbus and Hector brought about his death; Thetis warns Achilles that avenging him will cost Achilles his own life.",
+  "priam": "Achilles has refused to bury or surrender Hector and has repeatedly dragged his corpse behind his chariot. Guided by Hermes, Priam enters the Greek camp with ransom and begs Achilles to remember his own elderly father, Peleus.",
+  "departure": "The Greek army has besieged Troy for years, and Hector is the city’s chief defender. Andromache’s father and seven brothers were killed by Achilles; she now regards Hector as her entire family and begs him to remain near a defensible part of the walls.",
+  "hector": "Achilles has returned to combat to avenge Patroclus and killed Hector outside Troy’s walls. Andromache had been weaving at home and preparing a bath for her husband when the cries of the Trojans alerted her to the disaster.",
+  "nausicaa": "Odysseus has spent years trying to return to Ithaca after the Trojan War, and Poseidon has wrecked his raft after he left Calypso’s island. He has washed up in the land of the Phaeacians, where Nausicaa has come to the river to wash clothes; he must decide how to ask for aid without frightening her.",
+  "cyclops": "Polyphemus trapped Odysseus and his men inside a cave and devoured several of them, disregarding the sacred obligations of hospitality. Odysseus gave the Cyclops wine, identified himself as Nobody, blinded him with a stake, and led his surviving men out concealed beneath the sheep.",
+  "weaving": "The suitors have been consuming the wealth of Odysseus’s household while demanding that Penelope choose a new husband. She promised to finish a burial shroud for Laertes, secretly unraveling her work each night for three years until a servant exposed the trick.",
+  "bed": "Odysseus has returned after twenty years away, killed the suitors, and revealed himself to his household, but Penelope remains cautious. He alone knows that he built their marriage bed around a living olive tree, making it impossible to move without destroying its structure.",
+  "verdict": "In 399 BCE, Socrates was prosecuted at Athens for impiety and corrupting the youth; Plato’s account depicts him refusing to abandon philosophical inquiry or plead for mercy. After the jury voted to convict him and then chose death as the penalty, he addressed both those who condemned him and those who voted to acquit him.",
+  "escape": "Socrates’ execution has been delayed while a sacred Athenian ship is away on its annual voyage to Delos. Crito visits the prison before dawn, argues that escape can be arranged, and reminds Socrates of his obligations to his children and friends.",
+  "boast": "In Ovid’s account, Niobe is the daughter of Tantalus and the wife of Amphion, ruler of Thebes. When the Theban women gather to honor Leto, Niobe interrupts the worship and claims that her own wealth, descent and fourteen children entitle her to greater reverence.",
+  "dead-children": "Niobe had publicly placed her good fortune above that of Leto, whose two children are the divine archers Apollo and Artemis. The myth ends with Niobe turned to stone yet continuing to weep, an outcome Aphthonius anticipates in his model lament.",
+  "labors": "In Greek myth, Heracles is compelled to serve Eurystheus, king of Mycenae, who assigns him a series of extraordinary feats, including defeating the Nemean lion and the Lernaean Hydra. Aphthonius leaves the particular command unspecified, inviting the speaker to imagine the hero’s reaction to being placed under another man’s authority.",
+  "choice": "In Xenophon’s Memorabilia, Socrates recounts a tale attributed to the sophist Prodicus about Heracles on the threshold of adulthood. Vice promises pleasure without toil, while Virtue argues that everything truly valuable must be earned through effort and service.",
+  "rubicon": "In early 49 BCE, Caesar faced demands to relinquish the military command he had held during his conquest of Gaul, in the midst of a political struggle with Pompey and his supporters. The Rubicon marked the boundary between his province and Italy, and Plutarch describes Caesar hesitating before his decision to cross with soldiers.",
+  "brutus": "On March 15, 44 BCE, a group of Roman senators assassinated Caesar at a Senate meeting in the complex of Pompey’s theater, fearing his accumulation of power after the civil war. Plutarch recounts that Caesar resisted his attackers until he saw Marcus Brutus among them and covered his head with his toga.",
+  "solitary": "Pseudo-Hermogenes gives this as a traditional example of a speech by an unspecified person reflecting to himself. Imagine a Greek commander who has just secured victory and is free, in private, to consider the cost of the campaign and the responsibilities that victory brings.",
+  "troops": "Pseudo-Hermogenes contrasts the general’s private reflections with his public address to the soldiers after a victory. Here the speaker must consider what a returning army needs to hear about its shared achievement, the losses it has suffered, and its conduct after battle.",
+  "ship": "Pseudo-Hermogenes uses this anonymous farmer as a classic illustration of character-centered speech. Imagine an agricultural worker accustomed to ploughs, livestock and the seasons encountering an unfamiliar craft built from timber and held afloat by water.",
+  "sea": "Aphthonius uses an inland man seeing the sea for the first time to illustrate an ethical ethopoeia. Imagine someone whose experience of water has been confined to streams, wells or rain; his reaction may reveal his habitual practical concerns, beliefs and way of describing unfamiliar things."
+};
 const chapterAnchors={patroclus:"chap18",priam:"chap24",departure:"chap06",hector:"chap22",nausicaa:"chap06",cyclops:"chap09",weaving:"chap19",bed:"chap23"};
 for (const speaker of speakers) for (const occasion of speaker.occasions) {
   if (chapterAnchors[occasion.id]) occasion.source.url += "#"+chapterAnchors[occasion.id];
@@ -406,7 +431,7 @@ for (const speaker of speakers) for (const occasion of speaker.occasions) {
 </script>
 <script>
 const $ = id => document.getElementById(id);
-const sources = $("source-details"), example = $("worked-example");
+const sources = $("source-details"), example = $("worked-example"), contextDetails = $("context-details");
 const modes = Object.keys(exercises);
 const choose = (items, previous) => {
   const alternatives = items.filter(item => item !== previous);
@@ -417,13 +442,14 @@ function fromUrl() {
   const params = new URLSearchParams(location.search);
   const speaker = speakers.find(item => item.id === params.get("speaker")) || choose(speakers);
   const occasion = speaker.occasions.find(item => item.id === params.get("occasion")) || choose(speaker.occasions);
-  return {speaker,occasion,mode:modes.includes(params.get("exercise"))?params.get("exercise"):choose(modes),sources:params.get("sources")==="1",example:params.get("example")==="1"};
+  return {speaker,occasion,mode:modes.includes(params.get("exercise"))?params.get("exercise"):choose(modes),sources:params.get("sources")==="1",example:params.get("example")==="1",context:params.get("context")==="1"};
 }
 function urlForState() {
   const url = new URL(location.href);
   url.search = new URLSearchParams({speaker:state.speaker.id,occasion:state.occasion.id,exercise:state.mode});
   if(state.sources) url.searchParams.set("sources","1");
   if(state.example) url.searchParams.set("example","1");
+  if(state.context) url.searchParams.set("context","1");
   return url.href;
 }
 function writeUrl(push=false) {
@@ -477,6 +503,7 @@ function render() {
   $("instructions").replaceChildren(...exercise.steps.map(step=>make("li",step)));
   $("prompt").textContent="What words would "+speaker.name+" say on this occasion?";
   $("context").textContent=occasion.context;
+  $("more-context").textContent=moreContexts[occasion.id];
   $("audience").textContent=occasion.audience;
   $("occasion-source").textContent=occasion.source.label;
   $("occasion-source").href=occasion.source.url;
@@ -484,6 +511,7 @@ function render() {
   $("example").replaceChildren(make("p","Newly composed model for this exact draw.","example-note"),...occasion.solutions[mode].map(part=>make("p",part)));
   sources.open=state.sources;
   example.open=state.example;
+  contextDetails.open=state.context;
   $("announcement").textContent=speaker.name+" — "+occasion.title+" — "+exercise.label;
 }
 function spin(kind) {
@@ -495,12 +523,13 @@ function spin(kind) {
     state.mode=choose(modes,state.mode);
     state.sources=false;
   }
+  if(kind!=="exercise") state.context=false;
   state.example=false;
   $("link-feedback").textContent="";
   render(); writeUrl(true);
 }
 for(const kind of ["all","speaker","occasion","exercise"]) $("spin-"+kind).addEventListener("click",()=>spin(kind));
-for(const [key,details] of [["sources",sources],["example",example]]) details.addEventListener("toggle",()=>{
+for(const [key,details] of [["sources",sources],["example",example],["context",contextDetails]]) details.addEventListener("toggle",()=>{
   if(state[key]!==details.open) {state[key]=details.open;writeUrl();}
 });
 $("copy-link").addEventListener("click",async()=>{
