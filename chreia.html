@@ -5145,8 +5145,10 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     "kind": "scene"
   },
   "chreia-the-women-of-carthage-gfxcoe": {
-    "image": "assets/chreia-illustrations/the-women-of-carthage.jpg?v=3",
+    "image": "assets/chreia-illustrations/the-women-of-carthage.jpg?v=4",
     "credit": "AI-generated scene illustration",
+    "reference": "https://commons.wikimedia.org/wiki/File:Hellenistic_Artillery_Tower._Reconstruction.jpg",
+    "referenceLabel": "Artillery reference: F. Kirschen (1918)",
     "source": null,
     "rights": null,
     "alt": "Carthaginian women shave their long hair and twist the harvested locks into cords for torsion catapults.",
@@ -5270,6 +5272,13 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
         link.rel = 'noopener';
         link.textContent = artwork.credit;
         credit.replaceChildren(label + ' · ', link, ' · ' + artwork.rights);
+      } else if (artwork.reference) {
+        const reference = document.createElement('a');
+        reference.href = artwork.reference;
+        reference.target = '_blank';
+        reference.rel = 'noopener';
+        reference.textContent = artwork.referenceLabel;
+        credit.replaceChildren(artwork.credit, ' · ', reference);
       } else {
         credit.textContent = artwork.credit;
       }
