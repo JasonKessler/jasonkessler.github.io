@@ -177,10 +177,14 @@ a { color: #354f3e; text-underline-offset: .18em; }
   .spin-all { min-width: 0; }
 }
 
-.scene-illustration { margin:.75rem 0 1rem; display:grid; gap:.45rem; justify-items:center; text-align:center; }
+.scene-layout { display:grid; grid-template-columns:minmax(0,2.1fr) minmax(0,1fr); grid-template-areas:"copy artwork"; align-items:start; gap:1rem; margin-top:.75rem; }
+.scene-copy { grid-area:copy; min-width:0; }
+.scene-illustration { grid-area:artwork; min-width:0; margin:0; display:grid; gap:.45rem; justify-items:center; text-align:center; }
 .scene-illustration img { display:block; width:auto; max-width:100%; height:auto; max-height:clamp(220px,46vw,350px); object-fit:contain; border:1px solid var(--rule); border-radius:.3rem; background:#fcf7ec; }
 .scene-illustration figcaption { max-width:60ch; color:var(--muted); font-size:.78rem; line-height:1.4; }
 .scene-illustration[hidden] { display:none; }
+.scene-copy .fable-editions { margin-top:0; }
+@media (max-width:850px) { .scene-layout { grid-template-columns:minmax(0,1fr); grid-template-areas:"artwork" "copy"; gap:.75rem; } }
 </style>
   <script type="module">
 const handbooks = "https://www.sbl-site.org/wp-content/uploads/2024/11/KennedyProgymnasmata.pdf";
@@ -2333,25 +2337,29 @@ restoreDraw();
       </section>
       <section class="story-panel" aria-labelledby="story-heading">
         <h2 id="story-heading" class="eyebrow"><span aria-hidden="true">✦</span> The fable</h2>
-        <figure class="scene-illustration" id="scene-illustration" hidden>
-<img id="scene-image" alt="" decoding="async">
-<figcaption id="scene-image-credit"></figcaption>
-</figure>
-<div id="full-fable" class="fable-editions">
-          <div class="edition-text">
-            <h3>English · George Fyler Townsend</h3>
-            <p id="english-title" class="edition-title"></p>
-            <div id="english-text"></div>
-          </div>
-          <div class="edition-text">
-            <h3>Ancient Greek</h3>
-            <div id="greek-text" lang="grc"></div>
-            <p class="source-note">The English and Greek editions can differ in their wording and details.</p>
+        <div class="scene-layout">
+          <figure class="scene-illustration" id="scene-illustration" hidden>
+            <img id="scene-image" alt="" decoding="async">
+            <figcaption id="scene-image-credit"></figcaption>
+          </figure>
+          <div class="scene-copy">
+            <div id="full-fable" class="fable-editions">
+              <div class="edition-text">
+                <h3>English · George Fyler Townsend</h3>
+                <p id="english-title" class="edition-title"></p>
+                <div id="english-text"></div>
+              </div>
+              <div class="edition-text">
+                <h3>Ancient Greek</h3>
+                <div id="greek-text" lang="grc"></div>
+                <p class="source-note">The English and Greek editions can differ in their wording and details.</p>
+              </div>
+            </div>
+            <p class="moral"><strong>Moral</strong> <span id="moral"></span></p>
+            <p class="source-link"><strong>Fable source</strong> <a id="fable-source" target="_blank" rel="noopener"></a></p>
+            <p class="source-note"><a id="fable-translation" target="_blank" rel="noopener">Townsend’s English version</a></p>
           </div>
         </div>
-        <p class="moral"><strong>Moral</strong> <span id="moral"></span></p>
-        <p class="source-link"><strong>Fable source</strong> <a id="fable-source" target="_blank" rel="noopener"></a></p>
-        <p class="source-note"><a id="fable-translation" target="_blank" rel="noopener">Townsend’s English version</a></p>
       </section>
       <details id="historical-examples" class="historical-examples" hidden>
         <summary>Historical Examples</summary>

@@ -208,10 +208,15 @@ a { color: #354f3e; text-underline-offset: .18em; }
   .window h2 { font-size:1.35rem; }
 }
 
-.scene-illustration { margin:.75rem 0 1rem; display:grid; gap:.45rem; justify-items:center; text-align:center; }
+.scene-layout { display:grid; grid-template-columns:minmax(0,2.1fr) minmax(0,1fr); grid-template-areas:"copy artwork"; align-items:start; gap:1rem; margin-top:.75rem; }
+.scene-copy { grid-area:copy; min-width:0; }
+.scene-illustration { grid-area:artwork; min-width:0; margin:0; display:grid; gap:.45rem; justify-items:center; text-align:center; }
 .scene-illustration img { display:block; width:auto; max-width:100%; height:auto; max-height:clamp(220px,46vw,350px); object-fit:contain; border:1px solid var(--rule); border-radius:.3rem; background:#fcf7ec; }
 .scene-illustration figcaption { max-width:60ch; color:var(--muted); font-size:.78rem; line-height:1.4; }
 .scene-illustration[hidden] { display:none; }
+.scene-layout { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); }
+.scene-copy .prompt { margin-top:0; }
+@media (max-width:720px) { .scene-layout { grid-template-columns:minmax(0,1fr); grid-template-areas:"artwork" "copy"; gap:.75rem; } }
 </style>
 </head>
 <body>
@@ -244,15 +249,19 @@ a { color: #354f3e; text-underline-offset: .18em; }
 </section>
 <section aria-labelledby="situation-heading">
 <h2 id="situation-heading" class="eyebrow"><span aria-hidden="true">✦</span> Your speaking situation</h2>
-<h3 class="prompt" id="prompt"></h3>
-<p class="context" id="context"></p>
-<details class="exercise-source-examples more-context" id="context-details"><summary>More context</summary><p id="more-context"></p></details>
-<p class="audience"><strong>Address</strong> <span id="audience"></span></p>
-<p class="source-link"><strong>Primary source for the occasion</strong> <a id="occasion-source" target="_blank" rel="noopener"></a></p>
-<figure class="scene-illustration" id="scene-illustration" hidden>
-<img id="scene-image" alt="" decoding="async">
-<figcaption id="scene-image-credit"></figcaption>
-</figure>
+<div class="scene-layout">
+  <div class="scene-copy">
+    <h3 class="prompt" id="prompt"></h3>
+    <p class="context" id="context"></p>
+    <details class="exercise-source-examples more-context" id="context-details"><summary>More context</summary><p id="more-context"></p></details>
+    <p class="audience"><strong>Address</strong> <span id="audience"></span></p>
+    <p class="source-link"><strong>Primary source for the occasion</strong> <a id="occasion-source" target="_blank" rel="noopener"></a></p>
+  </div>
+  <figure class="scene-illustration" id="scene-illustration" hidden>
+    <img id="scene-image" alt="" decoding="async">
+    <figcaption id="scene-image-credit"></figcaption>
+  </figure>
+</div>
 <section id="profile-section" class="profile-section" aria-labelledby="profile-heading" hidden><h3 id="profile-heading" class="eyebrow">People and places</h3><div id="profile-cards" class="profile-grid"></div></section>
 </section>
 <details id="worked-example" class="worked-example"><summary>Example Solution</summary><div id="example"></div></details>
