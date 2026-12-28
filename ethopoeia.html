@@ -56,6 +56,10 @@ header h1 {
 .machine-top { padding: 0 .15rem .85rem; }
 .machine-heading { gap: .65rem; }
 .machine-actions { display: flex; gap: .45rem; }
+.speaker-filter { display:flex; align-items:center; gap:.65rem; margin:0 .15rem .85rem; }
+.speaker-filter label { font-size:.875rem; font-weight:650; color:#dbe0d1; }
+.speaker-filter select { min-height:2.65rem; padding:.4rem .65rem; border:1px solid #ae9b74; border-radius:.35rem; color:var(--ink); background:#faf6ea; font:650 .875rem/1.2 var(--sans); cursor:pointer; }
+.speaker-filter select:focus-visible { outline:2px solid #fff0b9; outline-offset:3px; }
 .share-link:not([hidden]) { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: .3rem .65rem; margin: .65rem .15rem 0; font-size: .875rem; }
 .share-link input { width: 100%; min-height: 2.4rem; padding: .3rem .55rem; border: 1px solid #ae9b74; border-radius: .35rem; background: #faf6ea; color: var(--ink); font: inherit; }
 .share-link input:focus-visible { outline: 2px solid #fff0b9; outline-offset: 2px; }
@@ -208,6 +212,7 @@ a { color: #354f3e; text-underline-offset: .18em; }
 <section class="machine" aria-label="Slot machine">
 <div class="machine-top"><div class="machine-heading"><span class="asterisk" aria-hidden="true">✦</span><p class="eyebrow">Your draw</p></div>
 <div class="machine-actions"><button type="button" id="copy-link">Copy link</button><button type="button" class="spin-all" id="spin-all">Spin all</button></div></div>
+<div class="speaker-filter"><label for="speaker-sex">Speaker sex</label><select id="speaker-sex"><option value="any">Any</option><option value="male">Male</option><option value="female">Female</option></select></div>
 <div class="reels">
 <div class="reel"><div class="reel-top"><p class="eyebrow">Speaker</p><button id="spin-speaker" type="button">Spin speaker</button></div><div class="window"><h2 id="speaker-title"></h2></div></div>
 <div class="reel"><div class="reel-top"><p class="eyebrow">Occasion</p><button id="spin-occasion" type="button">Spin occasion</button></div><div class="window"><h2 id="occasion-title"></h2></div></div>
@@ -281,7 +286,7 @@ const caesar = "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Live
 const line = (id,title,context,audience,source,ethical,pathetic,mixed) => ({id,title,context,audience,source,solutions:{ethical:ethical.split("|"),pathetic:pathetic.split("|"),mixed:mixed.split("|")}});
 const src=(label,url)=>({label,url});
 const speakers = [
-{id:"achilles",name:"Achilles",occasions:[
+{id:"achilles",name:"Achilles",sex:"male",occasions:[
 line("patroclus","Over the body of Patroclus","Patroclus has been slain by Hector while wearing your armor. You have withdrawn from battle after quarreling with Agamemnon.","Your mother Thetis",src("Homer, Iliad XVIII; also Pseudo-Hermogenes §9",iliad),
 "I have prized honor above peace, and now my friend lies dead. What is a prize worth when its defense has cost me Patroclus?|I withdrew because a king had disgraced me. Patroclus fought because he could not bear the ruin of our companions.|I shall return to the field. Let the Greeks see that Achilles answers for his own choices.",
 "Mother, look upon him! His hands, which yesterday could grasp mine, lie still. No shout of victory can make him rise.|We came to Troy together, and I thought to bring him safely home. How readily he smiled when I promised it!|What home is left for me? Let the days come quickly, for every one of them will be empty.",
@@ -291,7 +296,7 @@ line("priam","Priam begging for Hector’s body","The old king of Troy has come 
 "Your tears have undone me, Priam. When you speak of your son, I hear my own father's voice.|Once I left my father's house with a promise of glory. He will soon wait for a son who never comes.|Let us sit a little while and weep together. Tomorrow you can bear Hector home; I cannot bring Patroclus back.",
 "Old king, my anger cannot withstand your grief. I behold my father's face in yours.|You lost Hector to me, and I lost Patroclus to Hector. Our hands have brought sorrow into both houses.|I shall yield his body and grant your rites. A warrior must know when to lay down his hatred.")
 ]},
-{id:"andromache",name:"Andromache",occasions:[
+{id:"andromache",name:"Andromache",sex:"female",occasions:[
 line("departure","Hector departing for battle","Hector has come to the city walls. You have already lost your family and fear that Troy's defender will be killed.","Hector",src("Homer, Iliad VI",iliad),
 "Consider your house, Hector, as carefully as you consider the walls. The safety of our son rests with you.|I have known what happens when a warrior falls and leaves no protector behind. This city is now my only shelter.|Choose a position where you can defend Troy and still preserve the strength your people will need tomorrow.",
 "Do not go, Hector! Look at this child who laughs at your helmet and knows nothing of spears.|My father and brothers fell before I came to this city. You are all the family left to me.|What shall I tell our son when he looks for you? I cannot bear to imagine his little hands reaching for an empty place.",
@@ -301,7 +306,7 @@ line("hector","Learning that Hector has died","You see Hector's body being dragg
 "Is that Hector on the ground? Where is his bright helmet, where the voice I knew among a thousand men?|This morning I was weaving at home. How could my hands have worked so calmly while he was dying?|Our child will never run into his arms again. I hear his future sorrow already and cannot hush it.",
 "Alas, my husband lies beneath an enemy's chariot, and my child has lost his father.|Hector fought because he believed Troy and our household depended upon him. Now the debt of his courage rests with us.|I will mourn him, but I will also stand beside his son. Let no one think Hector’s house has been emptied of love.")
 ]},
-{id:"odysseus",name:"Odysseus",occasions:[
+{id:"odysseus",name:"Odysseus",sex:"male",occasions:[
 line("nausicaa","Meeting Nausicaa after a shipwreck","After a storm, you have reached an unknown shore. You encounter a young princess and her attendants while seeking help.","Nausicaa",src("Homer, Odyssey VI",odyssey),
 "Lady, I approach you with respect. I will keep my distance, for a stranger ought never to make his need a burden on another's honor.|Long travel has taught me that prudent words often save a man when strength fails.|Tell me the way to the city, and if the gods grant it, I shall remember your kindness in my own household.",
 "Lady, forgive the trembling of my voice. I have only just risen from the wreck of everything I possessed.|The waves stripped away my companions and tossed me through a night that seemed without an end.|If I can find a place to rest and one friendly voice, perhaps I may yet see my own land again!",
@@ -311,7 +316,7 @@ line("cyclops","Escaping the Cyclops","Your companions are rowing away from Poly
 "Row, my friends, row! I can still hear the giant's voice crashing over the water.|We left good men in that awful cave. I see their faces when I close my eyes.|Let us only reach open sea. I will not endure another scream from one of you.",
 "We are free, yet anger and shame tear at me when I think of the men we lost.|Our escape demanded patience and cunning; I must remember that even when grief urges me to seek revenge.|My first duty is to those who still live. Pull hard, and let the sea carry our grief away from this shore.")
 ]},
-{id:"penelope",name:"Penelope",occasions:[
+{id:"penelope",name:"Penelope",sex:"female",occasions:[
 line("weaving","Asked about the unfinished shroud","The suitors have pressed you to remarry after Odysseus's disappearance. A stranger asks about the weaving trick by which you delayed them.","The stranger in your hall",src("Homer, Odyssey XIX",odyssey),
 "A household cannot be handed away as carelessly as a garment. I have asked time to finish a duty to Laertes.|Every evening I loosened the threads I had bound during the day. Necessity taught me this small resource.|I shall seek further means of keeping my house safe while there is any reasonable hope of my husband's return.",
 "How weary I am of this loom! The threads pass through my fingers, and the years slip away with them.|Once I wove in a house filled with joy. Now every morning brings the voices of men who would seize it.|When I have no more cloth to unravel, what refuge will be left to me?",
@@ -321,7 +326,7 @@ line("bed","The secret of the marriage bed","A man claims to be Odysseus. You ha
 "It is you! How often I imagined hearing those words, and how firmly I tried to silence that hope!|The bed was our secret when we were young. For twenty years it seemed the last thing of you that no stranger could take.|Come close. Let morning find us still speaking, as if all those nights apart could be gathered into one.",
 "Forgive my caution, husband. Joy has almost robbed me of the speech with which I meant to greet you.|I guarded our home because I remembered the man who built our bed with his own hands. I feared dishonoring him by believing too readily.|Now come inside. We will begin our life together again, and our household will know peace.")
 ]},
-{id:"socrates",name:"Socrates",occasions:[
+{id:"socrates",name:"Socrates",sex:"male",occasions:[
 line("verdict","After the death sentence","An Athenian jury has condemned you to death. You are allowed to address the citizens before being taken away.","The jurors",src("Plato, Apology 38c–42a",apology+"#756"),
 "Citizens, your verdict concerns my life; my inquiry concerns the quality of that life. Every man ought to examine his judgments.|I have spent many years asking my fellow citizens what they mean by wisdom and justice. My own ignorance remains a teacher.|I shall accept the sentence in the hope that you continue the inquiry when my voice is gone.",
 "My friends, the hour of our separation is near. I see the sorrow in faces that have listened to me for years.|How many mornings we have spent discovering that what seemed certain was difficult! Those conversations have been dear to me.|If death keeps us apart, remember the affection with which we searched together, and let it sustain you.",
@@ -331,7 +336,7 @@ line("escape","Crito proposing an escape from prison","Your friend Crito has arr
 "Crito, your concern moves me deeply. To know that friends have risked so much for me is a great comfort in this cell.|When we first met, neither of us expected that affection would bring you here before dawn to save my life.|Whatever fate comes to us, I hope the love you have shown will remain a consolation to you.",
 "My dear friend, the prospect of departing with you is tempting, and your distress troubles me more than my own danger.|For years I have maintained that justice must guide conduct even under injury. Can I now abandon that belief because I fear death?|Let us reason together once more. If escape is unjust, our friendship must be strong enough to bear my refusal.")
 ]},
-{id:"niobe",name:"Niobe",occasions:[
+{id:"niobe",name:"Niobe",sex:"female",occasions:[
 line("boast","Boasting of your children before Leto","You are the mother of many children and have challenged the honors paid to Leto, mother of Apollo and Artemis.","The women of Thebes",src("Ovid, Metamorphoses VI.146–203",ovid),
 "Women, look at the household of your queen. I have been blessed with children and lineage, and I expect the honor due to them.|The prosperity of our house has long been visible throughout Thebes. I have never concealed its greatness.|Continue to uphold the dignity of this city and of the family that reigns over it.",
 "How my heart swells when my children stand before the altar! Every one of them is a delight to me.|I remember each birth, each first word, each day when the house grew louder with their laughter.|May the whole world see them flourish and may my joy increase with all their years!",
@@ -341,7 +346,7 @@ line("dead-children","Over the bodies of your children","Apollo and Artemis have
 "Where are your voices, my children? Why is this house so terribly quiet? I cannot count you without counting my wounds.|Yesterday the rooms rang with your footsteps. I thought there could never be a day without them.|What future can a mother have when every face she longs to see is gone? Let the gods turn my heart to stone.",
 "My children, grief has made my former pride unbearable. I would give all my honor to hear one of you breathe.|I boasted of your number and provoked Leto, believing your lives were a crown upon my head.|Now I ask for the silence of stone, and yet I fear that even stone will remember and weep.")
 ]},
-{id:"heracles",name:"Heracles",occasions:[
+{id:"heracles",name:"Heracles",sex:"male",occasions:[
 line("labors","Receiving the orders of Eurystheus","Eurystheus imposes another dangerous task upon you. Aphthonius uses Heracles receiving commands as a traditional named-person prompt.","Eurystheus",aphthonius,
 "Give me the command, Eurystheus. I shall hear it with the resolve appropriate to a man who must complete his task.|I have learned from previous trials that strength is nothing without endurance and practical judgment.|I will prepare what the undertaking requires and fulfill the charge as best I can.",
 "Another labor? How long will my bones ache before I am permitted to rest?|Each victory has scarcely brought me home before a fresh command drives me away. Not even sleep is mine for long.|Yet if the gods place another monster in my road, I hope there will be a final day when I can breathe freely.",
@@ -351,7 +356,7 @@ line("choice","Choosing between Virtue and Vice","At a crossroads, two women per
 "How splendid the gentle path looks! Yet I tremble to imagine an old age spent regretting an idle youth.|Ever since I was a boy I have been drawn to feats of strength and delighted by the thought of overcoming obstacles.|I yearn for a life that will make my heart rejoice even after the strength of my body has gone.",
 "Ease charms me, and your promise of effort frightens me, Virtue. But something in me recoils from the easy road.|Every trial I have faced has made me stronger. Every pleasure I pursued without thought has vanished too soon.|I will follow you, Virtue, taking the fear along with me, and discover what my strength can accomplish.")
 ]},
-{id:"caesar",name:"Julius Caesar",occasions:[
+{id:"caesar",name:"Julius Caesar",sex:"male",occasions:[
 line("rubicon","At the Rubicon","You stand at the river marking the boundary of your provincial command. Crossing it with your troops will precipitate conflict.","Your officers",src("Plutarch, Life of Caesar 32",caesar),
 "Here lies the boundary our political enemies wish to make the limit of our fortunes. Let us weigh the consequences of each course.|We have won many victories together, and the Senate now demands that I surrender my command.|I shall cross the river and bear the responsibility for the decision. To advance, we must advance in order.",
 "My friends, how small the stream looks beside the great upheaval it threatens to unleash!|We have returned from years of campaigning with the hope of honors and safety for ourselves and our families.|Once we cross, no one can tell whether we shall return in triumph or lie unburied in Roman soil.",
@@ -361,7 +366,7 @@ line("brutus","Recognizing Brutus among your attackers","Conspirators have surro
 "Brutus! Is this the hand that reaches for my life? I could have borne a thousand other faces.|We have stood together in Rome, and I thought there was room for affection after the bitterness of war.|Now I can barely imagine a tomorrow. May the gods have pity on the city we have loved.",
 "That you are here, Brutus, wounds me before your blade can. I have spent an entire life among enemies and friends.|I believed generosity might close the wounds of civil war, and that old adversaries could become partners.|If you mean to kill me for the sake of Rome, I fear what Rome will become when she learns to answer her disputes in blood.")
 ]},
-{id:"general",name:"A victorious general",occasions:[
+{id:"general",name:"A victorious general",sex:"male",occasions:[
 line("solitary","Returning alone from victory","After a long campaign, your army has prevailed. You pause by yourself before receiving the honors of victory.","A solitary reflection",hermogenes,
 "The victory is ours, and I must see that we enjoy it with discipline. The honor of command is inseparable from its duties.|I remember the mistakes of earlier campaigns and how costly a thoughtless order can be.|I will inspect our losses and ensure that every man receives the recognition he has earned.",
 "At last the field is quiet. How strange to hear birds after the cries and clash of arms!|Yesterday we feared we might never see our homes again. Some of those who began the campaign with me will not return.|I long for the moment when our families see us, and dread the doors at which no one will knock.",
@@ -371,7 +376,7 @@ line("troops","Addressing your troops after victory","You have returned victorio
 "Men, look around you! We stand together on the day we hardly dared hope would come.|How many cold nights we passed, how many friends we lost before seeing this morning!|Soon your families will hear that you are coming home. Let them rejoice, and let us carry the names of the fallen with us.",
 "Soldiers, I am proud to stand among you, and I am deeply moved by the spaces in our ranks.|You endured hardships under my command, and our victory belongs to all who shared them, including those who cannot hear me.|We will celebrate with dignity, care for our wounded, and return with the honor your courage has won.")
 ]},
-{id:"farmer",name:"An inland farmer",occasions:[
+{id:"farmer",name:"An inland farmer",sex:"male",occasions:[
 line("ship","Seeing a ship for the first time","You know the life of fields and villages, but have never encountered a ship until today. This is Pseudo-Hermogenes’ ethical prompt.","A local sailor",hermogenes,
 "Tell me, friend, how do those timbers hold together when water beats against them? I understand a good cart, but this contrivance puzzles me.|On my farm I learned never to trust a plough until I understood its joints. Every craft must have its own rules.|Show me how your ship is steered, and I may learn something worth carrying home.",
 "By the gods, is that a house moving upon the water? I cannot stop staring at it.|Never in my life have I seen anything greater than the mill or the largest cart in our village.|When I tell my children about this enormous wooden creature, they will scarcely believe their father's eyes!",
@@ -433,6 +438,8 @@ for (const speaker of speakers) for (const occasion of speaker.occasions) {
 const $ = id => document.getElementById(id);
 const sources = $("source-details"), example = $("worked-example"), contextDetails = $("context-details");
 const modes = Object.keys(exercises);
+const speakerSex = $("speaker-sex");
+const eligibleSpeakers = sex => speakers.filter(speaker => sex === "any" || speaker.sex === sex);
 const choose = (items, previous) => {
   const alternatives = items.filter(item => item !== previous);
   return alternatives[Math.floor(Math.random()*alternatives.length)];
@@ -440,13 +447,16 @@ const choose = (items, previous) => {
 let state;
 function fromUrl() {
   const params = new URLSearchParams(location.search);
-  const speaker = speakers.find(item => item.id === params.get("speaker")) || choose(speakers);
+  const sex = ["male","female"].includes(params.get("sex")) ? params.get("sex") : "any";
+  const eligible = eligibleSpeakers(sex);
+  const speaker = eligible.find(item => item.id === params.get("speaker")) || choose(eligible);
   const occasion = speaker.occasions.find(item => item.id === params.get("occasion")) || choose(speaker.occasions);
-  return {speaker,occasion,mode:modes.includes(params.get("exercise"))?params.get("exercise"):choose(modes),sources:params.get("sources")==="1",example:params.get("example")==="1",context:params.get("context")==="1"};
+  return {speaker,occasion,sex,mode:modes.includes(params.get("exercise"))?params.get("exercise"):choose(modes),sources:params.get("sources")==="1",example:params.get("example")==="1",context:params.get("context")==="1"};
 }
 function urlForState() {
   const url = new URL(location.href);
   url.search = new URLSearchParams({speaker:state.speaker.id,occasion:state.occasion.id,exercise:state.mode});
+  if(state.sex!=="any") url.searchParams.set("sex",state.sex);
   if(state.sources) url.searchParams.set("sources","1");
   if(state.example) url.searchParams.set("example","1");
   if(state.context) url.searchParams.set("context","1");
@@ -496,6 +506,7 @@ function renderSources(models) {
 function render() {
   const {speaker,occasion,mode}=state;
   const exercise=exercises[mode];
+  speakerSex.value=state.sex;
   $("speaker-title").textContent=speaker.name;
   $("occasion-title").textContent=occasion.title;
   $("exercise-title").textContent=exercise.label;
@@ -516,7 +527,7 @@ function render() {
 }
 function spin(kind) {
   if(kind==="all"||kind==="speaker") {
-    state.speaker=choose(speakers,state.speaker);
+    state.speaker=choose(eligibleSpeakers(state.sex),state.speaker);
     state.occasion=choose(state.speaker.occasions);
   } else if(kind==="occasion") state.occasion=choose(state.speaker.occasions,state.occasion);
   if(kind==="all"||kind==="exercise") {
@@ -528,6 +539,15 @@ function spin(kind) {
   $("link-feedback").textContent="";
   render(); writeUrl(true);
 }
+speakerSex.addEventListener("change",()=>{
+  state.sex=speakerSex.value;
+  if(!eligibleSpeakers(state.sex).includes(state.speaker)) {
+    spin("speaker");
+  } else {
+    $("link-feedback").textContent="";
+    writeUrl(true);
+  }
+});
 for(const kind of ["all","speaker","occasion","exercise"]) $("spin-"+kind).addEventListener("click",()=>spin(kind));
 for(const [key,details] of [["sources",sources],["example",example],["context",contextDetails]]) details.addEventListener("toggle",()=>{
   if(state[key]!==details.open) {state[key]=details.open;writeUrl();}
