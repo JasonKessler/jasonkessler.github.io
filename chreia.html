@@ -82,6 +82,15 @@
     .spin-all { min-width:108px; background:var(--accent); border-color:var(--accent); color:var(--paper); box-shadow:0 2px 0 #4c3928; }
     .spin-all:hover, .spin-all:focus-visible { background:#5d3819; color:var(--paper); }
     footer { margin-top:22px; color:var(--muted); font:.8rem/1.4 system-ui, sans-serif; }
+
+    .chreia-body { display:grid; grid-template-columns:minmax(0,1fr); }
+    .chreia-body.has-illustration { grid-template-columns:minmax(0,1.8fr) minmax(0,1fr); gap:16px; align-items:start; }
+    .chreia-copy { min-width:0; }
+    .chreia-illustration { margin:0; min-width:0; text-align:center; }
+    .chreia-illustration img { display:block; max-width:100%; max-height:230px; width:auto; height:auto; margin:0 auto; border:1px solid var(--line); border-radius:4px; object-fit:contain; }
+    .chreia-illustration figcaption { margin-top:.35rem; font:.72rem/1.35 system-ui,sans-serif; color:var(--muted); }
+    .chreia-illustration a { color:var(--accent); text-underline-offset:.15em; }
+    @media(max-width:560px) { .chreia-body.has-illustration { grid-template-columns:minmax(0,1fr); gap:12px; } .chreia-illustration img { max-height:210px; } }
   </style>
 </head>
 <body>
@@ -94,7 +103,13 @@
     <section class="slot-window exercise" aria-labelledby="step-name">
       <div class="exercise-heading"><h2 id="step-name">Praise the speaker</h2><p id="greek-term" class="greek-term">ἐγκώμιον · enkomion</p></div><p id="instruction">Briefly praise the speaker or doer, then develop one quality that lends authority to the chreia.</p><div id="task-example" class="task-example" aria-label="Classical worked example"><div class="example-pane"><span class="example-label">Example chreia</span>Isocrates said: “The root of education is bitter, but its fruit is sweet.”</div><span class="example-arrow" aria-hidden="true">→</span><div class="example-pane"><span class="example-label">Praise the speaker</span>“Isocrates was wise,” followed by a short development of his wisdom.</div></div><a class="example-source" href="https://www.sbl-site.org/wp-content/uploads/2024/11/KennedyProgymnasmata.pdf" target="_blank" rel="noopener noreferrer">Classical worked example from Hermogenes / Kennedy ↗</a><div class="reel-actions"><button type="button" id="spin-task">Spin exercise</button></div>
     </section>
-    <section class="slot-window chreia-slot" data-reel-label="CHREIA REEL" aria-labelledby="speaker"><p id="speaker">Diogenes of Sinope</p><blockquote id="chreia">When he saw a child drinking from its hands, Diogenes threw away his cup, saying that the child had surpassed him in simplicity.</blockquote><div class="reel-actions"><button type="button" id="spin-chreia">Spin chreia</button></div></section>
+    <section class="slot-window chreia-slot" data-reel-label="CHREIA REEL" aria-labelledby="speaker"><div id="chreia-body" class="chreia-body">
+      <div class="chreia-copy"><p id="speaker">Diogenes of Sinope</p><blockquote id="chreia">When he saw a child drinking from its hands, Diogenes threw away his cup, saying that the child had surpassed him in simplicity.</blockquote></div>
+      <figure id="chreia-illustration" class="chreia-illustration" hidden>
+        <img id="chreia-image" alt="" decoding="async">
+        <figcaption id="chreia-image-credit"></figcaption>
+      </figure>
+    </div><div class="reel-actions"><button type="button" id="spin-chreia">Spin chreia</button></div></section>
     <section id="figure-context" class="figure-context" aria-label="About the figures or authors"><div><h2>About the figure</h2><p></p></div></section>
     <section id="source" aria-label="Source and context" hidden></section>
     <section id="later-reception" aria-label="Later thinkers’ passages" hidden><div id="later-reception-list"></div></section>
@@ -3623,6 +3638,7 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
         document.querySelector('#chreia').textContent = 'Select a source or reception period, choose All periods, or change the display filter.';
         document.querySelector('.chreia-slot').dataset.reelLabel = 'CHREIA / MAXIM REEL';
         document.querySelector('#figure-context').innerHTML = '';
+        renderChreiaIllustration(null);
         ['#source', '#later-reception'].forEach(selector => document.querySelector(selector).hidden = true);
         document.querySelector('#show-reception').hidden = true;
         document.querySelector('#show-reception').setAttribute('aria-expanded', 'false');
@@ -3845,6 +3861,1419 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     function namedFigures(c) { if (c.relatedFigures) return c.relatedFigures; const primary = canonicalFigureName(c.speaker), names = new Set(); const candidates = Object.entries({...Object.fromEntries(Object.keys(figureProfiles).map(name => [name, name])), ...figureAliases}); for (const [mention, canonical] of candidates) { if (canonical !== primary && new RegExp(`(^|[^A-Za-z])${escapeRegExp(mention)}(?=$|[^A-Za-z])`).test(c.text)) names.add(canonical); } return [...names]; }
     function figureCard(heading, name) { return `<div><h2>${escapeHtml(heading)}</h2><p><strong>${escapeHtml(name)}</strong> — ${escapeHtml(figureProfiles[name] || 'A figure identified in the source tradition for this entry.')}</p></div>`; }
     function paintFigureContext(c) { const isMaxim = c.type === 'maxim', primary = canonicalFigureName(c.speaker), related = namedFigures(c); document.querySelector('#figure-context').innerHTML = [figureCard(`About ${isMaxim ? 'the author' : 'the figure'}`, primary), ...related.map(name => figureCard(isMaxim ? 'Also mentioned' : 'Also in this chreia', name))].join(''); }
+    const chreiaFigureImages = {
+  "Anacharsis": {
+    "image": "assets/chreia-illustrations/anacharsis.jpg",
+    "credit": "Historical depiction of Anacharsis",
+    "source": "https://commons.wikimedia.org/wiki/File:Anacharsis.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Anacharsis",
+    "kind": "figure"
+  },
+  "Aristippus": {
+    "image": "assets/chreia-illustrations/aristippus.jpg",
+    "credit": "Historical depiction of Aristippus",
+    "source": "https://commons.wikimedia.org/wiki/File:Aristippus.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Aristippus",
+    "kind": "figure"
+  },
+  "Aratus": {
+    "image": "assets/chreia-illustrations/aratus.jpg",
+    "credit": "Historical depiction of Aratus",
+    "source": "https://commons.wikimedia.org/wiki/File:Aratus_of_Sicyon.png",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Aratus",
+    "kind": "figure"
+  },
+  "Phocion": {
+    "image": "assets/chreia-illustrations/phocion.jpg",
+    "credit": "Historical depiction of Phocion",
+    "source": "https://commons.wikimedia.org/wiki/File:Phocion._Fran%C3%A7ois-Nicolas_Delaistre._Collection_Mus%C3%A9e_des_Beaux-Arts-Mairie_de_Bordeaux.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Phocion",
+    "kind": "figure"
+  },
+  "Epicurus": {
+    "image": "assets/chreia-illustrations/epicurus.jpg",
+    "credit": "Historical depiction of Epicurus",
+    "source": "https://commons.wikimedia.org/wiki/File:Epikouros_BM_1843.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Epicurus",
+    "kind": "figure"
+  },
+  "Socrates": {
+    "image": "assets/chreia-illustrations/socrates.jpg",
+    "credit": "Historical depiction of Socrates",
+    "source": "https://commons.wikimedia.org/wiki/File:Socrates_Louvre.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Socrates",
+    "kind": "figure"
+  },
+  "Julius Caesar": {
+    "image": "assets/chreia-illustrations/julius-caesar.jpg",
+    "credit": "Historical depiction of Julius Caesar",
+    "source": "https://commons.wikimedia.org/wiki/File:Retrato_de_Julio_C%C3%A9sar_(26724093101)_(cropped).jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Julius Caesar",
+    "kind": "figure"
+  },
+  "Epictetus": {
+    "image": "assets/chreia-illustrations/epictetus.jpg",
+    "credit": "Historical depiction of Epictetus",
+    "source": "https://commons.wikimedia.org/wiki/File:Epicteti_Enchiridion_Latinis_versibus_adumbratum_(Oxford_1715)_frontispiece_(cropped).jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Epictetus",
+    "kind": "figure"
+  },
+  "Diogenes of Sinope": {
+    "image": "assets/chreia-illustrations/diogenes-of-sinope.jpg",
+    "credit": "Historical depiction of Diogenes of Sinope",
+    "source": "https://commons.wikimedia.org/wiki/File:Diogenes_Mosaic_R%C3%B6misch-Germanisches_Museum.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Diogenes of Sinope",
+    "kind": "figure"
+  },
+  "Plato": {
+    "image": "assets/chreia-illustrations/plato.jpg",
+    "credit": "Historical depiction of Plato",
+    "source": "https://commons.wikimedia.org/wiki/File:Plato_Silanion_Musei_Capitolini_MC1377.png",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Plato",
+    "kind": "figure"
+  },
+  "Pericles": {
+    "image": "assets/chreia-illustrations/pericles.jpg",
+    "credit": "Historical depiction of Pericles",
+    "source": "https://commons.wikimedia.org/wiki/File:Pericles_Pio-Clementino_Inv269_n2.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Pericles",
+    "kind": "figure"
+  },
+  "Themistocles": {
+    "image": "assets/chreia-illustrations/themistocles.jpg",
+    "credit": "Historical depiction of Themistocles",
+    "source": "https://commons.wikimedia.org/wiki/File:Illustrerad_Verldshistoria_band_I_Ill_116.png",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Themistocles",
+    "kind": "figure"
+  },
+  "Cleanthes": {
+    "image": "assets/chreia-illustrations/cleanthes.jpg",
+    "credit": "Historical depiction of Cleanthes",
+    "source": "https://commons.wikimedia.org/wiki/File:Cleanthes_from_L._Annaei_Senecae_philosophi_Opera,_1605,_title_page_detail.png",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Cleanthes",
+    "kind": "figure"
+  },
+  "Marcus Furius Camillus": {
+    "image": "assets/chreia-illustrations/marcus-furius-camillus.jpg",
+    "credit": "Historical depiction of Marcus Furius Camillus",
+    "source": "https://commons.wikimedia.org/wiki/File:Domenico_ghirlandaio,_affreschi_della_sala_dei_gigli_02_furio_camillo.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Marcus Furius Camillus",
+    "kind": "figure"
+  },
+  "Stilpo of Megara": {
+    "image": "assets/chreia-illustrations/stilpo-of-megara.jpg",
+    "credit": "Historical depiction of Stilpo of Megara",
+    "source": "https://commons.wikimedia.org/wiki/File:Stilpo_Nuremberg_Chronicle.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Stilpo of Megara",
+    "kind": "figure"
+  },
+  "Ptolemy I Soter": {
+    "image": "assets/chreia-illustrations/ptolemy-i-soter.jpg",
+    "credit": "Historical depiction of Ptolemy I Soter",
+    "source": "https://commons.wikimedia.org/wiki/File:Ptolemy_I_Soter_Louvre_Ma849_A.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Ptolemy I Soter",
+    "kind": "figure"
+  },
+  "Hipparchia": {
+    "image": "assets/chreia-illustrations/hipparchia.jpg",
+    "credit": "Historical depiction of Hipparchia",
+    "source": "https://commons.wikimedia.org/wiki/File:Hipparchia_of_Maroneia_Villa_Farnesina.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Hipparchia",
+    "kind": "figure"
+  },
+  "Cesare Borgia": {
+    "image": "assets/chreia-illustrations/cesare-borgia.jpg",
+    "credit": "Historical depiction of Cesare Borgia",
+    "source": "https://commons.wikimedia.org/wiki/File:Cesare_Borgia,_Duke_of_Valentinois.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Cesare Borgia",
+    "kind": "figure"
+  },
+  "Cosimo de’ Medici": {
+    "image": "assets/chreia-illustrations/cosimo-de-medici.jpg",
+    "credit": "Historical depiction of Cosimo de’ Medici",
+    "source": "https://commons.wikimedia.org/wiki/File:Cosimo_di_Medici_(Bronzino).jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Cosimo de’ Medici",
+    "kind": "figure"
+  },
+  "Niccolò Machiavelli": {
+    "image": "assets/chreia-illustrations/niccolo-machiavelli.jpg",
+    "credit": "Historical depiction of Niccolò Machiavelli",
+    "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Niccol%C3%B2_Machiavelli_by_Santi_di_Tito.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Niccolò Machiavelli",
+    "kind": "figure"
+  },
+  "Pope Julius II": {
+    "image": "assets/chreia-illustrations/pope-julius-ii.jpg",
+    "credit": "Historical depiction of Pope Julius II",
+    "source": "https://commons.wikimedia.org/wiki/File:Pope_Julius_II.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Pope Julius II",
+    "kind": "figure"
+  },
+  "Mucius Scaevola": {
+    "image": "assets/chreia-illustrations/mucius-scaevola.jpg",
+    "credit": "Historical depiction of Mucius Scaevola",
+    "source": "https://commons.wikimedia.org/wiki/File:%27Mucius_Scaevola_in_the_Presence_of_Lars_Porsenna%27,_oil_on_canvas_painting_by_Matthias_Stomer,_early_1640s,_Art_Gallery_of_New_South_Wales.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Mucius Scaevola",
+    "kind": "figure"
+  },
+  "Piero de’ Medici": {
+    "image": "assets/chreia-illustrations/piero-de-medici.jpg",
+    "credit": "Historical depiction of Piero de’ Medici",
+    "source": "https://commons.wikimedia.org/wiki/File:Piero_di_Cosimo_de%27_Medici.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Piero de’ Medici",
+    "kind": "figure"
+  },
+  "Xenocrates": {
+    "image": "assets/chreia-illustrations/xenocrates.jpg",
+    "credit": "Historical depiction of Xenocrates",
+    "source": "https://commons.wikimedia.org/wiki/File:Xenocrates.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Xenocrates",
+    "kind": "figure"
+  },
+  "Crates of Thebes": {
+    "image": "assets/chreia-illustrations/crates-of-thebes.jpg",
+    "credit": "Historical depiction of Crates of Thebes",
+    "source": "https://commons.wikimedia.org/wiki/File:Crates_of_Thebes_Villa_Farnesina.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Crates of Thebes",
+    "kind": "figure"
+  },
+  "Fabius Maximus": {
+    "image": "assets/chreia-illustrations/fabius-maximus.jpg",
+    "credit": "Historical depiction of Fabius Maximus",
+    "source": "https://commons.wikimedia.org/wiki/File:N26FabiusCunctator.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Fabius Maximus",
+    "kind": "figure"
+  },
+  "Darius": {
+    "image": "assets/chreia-illustrations/darius.jpg",
+    "credit": "Historical depiction of Darius",
+    "source": "https://commons.wikimedia.org/wiki/File:Darius_I.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Darius",
+    "kind": "figure"
+  },
+  "Giovanni Vitelleschi": {
+    "image": "assets/chreia-illustrations/giovanni-vitelleschi.jpg",
+    "credit": "Historical depiction of Giovanni Vitelleschi",
+    "source": "https://commons.wikimedia.org/wiki/File:Portret_van_Giovanni_Vitelleschi,_RP-P-1874-12-13-3_(cropped).jpg",
+    "rights": "CC0",
+    "alt": "Historical depiction of Giovanni Vitelleschi",
+    "kind": "figure"
+  },
+  "Pyrrhus of Epirus": {
+    "image": "assets/chreia-illustrations/pyrrhus-of-epirus.jpg",
+    "credit": "Historical depiction of Pyrrhus of Epirus",
+    "source": "https://commons.wikimedia.org/wiki/File:Pyrrhus_MAN_Napoli_Inv6150_n03.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Pyrrhus of Epirus",
+    "kind": "figure"
+  },
+  "Alexander the Great": {
+    "image": "assets/chreia-illustrations/alexander-the-great.jpg",
+    "credit": "Historical depiction of Alexander the Great",
+    "source": "https://commons.wikimedia.org/wiki/File:Alexander_Mosaic_detail_of_Alexander_the_Great_(3x4_cropped).jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Alexander the Great",
+    "kind": "figure"
+  },
+  "Aristotle": {
+    "image": "assets/chreia-illustrations/aristotle.jpg",
+    "credit": "Historical depiction of Aristotle",
+    "source": "https://commons.wikimedia.org/wiki/File:Aristotle_Altemps_Inv8575.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Aristotle",
+    "kind": "figure"
+  },
+  "Archimedes": {
+    "image": "assets/chreia-illustrations/archimedes.jpg",
+    "credit": "Historical depiction of Archimedes",
+    "source": "https://commons.wikimedia.org/wiki/File:Domenico-Fetti_Archimedes_1620.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Archimedes",
+    "kind": "figure"
+  },
+  "Dionysius I of Syracuse": {
+    "image": "assets/chreia-illustrations/dionysius-i-of-syracuse.jpg",
+    "credit": "Historical depiction of Dionysius I of Syracuse",
+    "source": "https://commons.wikimedia.org/wiki/File:Dionisio_I_(Ritratto).jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Dionysius I of Syracuse",
+    "kind": "figure"
+  },
+  "Timon of Athens": {
+    "image": "assets/chreia-illustrations/timon-of-athens.jpg",
+    "credit": "Historical depiction of Timon of Athens",
+    "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_The_Fugitive_Study_for_Timon_of_Athens_-_Thomas_Couture.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Timon of Athens",
+    "kind": "figure"
+  },
+  "Anaximander": {
+    "image": "assets/chreia-illustrations/anaximander.jpg",
+    "credit": "Historical depiction of Anaximander",
+    "source": "https://commons.wikimedia.org/wiki/File:Pietro_Bellotti_(attr)_Anaximander.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Anaximander",
+    "kind": "figure"
+  },
+  "Gaius Marius": {
+    "image": "assets/chreia-illustrations/gaius-marius.jpg",
+    "credit": "Historical depiction of Gaius Marius",
+    "source": "https://commons.wikimedia.org/wiki/File:RRC_326.1_Gaius_Fundanius_depicting_Gaius_Marius_triumphator.png",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Gaius Marius",
+    "kind": "figure"
+  },
+  "Arthur Schopenhauer": {
+    "image": "assets/chreia-illustrations/arthur-schopenhauer.jpg",
+    "credit": "Historical depiction of Arthur Schopenhauer",
+    "source": "https://commons.wikimedia.org/wiki/File:Arthur_Schopenhauer_by_J_Sch%C3%A4fer,_1859b.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Arthur Schopenhauer",
+    "kind": "figure"
+  },
+  "Friedrich Nietzsche": {
+    "image": "assets/chreia-illustrations/friedrich-nietzsche.jpg",
+    "credit": "Historical depiction of Friedrich Nietzsche",
+    "source": "https://commons.wikimedia.org/wiki/File:Nietzsche187a.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Friedrich Nietzsche",
+    "kind": "figure"
+  },
+  "Protagoras": {
+    "image": "assets/chreia-illustrations/protagoras.jpg",
+    "credit": "Historical depiction of Protagoras",
+    "source": "https://commons.wikimedia.org/wiki/File:Ribera_-_Protagoras,_1637.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Protagoras",
+    "kind": "figure"
+  },
+  "Hippocrates": {
+    "image": "assets/chreia-illustrations/hippocrates.jpg",
+    "credit": "Historical depiction of Hippocrates",
+    "source": "https://commons.wikimedia.org/wiki/File:Hippocrates.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Hippocrates",
+    "kind": "figure"
+  },
+  "Joseph Addison": {
+    "image": "assets/chreia-illustrations/joseph-addison.jpg",
+    "credit": "Historical depiction of Joseph Addison",
+    "source": "https://commons.wikimedia.org/wiki/File:Joseph_Addison_by_Sir_Godfrey_Kneller,_Bt.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Joseph Addison",
+    "kind": "figure"
+  },
+  "Horace": {
+    "image": "assets/chreia-illustrations/horace.jpg",
+    "credit": "Historical depiction of Horace",
+    "source": "https://commons.wikimedia.org/wiki/File:(contorniate_M%C3%A9daillon_Horace_Rome_(...)Horace_(0065-0008_btv1b11343890r_1_(cropped).jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Horace",
+    "kind": "figure"
+  },
+  "Terence": {
+    "image": "assets/chreia-illustrations/terence.jpg",
+    "credit": "Historical depiction of Terence",
+    "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Terence_from_Vaticana,_Vat._lat.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Terence",
+    "kind": "figure"
+  },
+  "Leonidas of Sparta": {
+    "image": "assets/chreia-illustrations/leonidas-of-sparta.jpg",
+    "credit": "Jacques-Louis David, Leonidas at Thermopylae",
+    "source": "https://commons.wikimedia.org/wiki/File:Le%C3%B3nidas_en_las_Term%C3%B3pilas,_por_Jacques-Louis_David.jpg",
+    "rights": "Public domain",
+    "alt": "Jacques-Louis David, Leonidas at Thermopylae",
+    "kind": "figure"
+  },
+  "Tacitus": {
+    "image": "assets/chreia-illustrations/tacitus.jpg",
+    "credit": "Historical depiction of Tacitus",
+    "source": "https://commons.wikimedia.org/wiki/File:Wien-_Parlament-Tacitus.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Tacitus",
+    "kind": "figure"
+  },
+  "Cimon": {
+    "image": "assets/chreia-illustrations/cimon.jpg",
+    "credit": "Cimon Taking Command of the Greek Fleet (1915)",
+    "source": "https://commons.wikimedia.org/wiki/File:Cimon_takes_command_of_the_Greek_Fleet,_illustration_from_%27Hutchinson%27s_History_of_the_Nations%27,_1915.jpg",
+    "rights": "Public domain",
+    "alt": "Cimon Taking Command of the Greek Fleet (1915)",
+    "kind": "figure"
+  },
+  "Cicero": {
+    "image": "assets/chreia-illustrations/cicero.jpg",
+    "credit": "Historical depiction of Cicero",
+    "source": "https://commons.wikimedia.org/wiki/File:M-T-Cicero.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Cicero",
+    "kind": "figure"
+  },
+  "Eumenes of Cardia": {
+    "image": "assets/chreia-illustrations/eumenes-of-cardia.jpg",
+    "credit": "Historical depiction of Eumenes of Cardia",
+    "source": "https://commons.wikimedia.org/wiki/File:Eumenes_of_Cardia.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Eumenes of Cardia",
+    "kind": "figure"
+  },
+  "Zeno of Citium": {
+    "image": "assets/chreia-illustrations/zeno-of-citium.jpg",
+    "credit": "Historical depiction of Zeno of Citium",
+    "source": "https://commons.wikimedia.org/wiki/File:Zeno_of_Citium_Nuremberg_Chronicle.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Zeno of Citium",
+    "kind": "figure"
+  },
+  "Solon": {
+    "image": "assets/chreia-illustrations/solon.jpg",
+    "credit": "Historical depiction of Solon",
+    "source": "https://commons.wikimedia.org/wiki/File:Solon,_the_wise_lawgiver_of_Athens.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Solon",
+    "kind": "figure"
+  },
+  "Lycurgus of Sparta": {
+    "image": "assets/chreia-illustrations/lycurgus-of-sparta.jpg",
+    "credit": "Historical depiction of Lycurgus of Sparta",
+    "source": "https://commons.wikimedia.org/wiki/File:Flickr_-_USCapitol_-_Lycurgus_(c._900_B.C.).jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Lycurgus of Sparta",
+    "kind": "figure"
+  },
+  "Scipio Africanus": {
+    "image": "assets/chreia-illustrations/scipio-africanus.jpg",
+    "credit": "Historical depiction of Scipio Africanus",
+    "source": "https://commons.wikimedia.org/wiki/File:Medieval_Portrait_of_Scipio_Africanus_(Philadelphia_Museum_of_Art).jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Scipio Africanus",
+    "kind": "figure"
+  },
+  "Heraclitus": {
+    "image": "assets/chreia-illustrations/heraclitus.jpg",
+    "credit": "Historical depiction of Heraclitus",
+    "source": "https://commons.wikimedia.org/wiki/File:Johannes_Moreelse_-_Heraclitus_-_Google_Art_Project.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Heraclitus",
+    "kind": "figure"
+  },
+  "Lucius Cornelius Sulla": {
+    "image": "assets/chreia-illustrations/lucius-cornelius-sulla.jpg",
+    "credit": "Historical depiction of Lucius Cornelius Sulla",
+    "source": "https://commons.wikimedia.org/wiki/File:Sulla_Glyptothek_Munich_309.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Lucius Cornelius Sulla",
+    "kind": "figure"
+  },
+  "Lucius Aemilius Paullus": {
+    "image": "assets/chreia-illustrations/lucius-aemilius-paullus.jpg",
+    "credit": "The Triumph of Aemilius Paulus",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Triumph_of_Aemilius_Paulus_MET_DT11657.jpg",
+    "rights": "CC0",
+    "alt": "The Triumph of Aemilius Paulus",
+    "kind": "figure"
+  },
+  "Septimius Severus": {
+    "image": "assets/chreia-illustrations/septimius-severus.jpg",
+    "credit": "Jean-Baptiste Greuze, Septimius Severus and Caracalla",
+    "source": "https://commons.wikimedia.org/wiki/File:Jean-Baptiste_Greuze_-_Septimius_Severus_and_Caracalla_-_WGA10673.jpg",
+    "rights": "Public domain",
+    "alt": "Jean-Baptiste Greuze, Septimius Severus and Caracalla",
+    "kind": "figure"
+  },
+  "Caius Fabricius Luscinus": {
+    "image": "assets/chreia-illustrations/caius-fabricius-luscinus.jpg",
+    "credit": "Ferdinand Bol, Fabricius and Pyrrhus",
+    "source": "https://commons.wikimedia.org/wiki/File:Ferdinand_Bol_-_Fabritius_and_Pyrrhus_-_Google_Art_Project.jpg",
+    "rights": "Public domain",
+    "alt": "Ferdinand Bol, Fabricius and Pyrrhus",
+    "kind": "figure"
+  },
+  "Claudius Pontius": {
+    "image": "assets/chreia-illustrations/claudius-pontius.jpg",
+    "credit": "Historical depiction of the Battle of the Caudine Forks",
+    "source": "https://commons.wikimedia.org/wiki/File:Battle_of_the_Caudine_Forks.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of the Battle of the Caudine Forks",
+    "kind": "figure"
+  },
+  "Thales": {
+    "image": "assets/chreia-illustrations/thales.jpg",
+    "credit": "Historical depiction of Thales",
+    "source": "https://commons.wikimedia.org/wiki/File:Nuremberg_chronicles_f_59r_2.png",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Thales",
+    "kind": "figure"
+  },
+  "Gaius Marcius Coriolanus": {
+    "image": "assets/chreia-illustrations/gaius-marcius-coriolanus.jpg",
+    "credit": "Gavin Hamilton, Coriolanus and the Women of Rome",
+    "source": "https://commons.wikimedia.org/wiki/File:Gavin_Hamilton_-_Coriolanus_Act_V,_Scene_III_edit2.jpg",
+    "rights": "Public domain",
+    "alt": "Gavin Hamilton, Coriolanus and the Women of Rome",
+    "kind": "figure"
+  },
+  "Castruccio Castracani": {
+    "image": "assets/chreia-illustrations/castruccio-castracani.jpg",
+    "credit": "Historical depiction of Castruccio Castracani",
+    "source": "https://commons.wikimedia.org/wiki/File:Castruccio.jpg",
+    "rights": "CC0",
+    "alt": "Historical depiction of Castruccio Castracani",
+    "kind": "figure"
+  },
+  "Tarquinius Superbus": {
+    "image": "assets/chreia-illustrations/tarquinius-superbus.jpg",
+    "credit": "Historical depiction of Tarquinius Superbus",
+    "source": "https://commons.wikimedia.org/wiki/File:Tarquinius-Superbus.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Tarquinius Superbus",
+    "kind": "figure"
+  },
+  "Lucius Quinctius Cincinnatus": {
+    "image": "assets/chreia-illustrations/lucius-quinctius-cincinnatus.jpg",
+    "credit": "Juan Antonio Ribera, Cincinnatus Leaving the Plough (c. 1806)",
+    "source": "https://commons.wikimedia.org/wiki/File:Cincinato_abandona_el_arado_para_dictar_leyes_a_Roma,_c.1806_de_Juan_Antonio_Ribera.jpg",
+    "rights": "Public domain",
+    "alt": "Juan Antonio Ribera, Cincinnatus Leaving the Plough (c. 1806)",
+    "kind": "figure"
+  },
+  "Tiberius": {
+    "image": "assets/chreia-illustrations/tiberius.jpg",
+    "credit": "Jean-Paul Laurens, The Death of Tiberius",
+    "source": "https://commons.wikimedia.org/wiki/File:Laurens_Mort_de_Tib%C3%A8re_(49_3_23).jpg",
+    "rights": "Public domain",
+    "alt": "Jean-Paul Laurens, The Death of Tiberius",
+    "kind": "figure"
+  },
+  "Alcibiades": {
+    "image": "assets/chreia-illustrations/alcibiades.jpg",
+    "credit": "Historical depiction of Alcibiades",
+    "source": "https://commons.wikimedia.org/wiki/File:Alcibiade_-_Agostino_Veneziano_(ca._1490-1540).jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Alcibiades",
+    "kind": "figure"
+  },
+  "Caterina Sforza": {
+    "image": "assets/chreia-illustrations/caterina-sforza.jpg",
+    "credit": "Historical depiction of Caterina Sforza",
+    "source": "https://commons.wikimedia.org/wiki/File:Caterina_Sforza_incut.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Caterina Sforza",
+    "kind": "figure"
+  },
+  "Aristides": {
+    "image": "assets/chreia-illustrations/aristides.jpg",
+    "credit": "Aristides and the Citizens",
+    "source": "https://commons.wikimedia.org/wiki/File:Aristides_and_the_Citizens.jpg",
+    "rights": "Public domain",
+    "alt": "Aristides and the Citizens",
+    "kind": "figure"
+  },
+  "Demosthenes": {
+    "image": "assets/chreia-illustrations/demosthenes.jpg",
+    "credit": "Historical depiction of Demosthenes",
+    "source": "https://commons.wikimedia.org/wiki/File:D%C3%A9mosth%C3%A8ne_s%27exer%C3%A7ant_%C3%A0_la_parole_(1870)_by_Jean-Jules-Antoine_Lecomte_du_Nou%C3%BF.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Demosthenes",
+    "kind": "figure"
+  },
+  "Theseus": {
+    "image": "assets/chreia-illustrations/theseus.jpg",
+    "credit": "Antoine-Louis Barye, Theseus Slaying the Minotaur",
+    "source": "https://commons.wikimedia.org/wiki/File:Theseus_Slaying_Minotaur_by_Barye.jpg",
+    "rights": "Public domain",
+    "alt": "Antoine-Louis Barye, Theseus Slaying the Minotaur",
+    "kind": "figure"
+  },
+  "Xerxes I": {
+    "image": "assets/chreia-illustrations/xerxes-i.jpg",
+    "credit": "Historical depiction of Xerxes I",
+    "source": "https://commons.wikimedia.org/wiki/File:Ahasuerus_by_Ernest_Normand.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Xerxes I",
+    "kind": "figure"
+  },
+  "Parmenides": {
+    "image": "assets/chreia-illustrations/parmenides.jpg",
+    "credit": "Historical depiction of Parmenides",
+    "source": "https://commons.wikimedia.org/wiki/File:Sanzio_01_Parmenides.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Parmenides",
+    "kind": "figure"
+  },
+  "Marcus Junius Brutus": {
+    "image": "assets/chreia-illustrations/marcus-junius-brutus.jpg",
+    "credit": "Historical depiction of Marcus Junius Brutus",
+    "source": "https://commons.wikimedia.org/wiki/File:Brutus_and_his_companions_after_the_battle_of_Philippi.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Marcus Junius Brutus",
+    "kind": "figure"
+  },
+  "Philopoemen": {
+    "image": "assets/chreia-illustrations/philopoemen.jpg",
+    "credit": "Philopoemen in Prison",
+    "source": "https://commons.wikimedia.org/wiki/File:Philopcemen_in_Prison.jpg",
+    "rights": "Public domain",
+    "alt": "Philopoemen in Prison",
+    "kind": "figure"
+  },
+  "Pythagoras": {
+    "image": "assets/chreia-illustrations/pythagoras.jpg",
+    "credit": "Peter Paul Rubens, Pythagoras Advocating Vegetarianism",
+    "source": "https://commons.wikimedia.org/wiki/File:Pythagoras_advocating_vegetarianism_(1618-20);_Peter_Paul_Rubens.jpg",
+    "rights": "Public domain",
+    "alt": "Peter Paul Rubens, Pythagoras Advocating Vegetarianism",
+    "kind": "figure"
+  },
+  "François de La Rochefoucauld": {
+    "image": "assets/chreia-illustrations/francois-de-la-rochefoucauld.jpg",
+    "credit": "Historical depiction of François de La Rochefoucauld",
+    "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Fran%C3%A7ois_VI,_duc_de_La_Rochefoucauld_MET_DP880071.jpg",
+    "rights": "CC0",
+    "alt": "Historical depiction of François de La Rochefoucauld",
+    "kind": "figure"
+  },
+  "Medea": {
+    "image": "assets/chreia-illustrations/medea.jpg",
+    "credit": "John William Waterhouse, Jason and Medea",
+    "source": "https://commons.wikimedia.org/wiki/File:Jason_and_Medea_-_John_William_Waterhouse.jpg",
+    "rights": "Public domain",
+    "alt": "John William Waterhouse, Jason and Medea",
+    "kind": "figure"
+  },
+  "Sophocles": {
+    "image": "assets/chreia-illustrations/sophocles.jpg",
+    "credit": "Historical depiction of Sophocles",
+    "source": "https://commons.wikimedia.org/wiki/File:Sophocles_CdM_Chab3308.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Sophocles",
+    "kind": "figure"
+  },
+  "Pontius Pilate": {
+    "image": "assets/chreia-illustrations/pontius-pilate.jpg",
+    "credit": "Antonio Ciseri, Ecce Homo",
+    "source": "https://commons.wikimedia.org/wiki/File:Ecce_homo_by_Antonio_Ciseri_(1).jpg",
+    "rights": "Public domain",
+    "alt": "Antonio Ciseri, Ecce Homo",
+    "kind": "figure"
+  },
+  "Marcus Atilius Regulus": {
+    "image": "assets/chreia-illustrations/marcus-atilius-regulus.jpg",
+    "credit": "Cornelis Lens, Regulus Returning to Carthage (1791)",
+    "source": "https://commons.wikimedia.org/wiki/File:Lens,_Cornelis_-_Regulus_Returning_to_Carthage_-_1791.jpg",
+    "rights": "Public domain",
+    "alt": "Cornelis Lens, Regulus Returning to Carthage (1791)",
+    "kind": "figure"
+  },
+  "Prometheus": {
+    "image": "assets/chreia-illustrations/prometheus.jpg",
+    "credit": "Prometheus and Atlas, ancient Greek kylix",
+    "source": "https://commons.wikimedia.org/wiki/File:Prometheus_and_Atlas,_Laconian_black-figure_kylix,_by_the_Arkesilas_Painter,_560-550_BC,_inv._16592_-_Museo_Gregoriano_Etrusco_-_Vatican_Museums_-_DSC01069.jpg",
+    "rights": "Public domain",
+    "alt": "Prometheus and Atlas, ancient Greek kylix",
+    "kind": "figure"
+  },
+  "Charondas": {
+    "image": "assets/chreia-illustrations/charondas.jpg",
+    "credit": "Historical depiction of Charondas",
+    "source": "https://commons.wikimedia.org/wiki/File:Illustration_of_the_death_of_Charondas_from_1787.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Charondas",
+    "kind": "figure"
+  },
+  "Apelles": {
+    "image": "assets/chreia-illustrations/apelles.jpg",
+    "credit": "Giovanni Antonio Guardi, Alexander and Campaspe in Apelles’ Studio (detail)",
+    "source": "https://commons.wikimedia.org/wiki/File:Alexander_and_Campaspe_in_Apelles%27_studio_(c.1745),_by_Giovanni_Antonio_Guardi_(cropped).jpg",
+    "rights": "Public domain",
+    "alt": "Giovanni Antonio Guardi, Alexander and Campaspe in Apelles’ Studio (detail)",
+    "kind": "figure"
+  },
+  "Manius Curius Dentatus": {
+    "image": "assets/chreia-illustrations/manius-curius-dentatus.jpg",
+    "credit": "Historical depiction of Manius Curius Dentatus",
+    "source": "https://commons.wikimedia.org/wiki/File:Dentatus.png",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Manius Curius Dentatus",
+    "kind": "figure"
+  },
+  "Lysander": {
+    "image": "assets/chreia-illustrations/lysander.jpg",
+    "credit": "Historical depiction of Lysander",
+    "source": "https://commons.wikimedia.org/wiki/File:Lysander_outside_the_walls_of_Athens_19th_century_lithograph.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Lysander",
+    "kind": "figure"
+  },
+  "Democritus": {
+    "image": "assets/chreia-illustrations/democritus.jpg",
+    "credit": "Historical depiction of Democritus",
+    "source": "https://commons.wikimedia.org/wiki/File:Charles-Antoine_Coypel_-_The_Cheerful_Democritus.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Democritus",
+    "kind": "figure"
+  },
+  "Antisthenes": {
+    "image": "assets/chreia-illustrations/antisthenes.jpg",
+    "credit": "Historical depiction of Antisthenes",
+    "source": "https://commons.wikimedia.org/wiki/File:Antisthenes_Lebiedzki_Rahl.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Antisthenes",
+    "kind": "figure"
+  },
+  "Cato the Elder": {
+    "image": "assets/chreia-illustrations/cato-the-elder.jpg",
+    "credit": "Historical depiction of Cato the Elder",
+    "source": "https://commons.wikimedia.org/wiki/File:Marcus_Porcius_Cato.jpeg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Cato the Elder",
+    "kind": "figure"
+  },
+  "Agesilaus II of Sparta": {
+    "image": "assets/chreia-illustrations/agesilaus-ii-of-sparta.jpg",
+    "credit": "Agesilaus and Pharnabazus",
+    "source": "https://commons.wikimedia.org/wiki/File:CUH_Agesilaus_and_Pharnabazus.jpg",
+    "rights": "Public domain",
+    "alt": "Agesilaus and Pharnabazus",
+    "kind": "figure"
+  },
+  "Caesar Augustus": {
+    "image": "assets/chreia-illustrations/caesar-augustus.jpg",
+    "credit": "Historical depiction of Caesar Augustus",
+    "source": "https://commons.wikimedia.org/wiki/File:Augustus,_Louvre,_Ma_1278.jpg",
+    "rights": "CC0",
+    "alt": "Historical depiction of Caesar Augustus",
+    "kind": "figure"
+  },
+  "Silenus": {
+    "image": "assets/chreia-illustrations/silenus.jpg",
+    "credit": "King Midas Feasting at the Arrival of Silenus",
+    "source": "https://commons.wikimedia.org/wiki/File:King_Midas_Feasting_At_The_Arrival_of_Silenus_MET_DP802345.jpg",
+    "rights": "CC0",
+    "alt": "King Midas Feasting at the Arrival of Silenus",
+    "kind": "figure"
+  },
+  "Papirius Cursor": {
+    "image": "assets/chreia-illustrations/papirius-cursor.jpg",
+    "credit": "Gerard de Lairesse, The Clemency of Lucius Papirius Cursor",
+    "source": "https://commons.wikimedia.org/wiki/File:Gerard_de_Lairesse,_The_Clemency_of_Lucius_Papirius_Cursor,_1688,_The_Hague,_Binnenhof.jpg",
+    "rights": "Public domain",
+    "alt": "Gerard de Lairesse, The Clemency of Lucius Papirius Cursor",
+    "kind": "figure"
+  },
+  "Claudius Nero": {
+    "image": "assets/chreia-illustrations/claudius-nero.jpg",
+    "credit": "The Return of Hasdrubal’s Head",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Return_of_Hasdrubal%27s_Head.jpg",
+    "rights": "Public domain",
+    "alt": "The Return of Hasdrubal’s Head",
+    "kind": "figure"
+  },
+  "Giovanni de’ Medici": {
+    "image": "assets/chreia-illustrations/giovanni-de-medici.jpg",
+    "credit": "Historical depiction of Giovanni de’ Medici",
+    "source": "https://commons.wikimedia.org/wiki/File:Giovanni_di_Bicci_de%27_Medici_Portrait_by_Agnolo_Bronzino.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Giovanni de’ Medici",
+    "kind": "figure"
+  },
+  "Scipio Aemilianus": {
+    "image": "assets/chreia-illustrations/scipio-aemilianus.jpg",
+    "credit": "Scipio Aemilianus and Polybius Before the Ruins of Carthage",
+    "source": "https://commons.wikimedia.org/wiki/File:Scipion_Emilien_et_Polybe_devant_les_ruines_de_Carthage_apr%C3%A8s_la_destruction_de_la_ville.jpg",
+    "rights": "Public domain",
+    "alt": "Scipio Aemilianus and Polybius Before the Ruins of Carthage",
+    "kind": "figure"
+  },
+  "Caratacus": {
+    "image": "assets/chreia-illustrations/caratacus.jpg",
+    "credit": "Historical depiction of Caratacus",
+    "source": "https://commons.wikimedia.org/wiki/File:CaractacusClaudius.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Caratacus",
+    "kind": "figure"
+  },
+  "Pisistratus": {
+    "image": "assets/chreia-illustrations/pisistratus.jpg",
+    "credit": "Historical depiction of Pisistratus",
+    "source": "https://commons.wikimedia.org/wiki/File:Statue_of_Peisistratos.jpg",
+    "rights": "CC0",
+    "alt": "Historical depiction of Pisistratus",
+    "kind": "figure"
+  },
+  "Epaminondas": {
+    "image": "assets/chreia-illustrations/epaminondas.jpg",
+    "credit": "Historical depiction of Epaminondas",
+    "source": "https://commons.wikimedia.org/wiki/File:Epaminondas_-_Temple_of_Ancient_Virtue,_Stowe_-_Buckinghamshire,_England_-_DSC07376_(cropped).jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Epaminondas",
+    "kind": "figure"
+  },
+  "Posidonius": {
+    "image": "assets/chreia-illustrations/posidonius.jpg",
+    "credit": "Historical depiction of Posidonius",
+    "source": "https://commons.wikimedia.org/wiki/File:Posidonius_Nuremberg_Chronicle.jpg",
+    "rights": "Public domain",
+    "alt": "Historical depiction of Posidonius",
+    "kind": "figure"
+  },
+  "Cato the Younger": {
+    "image": "assets/chreia-illustrations/cato-the-younger.jpg",
+    "credit": "Pierre-Narcisse Guérin, The Death of Cato of Utica",
+    "source": "https://commons.wikimedia.org/wiki/File:Pierre-Narcisse_Gu%C3%A9rin_-_La_Mort_de_Caton_d%27Utique.gif",
+    "rights": "Public domain",
+    "alt": "Pierre-Narcisse Guérin, The Death of Cato of Utica",
+    "kind": "figure"
+  },
+  "The Cumaean Sibyl": {
+    "image": "assets/chreia-illustrations/the-cumaean-sibyl.jpg",
+    "credit": "Michelangelo, Cumaean Sibyl",
+    "source": "https://commons.wikimedia.org/wiki/File:CumaeanSibylByMichelangelo.jpg",
+    "rights": "Public domain",
+    "alt": "Michelangelo, Cumaean Sibyl",
+    "kind": "figure"
+  },
+  "Publius": {
+    "image": "assets/chreia-illustrations/publius.jpg",
+    "credit": "James Madison, author writing as Publius",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Madison.jpg",
+    "rights": "Public domain",
+    "alt": "James Madison, author writing as Publius",
+    "kind": "figure"
+  },
+  "Aeschylus": {
+    "image": "assets/chreia-illustrations/aeschylus.jpg",
+    "credit": "Historical depiction of Aeschylus",
+    "source": "https://commons.wikimedia.org/wiki/File:Greece_from_the_Coming_of_the_Hellenes_to_AD._14,_page_375,_Aeschylus.jpg",
+    "rights": "CC0",
+    "alt": "Historical depiction of Aeschylus",
+    "kind": "figure"
+  },
+  "Agis II of Sparta": {
+    "image": "assets/chreia-illustrations/agis-ii-of-sparta.jpg",
+    "credit": "AI-generated imagined portrait of Agis II of Sparta",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated imagined portrait of Agis II of Sparta",
+    "kind": "figure"
+  },
+  "Agasicles": {
+    "image": "assets/chreia-illustrations/agasicles.jpg",
+    "credit": "AI-generated imagined portrait of Agasicles",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated imagined portrait of Agasicles",
+    "kind": "figure"
+  },
+  "Cleomenes I of Sparta": {
+    "image": "assets/chreia-illustrations/cleomenes-i-of-sparta.jpg",
+    "credit": "AI-generated imagined portrait of Cleomenes I of Sparta",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated imagined portrait of Cleomenes I of Sparta",
+    "kind": "figure"
+  },
+  "Antigonus I Monophthalmus": {
+    "image": "assets/chreia-illustrations/antigonus-i-monophthalmus.jpg",
+    "credit": "AI-generated imagined portrait of Antigonus I Monophthalmus",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated imagined portrait of Antigonus I Monophthalmus",
+    "kind": "figure"
+  },
+  "Demetrius the Cynic": {
+    "image": "assets/chreia-illustrations/demetrius-the-cynic.jpg",
+    "credit": "AI-generated imagined portrait of Demetrius the Cynic",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated imagined portrait of Demetrius the Cynic",
+    "kind": "figure"
+  },
+  "Anonymous poet (quoted by Aulus Gellius)": {
+    "image": "assets/chreia-illustrations/anonymous-poet-quoted-by-aulus-gellius.jpg",
+    "credit": "AI-generated imagined portrait of Anonymous poet (quoted by Aulus Gellius)",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated imagined portrait of Anonymous poet (quoted by Aulus Gellius)",
+    "kind": "figure"
+  }
+};
+    const chreiaSceneImages = {
+  "chreia-diogenes-of-sinope-1a2257": {
+    "image": "assets/chreia-illustrations/chreia-diogenes-of-sinope-1a2257.jpg",
+    "credit": "Jean-Léon Gérôme, Diogenes (1860)",
+    "source": "https://commons.wikimedia.org/wiki/File:Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_Diogenes_-_Walters_37131.jpg",
+    "rights": "Public domain",
+    "alt": "Jean-Léon Gérôme, Diogenes (1860)",
+    "kind": "scene"
+  },
+  "chreia-mucius-scaevola-f4d72y": {
+    "image": "assets/chreia-illustrations/chreia-mucius-scaevola-f4d72y.jpg",
+    "credit": "Matthias Stom, Mucius Scaevola in the Presence of Lars Porsenna (c. 1640)",
+    "source": "https://commons.wikimedia.org/wiki/File:%27Mucius_Scaevola_in_the_Presence_of_Lars_Porsenna%27,_oil_on_canvas_painting_by_Matthias_Stomer,_early_1640s,_Art_Gallery_of_New_South_Wales.jpg",
+    "rights": "Public domain",
+    "alt": "Matthias Stom, Mucius Scaevola in the Presence of Lars Porsenna (c. 1640)",
+    "kind": "scene"
+  },
+  "chreia-lucius-quinctius-cincinnatus-vof4rl": {
+    "image": "assets/chreia-illustrations/chreia-lucius-quinctius-cincinnatus-vof4rl.jpg",
+    "credit": "Juan Antonio Ribera, Cincinnatus Leaves the Plough (c. 1806)",
+    "source": "https://commons.wikimedia.org/wiki/File:Cincinato_abandona_el_arado_para_dictar_leyes_a_Roma,_c.1806_de_Juan_Antonio_Ribera.jpg",
+    "rights": "Public domain",
+    "alt": "Juan Antonio Ribera, Cincinnatus Leaves the Plough (c. 1806)",
+    "kind": "scene"
+  },
+  "chreia-alexander-the-great-v19wo1": {
+    "image": "assets/chreia-illustrations/chreia-alexander-the-great-v19wo1.jpg",
+    "credit": "André Castaigne, Alexander Cutting the Gordian Knot (1898–99)",
+    "source": "https://commons.wikimedia.org/wiki/File:Alexander_cutting_the_Gordian_knot_by_Andre_Castaigne_(1898-1899).jpg",
+    "rights": "Public domain",
+    "alt": "André Castaigne, Alexander Cutting the Gordian Knot (1898–99)",
+    "kind": "scene"
+  },
+  "chreia-gaius-marcius-coriolanus-16c9pzb": {
+    "image": "assets/chreia-illustrations/chreia-gaius-marcius-coriolanus-16c9pzb.jpg",
+    "credit": "Gavin Hamilton, Coriolanus and the Women of Rome",
+    "source": "https://commons.wikimedia.org/wiki/File:Gavin_Hamilton_-_Coriolanus_Act_V,_Scene_III_edit2.jpg",
+    "rights": "Public domain",
+    "alt": "Gavin Hamilton, Coriolanus and the Women of Rome",
+    "kind": "scene"
+  },
+  "chreia-socrates-1s89lf0": {
+    "image": "assets/chreia-illustrations/chreia-socrates-1s89lf0.jpg",
+    "credit": "Jacques-Louis David, The Death of Socrates (1787)",
+    "source": "https://commons.wikimedia.org/wiki/File:David_-_The_Death_of_Socrates.jpg",
+    "rights": "Public domain",
+    "alt": "Jacques-Louis David, The Death of Socrates (1787)",
+    "kind": "scene"
+  },
+  "chreia-socrates-wbhj5g": {
+    "image": "assets/chreia-illustrations/chreia-socrates-wbhj5g.jpg",
+    "credit": "Antonio Canova, The Apology of Socrates in Front of the Judges (1790–92)",
+    "source": "https://commons.wikimedia.org/wiki/File:Canova_-_The_apology_of_Socrates_in_front_of_the_judges,_1790-1792.jpg",
+    "rights": "Public domain",
+    "alt": "Antonio Canova, The Apology of Socrates in Front of the Judges (1790–92)",
+    "kind": "scene"
+  },
+  "chreia-alexander-the-great-8u92i4": {
+    "image": "assets/chreia-illustrations/chreia-alexander-the-great-8u92i4.jpg",
+    "credit": "André Castaigne, Alexander and His Physician Philip (1898–99)",
+    "source": "https://commons.wikimedia.org/wiki/File:Alexander_hands_his_doctor_the_note_warning_that_his_doctor_is_poisoning_him_whilst_proceeding_to_take_the_medicine,_by_Andre_Castaigne_(1898-1899).jpg",
+    "rights": "Public domain",
+    "alt": "André Castaigne, Alexander and His Physician Philip (1898–99)",
+    "kind": "scene"
+  },
+  "chreia-diogenes-of-sinope-m6wgiq": {
+    "image": "assets/chreia-illustrations/chreia-diogenes-of-sinope-m6wgiq.jpg",
+    "credit": "Giovanni Battista Tiepolo, Alexander the Great and Diogenes",
+    "source": "https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Tiepolo_-_Alexander_the_Great_and_Diogenes.jpg",
+    "rights": "Public domain",
+    "alt": "Giovanni Battista Tiepolo, Alexander the Great and Diogenes",
+    "kind": "scene"
+  },
+  "chreia-diogenes-of-sinope-1111mp1": {
+    "image": "assets/chreia-illustrations/chreia-diogenes-of-sinope-1111mp1.jpg",
+    "credit": "John Martin, Diogenes Throwing Away His Cup",
+    "source": "https://commons.wikimedia.org/wiki/File:%27Diogenes_Throwing_Away_His_Cup%27,_oil_on_canvas_painting_by_John_Martin.jpg",
+    "rights": "Public domain",
+    "alt": "John Martin, Diogenes Throwing Away His Cup",
+    "kind": "scene"
+  },
+  "chreia-diogenes-of-sinope-6jj8s9": {
+    "image": "assets/chreia-illustrations/chreia-diogenes-of-sinope-6jj8s9.jpg",
+    "credit": "Diogenes Brings a Plucked Chicken to Plato, attributed to Friedrich Georg Weitsch",
+    "source": "https://commons.wikimedia.org/wiki/File:Anonymous_-_Diogenes_brings_a_plucked_chicken_to_Plato.jpg",
+    "rights": "Public domain",
+    "alt": "Diogenes Brings a Plucked Chicken to Plato, attributed to Friedrich Georg Weitsch",
+    "kind": "scene"
+  },
+  "chreia-manius-curius-dentatus-m4ugtn": {
+    "image": "assets/chreia-illustrations/chreia-manius-curius-dentatus-m4ugtn.jpg",
+    "credit": "Govert Flinck, Curius Dentatus Preferring Turnips to Gold (1656)",
+    "source": "https://commons.wikimedia.org/wiki/File:Flinck,_Govert_-_Curius_Dentatus_Preferring_Turnips_to_Gold_-_1656.jpg",
+    "rights": "Public domain",
+    "alt": "Govert Flinck, Curius Dentatus Preferring Turnips to Gold (1656)",
+    "kind": "scene"
+  },
+  "chreia-scipio-africanus-1bk3cgd": {
+    "image": "assets/chreia-illustrations/chreia-scipio-africanus-1bk3cgd.jpg",
+    "credit": "The Continence of Scipio",
+    "source": "https://commons.wikimedia.org/wiki/File:Continence_of_Scipio_mg_0095.jpg",
+    "rights": "Public domain",
+    "alt": "The Continence of Scipio",
+    "kind": "scene"
+  },
+  "chreia-caius-fabricius-luscinus-1hopxsg": {
+    "image": "assets/chreia-illustrations/chreia-caius-fabricius-luscinus-1hopxsg.jpg",
+    "credit": "Fabricius and Pyrrhus’s elephant, historical engraving",
+    "source": "https://commons.wikimedia.org/wiki/File:AN_ELEPHANT_STRETCHED_OUT_HIS_TRUNK_OVER_THE_ROMAN%27S_HEAD_AND_LOUDLY_TRUMPETED.gif",
+    "rights": "Public domain",
+    "alt": "Fabricius and Pyrrhus’s elephant, historical engraving",
+    "kind": "scene"
+  },
+  "chreia-lycurgus-the-orator-erf1y": {
+    "image": "assets/chreia-illustrations/lycurgus-the-orator.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Lycurgus the Orator",
+    "kind": "scene"
+  },
+  "chreia-archidamus-iii-of-sparta-9wtlkf": {
+    "image": "assets/chreia-illustrations/archidamus-iii-of-sparta.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Archidamus III of Sparta",
+    "kind": "scene"
+  },
+  "chreia-namertes-ncznhg": {
+    "image": "assets/chreia-illustrations/namertes.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Namertes",
+    "kind": "scene"
+  },
+  "chreia-pausanias-of-sparta-1lkbc8f": {
+    "image": "assets/chreia-illustrations/pausanias-of-sparta.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Pausanias of Sparta",
+    "kind": "scene"
+  },
+  "chreia-gorgo-of-sparta-1aon5hw": {
+    "image": "assets/chreia-illustrations/gorgo-of-sparta.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Gorgo of Sparta",
+    "kind": "scene"
+  },
+  "chreia-king-theopompus-of-sparta-1l4ujg0": {
+    "image": "assets/chreia-illustrations/king-theopompus-of-sparta.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — King Theopompus of Sparta",
+    "kind": "scene"
+  },
+  "chreia-the-andrians-1yrrmoa": {
+    "image": "assets/chreia-illustrations/the-andrians.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — The Andrians",
+    "kind": "scene"
+  },
+  "chreia-thucydides-son-of-melesias-1lrp5rz": {
+    "image": "assets/chreia-illustrations/thucydides-son-of-melesias.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Thucydides, son of Melesias",
+    "kind": "scene"
+  },
+  "chreia-andromachus-of-tauromenium-1rf00s7": {
+    "image": "assets/chreia-illustrations/andromachus-of-tauromenium.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Andromachus of Tauromenium",
+    "kind": "scene"
+  },
+  "chreia-crantor-of-soli-1xkwk30": {
+    "image": "assets/chreia-illustrations/crantor-of-soli.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Crantor of Soli",
+    "kind": "scene"
+  },
+  "chreia-ariston-of-chios-hi3z4g": {
+    "image": "assets/chreia-illustrations/ariston-of-chios.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Ariston of Chios",
+    "kind": "scene"
+  },
+  "chreia-an-unnamed-indian-gymnosophist-w3wuly": {
+    "image": "assets/chreia-illustrations/an-unnamed-indian-gymnosophist.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — An unnamed Indian gymnosophist",
+    "kind": "scene"
+  },
+  "chreia-alcamenes-of-sparta-8g7nfv": {
+    "image": "assets/chreia-illustrations/alcamenes-of-sparta.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Alcamenes of Sparta",
+    "kind": "scene"
+  },
+  "chreia-iphicrates-xgpsl1": {
+    "image": "assets/chreia-illustrations/iphicrates.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Iphicrates",
+    "kind": "scene"
+  },
+  "chreia-chabrias-gqbwws": {
+    "image": "assets/chreia-illustrations/chabrias.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Chabrias",
+    "kind": "scene"
+  },
+  "chreia-an-unnamed-petitioner-10yr945": {
+    "image": "assets/chreia-illustrations/an-unnamed-petitioner.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — An unnamed petitioner",
+    "kind": "scene"
+  },
+  "chreia-veri-de-medici-1wzlkyo": {
+    "image": "assets/chreia-illustrations/veri-de-medici.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Veri de’ Medici",
+    "kind": "scene"
+  },
+  "chreia-benedetto-alberti-ig5h0b": {
+    "image": "assets/chreia-illustrations/benedetto-alberti.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Benedetto Alberti",
+    "kind": "scene"
+  },
+  "chreia-tommaso-soderini-1is844i": {
+    "image": "assets/chreia-illustrations/tommaso-soderini.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Tommaso Soderini",
+    "kind": "scene"
+  },
+  "chreia-the-roman-legate-i3p7dl": {
+    "image": "assets/chreia-illustrations/the-roman-legate.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — The Roman legate",
+    "kind": "scene"
+  },
+  "chreia-fra-luca-rkiy5a": {
+    "image": "assets/chreia-illustrations/fra-luca.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Fra Luca",
+    "kind": "scene"
+  },
+  "chreia-an-unnamed-roman-senator-18rean6": {
+    "image": "assets/chreia-illustrations/an-unnamed-roman-senator.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — An unnamed Roman senator",
+    "kind": "scene"
+  },
+  "chreia-dinocrates-ncmypu": {
+    "image": "assets/chreia-illustrations/dinocrates.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Dinocrates",
+    "kind": "scene"
+  },
+  "chreia-appius-claudius-pulcher-1pswjn6": {
+    "image": "assets/chreia-illustrations/appius-claudius-pulcher.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Appius Claudius Pulcher",
+    "kind": "scene"
+  },
+  "chreia-pacuvius-calavius-12946y6": {
+    "image": "assets/chreia-illustrations/pacuvius-calavius.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Pacuvius Calavius",
+    "kind": "scene"
+  },
+  "chreia-apollonides-198wgoz": {
+    "image": "assets/chreia-illustrations/apollonides.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Apollonides",
+    "kind": "scene"
+  },
+  "chreia-millionius-5igjc0": {
+    "image": "assets/chreia-illustrations/millionius.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Millionius",
+    "kind": "scene"
+  },
+  "chreia-the-envoy-of-privernum-47rky2": {
+    "image": "assets/chreia-illustrations/the-envoy-of-privernum.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — The envoy of Privernum",
+    "kind": "scene"
+  },
+  "chreia-an-unnamed-spartan-19bazhs": {
+    "image": "assets/chreia-illustrations/an-unnamed-spartan.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — An unnamed Spartan",
+    "kind": "scene"
+  },
+  "chreia-hanno-btf6fo": {
+    "image": "assets/chreia-illustrations/hanno.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Hanno",
+    "kind": "scene"
+  },
+  "chreia-niccolo-da-uzzano-1bxvf3p": {
+    "image": "assets/chreia-illustrations/niccolo-da-uzzano.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Niccolò da Uzzano",
+    "kind": "scene"
+  },
+  "chreia-vectius-mescius-1kfndax": {
+    "image": "assets/chreia-illustrations/vectius-mescius.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Vectius Mescius",
+    "kind": "scene"
+  },
+  "chreia-m-de-lant-1dtvtk4": {
+    "image": "assets/chreia-illustrations/m-de-lant.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — M. de Lant",
+    "kind": "scene"
+  },
+  "chreia-cesare-petrucci-1vxqxet": {
+    "image": "assets/chreia-illustrations/cesare-petrucci.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Cesare Petrucci",
+    "kind": "scene"
+  },
+  "chreia-the-spartan-cook-13x4ekn": {
+    "image": "assets/chreia-illustrations/the-spartan-cook.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — The Spartan cook",
+    "kind": "scene"
+  },
+  "chreia-anaxarchus-5qyj9l": {
+    "image": "assets/chreia-illustrations/anaxarchus.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Anaxarchus",
+    "kind": "scene"
+  },
+  "chreia-an-italian-veteran-l86p0i": {
+    "image": "assets/chreia-illustrations/an-italian-veteran.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — An Italian veteran",
+    "kind": "scene"
+  },
+  "chreia-cremutius-cordus-1230u7i": {
+    "image": "assets/chreia-illustrations/cremutius-cordus.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Cremutius Cordus",
+    "kind": "scene"
+  },
+  "chreia-the-women-of-carthage-gfxcoe": {
+    "image": "assets/chreia-illustrations/the-women-of-carthage.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — The women of Carthage",
+    "kind": "scene"
+  },
+  "chreia-neocles-1u91xwj": {
+    "image": "assets/chreia-illustrations/neocles.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Neocles",
+    "kind": "scene"
+  },
+  "chreia-cineas-i4i43h": {
+    "image": "assets/chreia-illustrations/cineas.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Cineas",
+    "kind": "scene"
+  },
+  "chreia-glaucon-sw55yt": {
+    "image": "assets/chreia-illustrations/glaucon.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Glaucon",
+    "kind": "scene"
+  },
+  "chreia-xanthippus-325l7a": {
+    "image": "assets/chreia-illustrations/xanthippus.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Xanthippus",
+    "kind": "scene"
+  },
+  "chreia-thamus-1ui29g7": {
+    "image": "assets/chreia-illustrations/thamus.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Thamus",
+    "kind": "scene"
+  },
+  "chreia-pyrrho-of-elis-14o1kwi": {
+    "image": "assets/chreia-illustrations/pyrrho-of-elis.jpg",
+    "credit": "AI-generated scene illustration",
+    "source": null,
+    "rights": null,
+    "alt": "AI-generated scene illustration — Pyrrho of Elis",
+    "kind": "scene"
+  },
+  "chreia-socrates-hr9kyv": {
+    "image": "assets/slot-illustrations/escape.jpg",
+    "credit": "Original AI-generated illustration",
+    "source": null,
+    "rights": null,
+    "alt": "Crito speaks with Socrates in prison at dawn.",
+    "kind": "scene"
+  },
+  "chreia-heracles-1vd1to": {
+    "image": "assets/slot-illustrations/choice.jpg",
+    "credit": "Paolo de Matteis, Hercules at the Crossroads (1712)",
+    "source": "https://commons.wikimedia.org/wiki/File:Paolo_di_Matteis_-_Hercules_at_the_crossroads.jpg",
+    "rights": "Public domain",
+    "alt": "Heracles stands between personifications of Virtue and Vice.",
+    "kind": "scene"
+  },
+  "chreia-aristides-1wfxd2s": {
+    "image": "assets/chreia-illustrations/aristides.jpg",
+    "credit": "Aristides and the Citizens",
+    "source": "https://commons.wikimedia.org/wiki/File:Aristides_and_the_Citizens.jpg",
+    "rights": "Public domain",
+    "alt": "Aristides and the Citizens",
+    "kind": "scene"
+  },
+  "chreia-scipio-aemilianus-1ylfn80": {
+    "image": "assets/chreia-illustrations/scipio-aemilianus.jpg",
+    "credit": "Scipio Aemilianus and Polybius Before the Ruins of Carthage",
+    "source": "https://commons.wikimedia.org/wiki/File:Scipion_Emilien_et_Polybe_devant_les_ruines_de_Carthage_apr%C3%A8s_la_destruction_de_la_ville.jpg",
+    "rights": "Public domain",
+    "alt": "Scipio Aemilianus and Polybius Before the Ruins of Carthage",
+    "kind": "scene"
+  },
+  "chreia-caratacus-1mye42a": {
+    "image": "assets/chreia-illustrations/caratacus.jpg",
+    "credit": "Caratacus Before Claudius",
+    "source": "https://commons.wikimedia.org/wiki/File:CaractacusClaudius.jpg",
+    "rights": "Public domain",
+    "alt": "Caratacus Before Claudius",
+    "kind": "scene"
+  },
+  "chreia-charondas-16cnzeo": {
+    "image": "assets/chreia-illustrations/charondas.jpg",
+    "credit": "Illustration of the Death of Charondas (1787)",
+    "source": "https://commons.wikimedia.org/wiki/File:Illustration_of_the_death_of_Charondas_from_1787.jpg",
+    "rights": "Public domain",
+    "alt": "Illustration of the Death of Charondas (1787)",
+    "kind": "scene"
+  }
+};
+
+    function renderChreiaIllustration(c) {
+      const artwork = c && (chreiaSceneImages[entryQueryId(c)] || chreiaFigureImages[canonicalFigureName(c.speaker)]);
+      const body = document.querySelector('#chreia-body');
+      const figure = document.querySelector('#chreia-illustration');
+      figure.style.visibility = '';
+      figure.hidden = !artwork;
+      body.classList.toggle('has-illustration', Boolean(artwork));
+      if (!artwork) return;
+      const image = document.querySelector('#chreia-image');
+      const credit = document.querySelector('#chreia-image-credit');
+      if (image.getAttribute('src') !== artwork.image) image.src = artwork.image;
+      image.alt = artwork.alt;
+      const label = artwork.kind === 'scene' ? 'Scene illustration' : 'Figure illustration';
+      if (artwork.source) {
+        const link = document.createElement('a');
+        link.href = artwork.source;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = artwork.credit;
+        credit.replaceChildren(label + ' · ', link, ' · ' + artwork.rights);
+      } else {
+        credit.textContent = artwork.credit;
+      }
+    }
     function paintChreia(c, seen = new Set()) { document.querySelector('#speaker').innerHTML = annotateGreekNames(c.speaker, seen); document.querySelector('#chreia').innerHTML = annotateGreekNames(c.text, seen); const isMaxim = c.type === 'maxim'; document.querySelector('.chreia-slot').dataset.reelLabel = isMaxim ? 'MAXIM REEL' : 'CHREIA REEL'; document.querySelector('#spin-chreia').textContent = isMaxim ? 'Spin maxim' : 'Spin chreia'; }
     function receptionButtonLabel(c, action = 'Show') { const receptions = visibleReceptionsFor(c); if (receptions.length > 1) return `${action} ${receptions.length} later passages`; const surname = receptions[0]?.author?.split(/\s+/).at(-1) || 'later'; return `${action} ${surname} passage`; }
     function updateLaterReception(c) {
@@ -3904,12 +5333,12 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
         ${sourceLinks(c, originals)}`;
       if (hideSource) { source.hidden = true; sourceToggle.setAttribute('aria-expanded', 'false'); }
     }
-    function renderChreia(c, hideSource = true, syncUrl = false) { const seen = new Set(); paintChreia(c, seen); paintFigureContext(c); updateSource(c, hideSource, seen); updateLaterReception(c); currentEntry = c; if (syncUrl) syncSelectionUrl(); }
+    function renderChreia(c, hideSource = true, syncUrl = false) { const seen = new Set(); paintChreia(c, seen); renderChreiaIllustration(c); paintFigureContext(c); updateSource(c, hideSource, seen); updateLaterReception(c); currentEntry = c; if (syncUrl) syncSelectionUrl(); }
     function render(c, s, hideSource = true) { renderChreia(c, hideSource); renderTask(s); syncSelectionUrl(); }
     function setSpinControlsDisabled(disabled) { ['#another', '#spin-chreia'].forEach(selector => { document.querySelector(selector).disabled = disabled || !activeItems().length; }); document.querySelector('#spin-task').disabled = disabled; document.querySelector('#source-picker-fields').disabled = disabled; document.querySelector('#period-picker-fields').disabled = disabled; document.querySelectorAll('[data-filter]').forEach(button => button.disabled = disabled); }
     function spinReel(slots, preview, settle, duration, done) { slots.forEach(el => el.classList.add('spinning')); preview(); const fastSpin = setInterval(preview, 95); setTimeout(() => { clearInterval(fastSpin); preview(); setTimeout(preview, 55); setTimeout(preview, 130); setTimeout(() => { settle(); slots.forEach(el => el.classList.remove('spinning')); done(); }, 250); }, duration - 250); }
     function spinTask(done, duration = 2250) { const slots = [document.querySelector('#step-name'), document.querySelector('#greek-term'), document.querySelector('#instruction'), document.querySelector('#task-example')]; spinReel(slots, () => paintTask(steps[Math.floor(Math.random() * steps.length)]), () => { lastStep = randomIndex(steps.length, lastStep); renderTask(steps[lastStep], true); }, duration, done); }
-    function spinChreia(done, duration = 2250) { const slots = [document.querySelector('#speaker'), document.querySelector('#chreia')], items = activeItems(); spinReel(slots, () => paintChreia(items[Math.floor(Math.random() * items.length)]), () => { const entry = nextReelItem(items); lastChreia = items.indexOf(entry); renderChreia(entry, true, true); }, duration, done); }
+    function spinChreia(done, duration = 2250) { document.querySelector('#chreia-illustration').style.visibility = 'hidden'; const slots = [document.querySelector('#speaker'), document.querySelector('#chreia')], items = activeItems(); spinReel(slots, () => paintChreia(items[Math.floor(Math.random() * items.length)]), () => { const entry = nextReelItem(items); lastChreia = items.indexOf(entry); renderChreia(entry, true, true); }, duration, done); }
     function finishSpin() { setSpinControlsDisabled(false); spinning = false; }
     function spinTaskAgain() { if (spinning) return; resetTimer(false); spinning = true; setSpinControlsDisabled(true); spinTask(finishSpin); }
     function spinChreiaAgain() { if (spinning || !activeItems().length) return; resetTimer(false); spinning = true; setSpinControlsDisabled(true); spinChreia(finishSpin); }
