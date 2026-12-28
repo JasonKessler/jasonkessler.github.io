@@ -189,6 +189,13 @@ a { color: #354f3e; text-underline-offset: .18em; }
 .exercise-description { margin:.5rem 0; }
 .audience { margin:.55rem 0; }
 .audience strong { color:#3b5845; }
+.profile-section { margin-top:1rem; }
+.profile-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14.5rem),1fr)); gap:.55rem; margin-top:.55rem; }
+.profile-card { padding:.7rem .8rem; border:1px solid var(--rule); border-radius:.45rem; background:#fcf7ec; }
+.profile-card h4 { margin:0; font:700 .95rem/1.3 var(--sans); color:#3b5845; }
+.profile-card .profile-type { margin:.25rem 0 .35rem; color:var(--muted); font-size:.72rem; letter-spacing:.025em; }
+.profile-card p { margin:0; font-size:.875rem; line-height:1.45; }
+@media(max-width:480px) { .profile-grid { grid-template-columns:1fr; } }
 .example-note { font: .85rem/1.5 var(--sans); color:var(--muted); padding:.3rem 0 .6rem; }
 .exercise-sample-editions.single { grid-template-columns:1fr; }
 .exercise-sample-editions blockquote { overflow-wrap:anywhere; }
@@ -237,6 +244,7 @@ a { color: #354f3e; text-underline-offset: .18em; }
 <details class="exercise-source-examples more-context" id="context-details"><summary>More context</summary><p id="more-context"></p></details>
 <p class="audience"><strong>Address</strong> <span id="audience"></span></p>
 <p class="source-link"><strong>Primary source for the occasion</strong> <a id="occasion-source" target="_blank" rel="noopener"></a></p>
+<section class="profile-section" aria-labelledby="profile-heading"><h3 id="profile-heading" class="eyebrow">People and places</h3><div id="profile-cards" class="profile-grid"></div></section>
 </section>
 <details id="worked-example" class="worked-example"><summary>Example Solution</summary><div id="example"></div></details>
 </div>
@@ -425,6 +433,85 @@ const moreContexts = {
   "ship": "Pseudo-Hermogenes uses this anonymous farmer as a classic illustration of character-centered speech. Imagine an agricultural worker accustomed to ploughs, livestock and the seasons encountering an unfamiliar craft built from timber and held afloat by water.",
   "sea": "Aphthonius uses an inland man seeing the sea for the first time to illustrate an ethical ethopoeia. Imagine someone whose experience of water has been confined to streams, wells or rain; his reaction may reveal his habitual practical concerns, beliefs and way of describing unfamiliar things."
 };
+const profiles = {
+  achilles: ["Achilles", "Mythological hero", "The son of Peleus and the sea goddess Thetis, he is the fiercest Greek warrior in the Trojan War. His anger, honor and grief drive the Iliad."],
+  patroclus: ["Patroclus", "Mythological figure", "Achilles’ closest companion. He enters battle in Achilles’ armor to save the Greek ships and is killed by Hector."],
+  hector: ["Hector", "Mythological hero", "The Trojan prince, son of Priam and husband of Andromache, is Troy’s foremost defender. His duty to his city and family is central to the Iliad."],
+  agamemnon: ["Agamemnon", "Mythological king", "King of Mycenae and leader of the Greek expedition against Troy. His seizure of Briseis provokes Achilles to withdraw from battle."],
+  briseis: ["Briseis", "Mythological figure", "A captive woman awarded to Achilles during the Trojan War. Agamemnon takes her from him following a dispute over the spoils of war."],
+  thetis: ["Thetis", "Greek goddess", "A sea goddess and mother of Achilles. In the Iliad she aids her son while knowing his heroic destiny will lead to an early death."],
+  apollo: ["Apollo", "Greek god", "Son of Zeus and Leto and twin brother of Artemis. Associated with prophecy, music and archery, he supports the Trojans in the Iliad."],
+  euphorbus: ["Euphorbus", "Mythological warrior", "A young Trojan warrior who wounds Patroclus after Apollo has struck him, before Hector delivers the fatal blow."],
+  myrmidons: ["Myrmidons", "Mythological people", "The fighting men from Phthia who serve under Achilles at Troy. They withdraw from combat with him until Patroclus leads them back."],
+  troy: ["Troy", "Ancient city", "The city besieged by the Greeks in the Trojan War, identified with the archaeological site at Hisarlık in northwestern Türkiye."],
+  priam: ["Priam", "Mythological king", "The aged king of Troy and father of Hector. In the Iliad he risks entering Achilles’ camp to recover his son’s body."],
+  hermes: ["Hermes", "Greek god", "The divine messenger, protector of travelers and guide of souls. In the Iliad he safely escorts Priam into the Greek camp."],
+  peleus: ["Peleus", "Mythological king", "A king of Phthia, husband of Thetis and father of Achilles. He remains at home while his son fights at Troy."],
+  andromache: ["Andromache", "Mythological figure", "Wife of Hector and mother of Astyanax. Her speeches in the Iliad express the devastating consequences of war for families and cities."],
+  astyanax: ["Astyanax", "Mythological figure", "The infant son of Hector and Andromache. The Trojans call him Astyanax, meaning lord of the city, in tribute to his father."],
+  odysseus: ["Odysseus", "Mythological hero", "King of Ithaca, husband of Penelope and veteran of the Trojan War. Homer’s Odyssey follows his long and perilous journey home."],
+  nausicaa: ["Nausicaa", "Mythological princess", "Daughter of the Phaeacian king Alcinous and queen Arete. She discovers the shipwrecked Odysseus and helps him reach her parents’ palace."],
+  poseidon: ["Poseidon", "Greek god", "God of the sea and earthquakes. He persecutes Odysseus after the hero blinds his son, the Cyclops Polyphemus."],
+  calypso: ["Calypso", "Mythological nymph", "The nymph who shelters Odysseus on the island of Ogygia for years and offers him immortality. Zeus eventually orders his release."],
+  ithaca: ["Ithaca", "Greek island", "An island in the Ionian Sea and the traditional homeland of Odysseus, Penelope and their son Telemachus."],
+  phaeacians: ["Scheria and the Phaeacians", "Mythological land and people", "The seafaring people ruled by King Alcinous inhabit Scheria in the Odyssey. Their hospitality helps Odysseus complete his return home."],
+  polyphemus: ["Polyphemus", "Mythological Cyclops", "A one-eyed giant and son of Poseidon. He imprisons Odysseus and his crew, prompting their escape through cunning and deception."],
+  penelope: ["Penelope", "Mythological queen", "Wife of Odysseus and mother of Telemachus. She guards their household against aggressive suitors during her husband’s twenty-year absence."],
+  laertes: ["Laertes", "Mythological king", "The elderly father of Odysseus and former king of Ithaca. Penelope delays marriage by promising to finish his burial shroud."],
+  socrates: ["Socrates", "Philosopher · c. 470–399 BCE", "An Athenian philosopher renowned for questioning received opinions and examining how to live justly. He was tried and executed by Athens in 399 BCE."],
+  plato: ["Plato", "Philosopher · c. 428–348 BCE", "A pupil of Socrates whose philosophical dialogues preserve famous depictions of his teacher, including the Apology and Crito."],
+  athens: ["Athens", "Greek city", "The major city-state of Attica, celebrated for its democratic institutions, philosophy and drama. It was the home and place of trial of Socrates."],
+  crito: ["Crito", "Athenian · 5th century BCE", "A wealthy friend and fellow citizen of Socrates. In Plato’s dialogue named for him, he urges the imprisoned philosopher to escape."],
+  delos: ["Delos", "Greek island", "A small Aegean island sacred to Apollo. The Athenians’ annual sacred voyage to Delos delayed Socrates’ execution in Plato’s Crito."],
+  niobe: ["Niobe", "Mythological queen", "Daughter of Tantalus and wife of Amphion. Her boast against Leto brings about the destruction of her children in Greek myth."],
+  leto: ["Leto", "Greek goddess", "Mother of Apollo and Artemis by Zeus. When Niobe challenges her divine honors, her children retaliate against Niobe’s family."],
+  artemis: ["Artemis", "Greek goddess", "Daughter of Zeus and Leto and twin of Apollo. Goddess of the hunt and wilderness, she uses her bow against Niobe’s daughters."],
+  tantalus: ["Tantalus", "Mythological king", "A king who was admitted to the company of the gods and later punished in the underworld. He is the father of Niobe."],
+  amphion: ["Amphion", "Mythological king", "Husband of Niobe and a legendary ruler of Thebes. Tradition credits his lyre with moving the stones that built the city’s walls."],
+  thebes: ["Thebes", "Greek city", "A prominent city of Boeotia in central Greece. In mythology it is the kingdom of Amphion and Niobe and later the setting of the Oedipus story."],
+  heracles: ["Heracles", "Mythological hero", "The son of Zeus and the mortal Alcmene, known to Romans as Hercules. He is celebrated for extraordinary strength, endurance and his twelve labors."],
+  eurystheus: ["Eurystheus", "Mythological king", "The king to whom Heracles is obliged to submit. He commands the hero to perform a series of dangerous labors."],
+  mycenae: ["Mycenae", "Ancient city", "A fortified Bronze Age center in the northeastern Peloponnese. Greek epic and myth associate its kingship with Agamemnon and Eurystheus."],
+  nemeanLion: ["Nemean lion", "Mythological creature", "An invulnerable lion that terrorizes Nemea. Heracles kills it in the first of his traditional twelve labors and wears its skin."],
+  hydra: ["Lernaean Hydra", "Mythological creature", "A many-headed serpent of Lerna whose severed heads regenerate. Heracles defeats it with the assistance of his nephew Iolaus."],
+  virtue: ["Virtue", "Allegorical figure", "The personification of excellence (aretē) in Prodicus’ tale. She offers Heracles a demanding path to honor and genuine happiness."],
+  vice: ["Vice", "Allegorical figure", "The personification of moral baseness (kakia) in Prodicus’ tale. She presents herself as Happiness and promises a life of effortless pleasure."],
+  prodicus: ["Prodicus", "Sophist · 5th century BCE", "A Greek teacher of rhetoric and language from the island of Ceos. Xenophon attributes the moral allegory of Heracles’ choice to him."],
+  xenophon: ["Xenophon", "Historian and philosopher · c. 430–354 BCE", "An Athenian soldier and writer who knew Socrates. His Memorabilia recounts Socratic conversations, including the tale of Heracles choosing his way of life."],
+  caesar: ["Julius Caesar", "Roman statesman · 100–44 BCE", "A general and politician who conquered Gaul, defeated Pompey’s faction in civil war, and became dictator of Rome before his assassination."],
+  pompey: ["Pompey the Great", "Roman general · 106–48 BCE", "A celebrated Roman commander and former political ally of Caesar. Their rivalry culminated in civil war after Caesar crossed the Rubicon."],
+  rubicon: ["Rubicon", "Italian river", "A river in northeastern Italy marking the boundary between Caesar’s province of Cisalpine Gaul and Roman Italy. Its crossing in 49 BCE became a symbol of irrevocable decision."],
+  gaul: ["Gaul", "Ancient region", "A vast region of western Europe, along with related Roman provincial territories. Caesar’s campaigns in Transalpine Gaul gave him military prestige and loyal troops."],
+  italy: ["Italy", "Ancient region", "The central Mediterranean peninsula that was the heart of the Roman Republic. Caesar’s advance into Italy with his army triggered the final confrontation with Pompey’s faction."],
+  rome: ["Rome", "Ancient city", "The capital of the Roman Republic and seat of its Senate. During Caesar’s lifetime its politics were transformed by military rivalry and civil war."],
+  brutus: ["Marcus Junius Brutus", "Roman politician · c. 85–42 BCE", "A Roman senator and former supporter of Pompey who was pardoned by Caesar. He became one of the principal conspirators in Caesar’s assassination."],
+  theatre: ["Theatre of Pompey", "Roman public complex", "A large theater and public complex dedicated by Pompey in 55 BCE. Caesar was assassinated in the adjoining meeting hall where the Senate had assembled."],
+  general: ["A victorious general", "Traditional speaker type", "An anonymous military commander from Pseudo-Hermogenes’ handbook. His responsibilities after victory provide material for private reflection or a public address."],
+  farmer: ["An inland farmer", "Traditional speaker type", "An anonymous agricultural worker used by the ancient rhetorical handbooks to demonstrate how occupation and familiar surroundings shape a person’s response to novelty."],
+};
+const occasionProfiles = {
+  patroclus:["achilles","patroclus","thetis","hector","agamemnon","briseis","apollo","euphorbus","myrmidons","troy"],
+  priam:["achilles","priam","hector","hermes","peleus","patroclus","troy"],
+  departure:["andromache","hector","astyanax","achilles","troy"],
+  hector:["andromache","hector","astyanax","achilles","patroclus","troy"],
+  nausicaa:["odysseus","nausicaa","poseidon","calypso","phaeacians","ithaca","troy"],
+  cyclops:["odysseus","polyphemus","poseidon"],
+  weaving:["penelope","odysseus","laertes","ithaca"],
+  bed:["penelope","odysseus","ithaca"],
+  verdict:["socrates","plato","athens"],
+  escape:["socrates","crito","athens","delos"],
+  boast:["niobe","leto","apollo","artemis","tantalus","amphion","thebes"],
+  "dead-children":["niobe","leto","apollo","artemis","tantalus","thebes"],
+  labors:["heracles","eurystheus","mycenae","nemeanLion","hydra"],
+  choice:["heracles","virtue","vice","prodicus","socrates","xenophon"],
+  rubicon:["caesar","pompey","rubicon","gaul","italy","rome"],
+  brutus:["caesar","brutus","pompey","rome","theatre"],
+  solitary:["general"],
+  troops:["general"],
+  ship:["farmer"],
+  sea:["farmer"]
+};
+
 const chapterAnchors={patroclus:"chap18",priam:"chap24",departure:"chap06",hector:"chap22",nausicaa:"chap06",cyclops:"chap09",weaving:"chap19",bed:"chap23"};
 for (const speaker of speakers) for (const occasion of speaker.occasions) {
   if (chapterAnchors[occasion.id]) occasion.source.url += "#"+chapterAnchors[occasion.id];
@@ -503,6 +590,15 @@ function renderSources(models) {
     panel.append(article);
   }
 }
+function renderProfiles(occasion) {
+  const cards = occasionProfiles[occasion.id].map(id=>{
+    const [name,type,description] = profiles[id];
+    const card = make("article",undefined,"profile-card");
+    card.append(make("h4",name),make("p",type,"profile-type"),make("p",description));
+    return card;
+  });
+  $("profile-cards").replaceChildren(...cards);
+}
 function render() {
   const {speaker,occasion,mode}=state;
   const exercise=exercises[mode];
@@ -518,6 +614,7 @@ function render() {
   $("audience").textContent=occasion.audience;
   $("occasion-source").textContent=occasion.source.label;
   $("occasion-source").href=occasion.source.url;
+  renderProfiles(occasion);
   renderSources(exercise.models);
   $("example").replaceChildren(make("p","Newly composed model for this exact draw.","example-note"),...occasion.solutions[mode].map(part=>make("p",part)));
   sources.open=state.sources;
