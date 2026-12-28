@@ -207,6 +207,11 @@ a { color: #354f3e; text-underline-offset: .18em; }
   .window { min-height:4.3rem; }
   .window h2 { font-size:1.35rem; }
 }
+
+.scene-illustration { margin:.75rem 0 1rem; display:grid; gap:.45rem; justify-items:center; text-align:center; }
+.scene-illustration img { display:block; width:auto; max-width:100%; height:auto; max-height:clamp(220px,46vw,350px); object-fit:contain; border:1px solid var(--rule); border-radius:.3rem; background:#fcf7ec; }
+.scene-illustration figcaption { max-width:60ch; color:var(--muted); font-size:.78rem; line-height:1.4; }
+.scene-illustration[hidden] { display:none; }
 </style>
 </head>
 <body>
@@ -244,6 +249,10 @@ a { color: #354f3e; text-underline-offset: .18em; }
 <details class="exercise-source-examples more-context" id="context-details"><summary>More context</summary><p id="more-context"></p></details>
 <p class="audience"><strong>Address</strong> <span id="audience"></span></p>
 <p class="source-link"><strong>Primary source for the occasion</strong> <a id="occasion-source" target="_blank" rel="noopener"></a></p>
+<figure class="scene-illustration" id="scene-illustration" hidden>
+<img id="scene-image" alt="" decoding="async">
+<figcaption id="scene-image-credit"></figcaption>
+</figure>
 <section id="profile-section" class="profile-section" aria-labelledby="profile-heading" hidden><h3 id="profile-heading" class="eyebrow">People and places</h3><div id="profile-cards" class="profile-grid"></div></section>
 </section>
 <details id="worked-example" class="worked-example"><summary>Example Solution</summary><div id="example"></div></details>
@@ -293,6 +302,170 @@ const xenophon = "https://www.gutenberg.org/files/1177/1177-h/1177-h.htm";
 const caesar = "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Caesar*.html";
 const line = (id,title,context,audience,source,ethical,pathetic,mixed) => ({id,title,context,audience,source,solutions:{ethical:ethical.split("|"),pathetic:pathetic.split("|"),mixed:mixed.split("|")}});
 const src=(label,url)=>({label,url});
+const sceneIllustrations = {
+  "patroclus": {
+    "image": "assets/slot-illustrations/patroclus.jpg",
+    "credit": "Dirck van Baburen, Achilles Preparing to Avenge the Death of Patroclus (c. 1624)",
+    "source": "https://commons.wikimedia.org/wiki/File:Dirck_van_Baburen_-_Achilles_preparing_to_avenge_the_death_of_Patroclus.jpg",
+    "rights": "Public domain",
+    "alt": "Achilles kneels over Patroclus surrounded by mourning warriors."
+  },
+  "priam": {
+    "image": "assets/slot-illustrations/priam.jpg",
+    "credit": "Gavin Hamilton, Priam Pleading with Achilles for the Body of Hector (1775), Tate",
+    "source": "https://commons.wikimedia.org/wiki/File:Gavin_Hamilton_(1723-1798)_-_Priam_Pleading_with_Achilles_for_the_Body_of_Hector_-_T00864_-_Tate.jpg",
+    "rights": "Public domain",
+    "alt": "The elderly king Priam pleads with Achilles for Hector’s body."
+  },
+  "departure": {
+    "image": "assets/slot-illustrations/departure.jpg",
+    "credit": "Anton Losenko, Farewell of Hector and Andromache (1773)",
+    "source": "https://commons.wikimedia.org/wiki/File:Hector_and_Andromache_by_A.Losenko.jpg",
+    "rights": "Public domain",
+    "alt": "Hector bids farewell to Andromache at Troy."
+  },
+  "hector": {
+    "image": "assets/slot-illustrations/hector.jpg",
+    "credit": "Grief of Andromache for Hector, The Peep Show (1876)",
+    "source": "https://commons.wikimedia.org/wiki/File:Grief_of_Andromache_for_Hector.jpg",
+    "rights": "Public domain",
+    "alt": "Andromache and the women of Troy look out as Hector’s body is dragged away."
+  },
+  "nausicaa": {
+    "image": "assets/slot-illustrations/nausicaa.jpg",
+    "credit": "Pieter Lastman, Odysseus and Nausicaa (1619)",
+    "source": "https://commons.wikimedia.org/wiki/File:Odysseus_and_Nausicaa.jpg",
+    "rights": "Public domain",
+    "alt": "The castaway Odysseus meets Nausicaa and her attendants."
+  },
+  "cyclops": {
+    "image": "assets/slot-illustrations/cyclops.jpg",
+    "credit": "Theodoor van Thulden after Francesco Primaticcio, Polyphemus Hurls a Rock at Odysseus’ Departing Ships (1632–33), Rijksmuseum",
+    "source": "https://commons.wikimedia.org/wiki/File:Polyphemus_werpt_een_rots_naar_het_schip_van_Odysseus_De_werken_van_Odysseus_(serietitel),_RP-P-OB-66.743.jpg",
+    "rights": "CC0",
+    "alt": "Polyphemus hurls a rock toward the departing Greek vessel."
+  },
+  "weaving": {
+    "image": "assets/slot-illustrations/weaving.jpg",
+    "credit": "Penelope and the Disguised Odysseus, after a Pompeian mural, Nordisk familjebok (1915)",
+    "source": "https://commons.wikimedia.org/wiki/File:Penelope_och_Odysseus_som_tiggare,_Nordisk_familjebok.png",
+    "rights": "Public domain",
+    "alt": "Penelope encounters the disguised Odysseus."
+  },
+  "bed": {
+    "image": "assets/slot-illustrations/bed.jpg",
+    "credit": "Unknown artist, Penelope Recognizes Ulysses (1800–1825), Cooper Hewitt",
+    "source": "https://commons.wikimedia.org/wiki/File:Drawing,_Penelope_Recognizes_Ulysses,_1800%E2%80%931825_(CH_18122705).jpg",
+    "rights": "Public domain",
+    "alt": "Penelope rises to greet the newly recognized Odysseus."
+  },
+  "verdict": {
+    "image": "assets/slot-illustrations/verdict.jpg",
+    "credit": "Antonio Canova, The Apology of Socrates in Front of the Judges (1790–92)",
+    "source": "https://commons.wikimedia.org/wiki/File:Canova_-_The_apology_of_Socrates_in_front_of_the_judges,_1790-1792.jpg",
+    "rights": "Public domain",
+    "alt": "Socrates stands before the seated Athenian judges in a classical relief."
+  },
+  "escape": {
+    "image": "assets/slot-illustrations/escape.jpg",
+    "credit": "Original AI-generated illustration",
+    "source": null,
+    "rights": null,
+    "alt": "Crito speaks with Socrates in prison at dawn."
+  },
+  "boast": {
+    "image": "assets/slot-illustrations/boast.jpg",
+    "credit": "Original AI-generated illustration",
+    "source": null,
+    "rights": null,
+    "alt": "Niobe gestures proudly toward her children before worshippers of Leto."
+  },
+  "dead-children": {
+    "image": "assets/slot-illustrations/dead-children.jpg",
+    "credit": "Abraham Bloemaert, Apollo and Diana Punishing Niobe by Killing Her Children (1591)",
+    "source": "https://commons.wikimedia.org/wiki/File:Abraham_Bloemaert_-_Niobe_beweent_haar_kinderen.jpg",
+    "rights": "Public domain",
+    "alt": "Niobe mourns among her fallen children."
+  },
+  "labors": {
+    "image": "assets/slot-illustrations/labors.jpg",
+    "credit": "Original AI-generated illustration",
+    "source": null,
+    "rights": null,
+    "alt": "Heracles listens to King Eurystheus give him another command."
+  },
+  "choice": {
+    "image": "assets/slot-illustrations/choice.jpg",
+    "credit": "Paolo de Matteis, Hercules at the Crossroads (1712)",
+    "source": "https://commons.wikimedia.org/wiki/File:Paolo_di_Matteis_-_Hercules_at_the_crossroads.jpg",
+    "rights": "Public domain",
+    "alt": "Heracles stands between personifications of Virtue and Vice."
+  },
+  "rubicon": {
+    "image": "assets/slot-illustrations/rubicon.jpg",
+    "credit": "Caesar Crossing the Rubicon, anonymous historical illustration",
+    "source": "https://commons.wikimedia.org/wiki/File:Caesar-ueberschreitet-den-rubikon.jpg",
+    "rights": "Public domain",
+    "alt": "Caesar and his troops cross the Rubicon on horseback."
+  },
+  "brutus": {
+    "image": "assets/slot-illustrations/brutus.jpg",
+    "credit": "Vincenzo Camuccini, The Death of Julius Caesar (1804–05)",
+    "source": "https://commons.wikimedia.org/wiki/File:Vincenzo_Camuccini_-_La_morte_di_Cesare.jpg",
+    "rights": "Public domain",
+    "alt": "Caesar is surrounded by conspirators at the Senate meeting."
+  },
+  "solitary": {
+    "image": "assets/slot-illustrations/solitary.jpg",
+    "credit": "Original AI-generated illustration",
+    "source": null,
+    "rights": null,
+    "alt": "A victorious Greek general reflects alone at dusk."
+  },
+  "troops": {
+    "image": "assets/slot-illustrations/troops.jpg",
+    "credit": "Original AI-generated illustration",
+    "source": null,
+    "rights": null,
+    "alt": "A Greek commander addresses his assembled troops after victory."
+  },
+  "ship": {
+    "image": "assets/slot-illustrations/ship.jpg",
+    "credit": "Original AI-generated illustration",
+    "source": null,
+    "rights": null,
+    "alt": "An inland farmer looks in amazement at a merchant ship in an ancient Greek harbor."
+  },
+  "sea": {
+    "image": "assets/slot-illustrations/sea.jpg",
+    "credit": "Original AI-generated illustration",
+    "source": null,
+    "rights": null,
+    "alt": "An inland farmer pauses with a companion above a vast coastal landscape."
+  }
+};
+
+function renderIllustration(id) {
+  const entry = sceneIllustrations[id];
+  const figure = $("scene-illustration");
+  const image = $("scene-image");
+  const credit = $("scene-image-credit");
+  if (!entry) { figure.hidden=true; return; }
+  if (image.getAttribute("src") !== entry.image) image.src=entry.image;
+  image.alt=entry.alt;
+  if(entry.source) {
+    const link=document.createElement("a");
+    link.href=entry.source;
+    link.target="_blank";
+    link.rel="noopener";
+    link.textContent=entry.credit;
+    credit.replaceChildren(link," · "+entry.rights);
+  } else {
+    credit.textContent=entry.credit;
+  }
+  figure.hidden=false;
+}
+
 const speakers = [
 {id:"achilles",name:"Achilles",sex:"male",occasions:[
 line("patroclus","Over the body of Patroclus","Patroclus has been slain by Hector while wearing your armor. You have withdrawn from battle after quarreling with Agamemnon.","Your mother Thetis",src("Homer, Iliad XVIII; also Pseudo-Hermogenes §9",iliad),
@@ -613,6 +786,7 @@ function render() {
   $("audience").textContent=occasion.audience;
   $("occasion-source").textContent=occasion.source.label;
   $("occasion-source").href=occasion.source.url;
+  renderIllustration(occasion.id);
   renderProfiles(occasion);
   renderSources(exercise.models);
   $("example").replaceChildren(make("p","Newly composed model for this exact draw.","example-note"),...occasion.solutions[mode].map(part=>make("p",part)));

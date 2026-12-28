@@ -176,6 +176,11 @@ a { color: #354f3e; text-underline-offset: .18em; }
   .machine-actions { margin-left: auto; }
   .spin-all { min-width: 0; }
 }
+
+.scene-illustration { margin:.75rem 0 1rem; display:grid; gap:.45rem; justify-items:center; text-align:center; }
+.scene-illustration img { display:block; width:auto; max-width:100%; height:auto; max-height:clamp(220px,46vw,350px); object-fit:contain; border:1px solid var(--rule); border-radius:.3rem; background:#fcf7ec; }
+.scene-illustration figcaption { max-width:60ch; color:var(--muted); font-size:.78rem; line-height:1.4; }
+.scene-illustration[hidden] { display:none; }
 </style>
   <script type="module">
 const handbooks = "https://www.sbl-site.org/wp-content/uploads/2024/11/KennedyProgymnasmata.pdf";
@@ -325,6 +330,205 @@ const exercises = {
     steps: ["Say what the fable seems to teach. Then give your listeners one reason to question it, such as a situation where following the advice would backfire.", "Explain why your objection matters. End by saying what advice, if any, you would keep."]
   }
 };
+
+const sceneIllustrations = {
+  "fox-and-crow": {
+    "image": "assets/slot-illustrations/fox-and-crow.jpg",
+    "credit": "Milo Winter, The Aesop for Children (1919)",
+    "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html#THE_FOX_AND_THE_CROW",
+    "rights": "Public domain (U.S.)",
+    "alt": "A fox gazes up at a crow perched in a tree."
+  },
+  "tortoise-and-hare": {
+    "image": "assets/slot-illustrations/tortoise-and-hare.jpg",
+    "credit": "Milo Winter, The Aesop for Children (1919)",
+    "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html#THE_HARE_AND_THE_TORTOISE",
+    "rights": "Public domain (U.S.)",
+    "alt": "A tortoise crosses the finish while the hare arrives too late."
+  },
+  "lion-and-mouse": {
+    "image": "assets/slot-illustrations/lion-and-mouse.jpg",
+    "credit": "Milo Winter, The Aesop for Children (1919)",
+    "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html#THE_LION_AND_THE_MOUSE",
+    "rights": "Public domain (U.S.)",
+    "alt": "A mouse approaches a lion caught in a net."
+  },
+  "dog-and-his-reflection": {
+    "image": "assets/slot-illustrations/dog-and-his-reflection.jpg",
+    "credit": "Milo Winter, The Aesop for Children (1919)",
+    "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html#THE_DOG_AND_HIS_REFLECTION",
+    "rights": "Public domain (U.S.)",
+    "alt": "A dog looks into the water from a bridge and sees its reflection."
+  },
+  "crow-and-pitcher": {
+    "image": "assets/slot-illustrations/crow-and-pitcher.jpg",
+    "credit": "Milo Winter, The Aesop for Children (1919)",
+    "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html#THE_CROW_AND_THE_PITCHER",
+    "rights": "Public domain (U.S.)",
+    "alt": "A crow stands beside a pitcher and scattered pebbles."
+  },
+  "fox-and-grapes": {
+    "image": "assets/slot-illustrations/fox-and-grapes.jpg",
+    "credit": "Milo Winter, The Aesop for Children (1919)",
+    "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html#THE_FOX_AND_THE_GRAPES",
+    "rights": "Public domain (U.S.)",
+    "alt": "A fox looks up at grapes hanging beyond its reach."
+  },
+  "shepherd-boy-and-wolf": {
+    "image": "assets/slot-illustrations/shepherd-boy-and-wolf.jpg",
+    "credit": "Milo Winter, The Aesop for Children (1919)",
+    "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html#THE_SHEPHERD_BOY_AND_THE_WOLF",
+    "rights": "Public domain (U.S.)",
+    "alt": "A wolf approaches the sheep while the shepherd boy calls for help."
+  },
+  "north-wind-and-sun": {
+    "image": "assets/slot-illustrations/north-wind-and-sun.jpg",
+    "credit": "Æsop’s Fables, Carpenter and Son edition (1814)",
+    "source": "https://www.gutenberg.org/files/39187/39187-h/39187-h.htm#Page_82",
+    "rights": "Public domain (U.S.)",
+    "alt": "The sun shines as a traveler removes his cloak."
+  },
+  "ants-and-grasshopper": {
+    "image": "assets/slot-illustrations/ants-and-grasshopper.jpg",
+    "credit": "Milo Winter, The Aesop for Children (1919)",
+    "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html#THE_ANTS_AND_THE_GRASSHOPPER",
+    "rights": "Public domain (U.S.)",
+    "alt": "A grasshopper with a fiddle and a group of industrious ants."
+  },
+  "fox-and-crane": {
+    "image": "assets/slot-illustrations/fox-and-crane.jpg",
+    "credit": "Æsop’s Fables, Carpenter and Son edition (1814)",
+    "source": "https://www.gutenberg.org/files/39187/39187-h/39187-h.htm#Page_203",
+    "rights": "Public domain (U.S.)",
+    "alt": "A stork and a fox dine from a narrow-necked vessel."
+  },
+  "oak-and-reeds": {
+    "image": "assets/slot-illustrations/oak-and-reeds.jpg",
+    "credit": "Milo Winter, The Aesop for Children (1919)",
+    "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html#THE_OAK_AND_THE_REEDS",
+    "rights": "Public domain (U.S.)",
+    "alt": "An uprooted oak lies among reeds bent by the wind."
+  },
+  "town-mouse-and-country-mouse": {
+    "image": "assets/slot-illustrations/town-mouse-and-country-mouse.jpg",
+    "credit": "Milo Winter, The Aesop for Children (1919)",
+    "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html#THE_TOWN_MOUSE_AND_THE_COUNTRY_MOUSE",
+    "rights": "Public domain (U.S.)",
+    "alt": "Two mice encounter a richly furnished dining table."
+  },
+  "wolf-and-lamb": {
+    "image": "assets/slot-illustrations/wolf-and-lamb.jpg",
+    "credit": "Milo Winter, The Aesop for Children (1919)",
+    "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html#THE_WOLF_AND_THE_LAMB",
+    "rights": "Public domain (U.S.)",
+    "alt": "A wolf confronts a lamb beside a stream."
+  },
+  "fox-and-goat": {
+    "image": "assets/slot-illustrations/fox-and-goat.jpg",
+    "credit": "Milo Winter, The Aesop for Children (1919)",
+    "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html#THE_FOX_AND_THE_GOAT",
+    "rights": "Public domain (U.S.)",
+    "alt": "A fox and a goat gather at the edge of a stone well."
+  },
+  "father-and-his-sons": {
+    "image": "assets/slot-illustrations/father-and-his-sons.jpg",
+    "credit": "Æsop’s Fables, Carpenter and Son edition (1814)",
+    "source": "https://www.gutenberg.org/files/39187/39187-h/39187-h.htm#Page_151",
+    "rights": "Public domain (U.S.)",
+    "alt": "A father instructs his sons using a bundle of sticks."
+  },
+  "two-frogs": {
+    "image": "assets/slot-illustrations/two-frogs.jpg",
+    "credit": "Arthur Rackham, The Frogs and the Well (1912)",
+    "source": "https://commons.wikimedia.org/wiki/File:Aesops_Fables-Rackham-239.jpg",
+    "rights": "Public domain",
+    "alt": "Two frogs sit on opposite sides of the rim of a deep well."
+  },
+  "belly-and-members": {
+    "image": "assets/slot-illustrations/belly-and-members.jpg",
+    "credit": "Æsop’s Fables, Carpenter and Son edition (1814)",
+    "source": "https://www.gutenberg.org/files/39187/39187-h/39187-h.htm#Page_133",
+    "rights": "Public domain (U.S.)",
+    "alt": "An engraved allegory of the human body sitting beneath a tree."
+  },
+  "frogs-asking-for-a-king": {
+    "image": "assets/slot-illustrations/frogs-asking-for-a-king.jpg",
+    "credit": "Milo Winter, The Aesop for Children (1919)",
+    "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html#THE_FROGS_WHO_WISHED_FOR_A_KING",
+    "rights": "Public domain (U.S.)",
+    "alt": "A long-legged bird stands among the frogs by the reeds."
+  },
+  "horse-and-stag": {
+    "image": "assets/slot-illustrations/horse-and-stag.jpg",
+    "credit": "Æsop’s Fables, Carpenter and Son edition (1814)",
+    "source": "https://www.gutenberg.org/files/39187/39187-h/39187-h.htm#Page_222",
+    "rights": "Public domain (U.S.)",
+    "alt": "A mounted man pursues a stag."
+  },
+  "fox-and-hedgehog": {
+    "image": "assets/slot-illustrations/fox-and-hedgehog.jpg",
+    "credit": "Milo Winter, The Aesop for Children (1919)",
+    "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html#THE_FOX_AND_THE_HEDGEHOG",
+    "rights": "Public domain (U.S.)",
+    "alt": "A hedgehog approaches a stricken fox."
+  },
+  "wolf-and-crane": {
+    "image": "assets/slot-illustrations/wolf-and-crane.jpg",
+    "credit": "Milo Winter, The Aesop for Children (1919)",
+    "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html#THE_WOLF_AND_THE_CRANE",
+    "rights": "Public domain (U.S.)",
+    "alt": "A crane reaches its beak into a wolf’s open mouth."
+  },
+  "dog-in-the-manger": {
+    "image": "assets/slot-illustrations/dog-in-the-manger.jpg",
+    "credit": "Milo Winter, The Aesop for Children (1919)",
+    "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html#THE_DOG_IN_THE_MANGER",
+    "rights": "Public domain (U.S.)",
+    "alt": "A dog guards hay from hungry cattle."
+  },
+  "boys-and-frogs": {
+    "image": "assets/slot-illustrations/boys-and-frogs.jpg",
+    "credit": "Milo Winter, The Aesop for Children (1919)",
+    "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html#THE_BOYS_AND_THE_FROGS",
+    "rights": "Public domain (U.S.)",
+    "alt": "Frogs sit in a pond while boys stand nearby."
+  },
+  "wolf-and-housedog": {
+    "image": "assets/slot-illustrations/wolf-and-housedog.jpg",
+    "credit": "Milo Winter, The Aesop for Children (1919)",
+    "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html#THE_WOLF_AND_THE_HOUSE_DOG",
+    "rights": "Public domain (U.S.)",
+    "alt": "A well-fed dog meets a lean wolf."
+  },
+  "eagle-and-arrow": {
+    "image": "assets/slot-illustrations/eagle-and-arrow.jpg",
+    "credit": "Charles Livingston Bull, Æsop’s Fables (1915)",
+    "source": "https://www.gutenberg.org/cache/epub/49010/pg49010-images.html#Page_53",
+    "rights": "Public domain (U.S.)",
+    "alt": "An eagle on a rocky outcrop has been pierced by an arrow."
+  }
+};
+
+function renderIllustration(id) {
+  const entry = sceneIllustrations[id];
+  const figure = byId("scene-illustration");
+  const image = byId("scene-image");
+  const credit = byId("scene-image-credit");
+  if (!entry) { figure.hidden=true; return; }
+  if (image.getAttribute("src") !== entry.image) image.src=entry.image;
+  image.alt=entry.alt;
+  if(entry.source) {
+    const link=document.createElement("a");
+    link.href=entry.source;
+    link.target="_blank";
+    link.rel="noopener";
+    link.textContent=entry.credit;
+    credit.replaceChildren(link," · "+entry.rights);
+  } else {
+    credit.textContent=entry.credit;
+  }
+  figure.hidden=false;
+}
 
 const fables = [
   {
@@ -1980,6 +2184,7 @@ function renderExerciseSources(exercise) {
 function render(announce = false) {
   const exercise = exercises[exerciseKey];
   fableTitle.textContent = fable.name;
+  renderIllustration(fable.id);
   exerciseTitle.textContent = exercise.name;
   byId("moral").textContent = fable.moral;
   const fableSource = byId("fable-source");
@@ -2128,7 +2333,11 @@ restoreDraw();
       </section>
       <section class="story-panel" aria-labelledby="story-heading">
         <h2 id="story-heading" class="eyebrow"><span aria-hidden="true">✦</span> The fable</h2>
-        <div id="full-fable" class="fable-editions">
+        <figure class="scene-illustration" id="scene-illustration" hidden>
+<img id="scene-image" alt="" decoding="async">
+<figcaption id="scene-image-credit"></figcaption>
+</figure>
+<div id="full-fable" class="fable-editions">
           <div class="edition-text">
             <h3>English · George Fyler Townsend</h3>
             <p id="english-title" class="edition-title"></p>
