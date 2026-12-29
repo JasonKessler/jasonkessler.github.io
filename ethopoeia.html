@@ -217,6 +217,7 @@ a { color: #354f3e; text-underline-offset: .18em; }
 .scene-layout { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); }
 .scene-copy .prompt { margin-top:0; }
 @media (max-width:720px) { .scene-layout { grid-template-columns:minmax(0,1fr); grid-template-areas:"artwork" "copy"; gap:.75rem; } }
+.artwork-provenance { display:block; margin-top:.25rem; line-height:1.45; }
 </style>
 </head>
 <body>
@@ -317,63 +318,112 @@ const sceneIllustrations = {
     "credit": "Dirck van Baburen, Achilles Preparing to Avenge the Death of Patroclus (c. 1624)",
     "source": "https://commons.wikimedia.org/wiki/File:Dirck_van_Baburen_-_Achilles_preparing_to_avenge_the_death_of_Patroclus.jpg",
     "rights": "Public domain",
-    "alt": "Achilles kneels over Patroclus surrounded by mourning warriors."
+    "alt": "Achilles kneels over Patroclus surrounded by mourning warriors.",
+    "provenance": {
+      "artist": "Dirck van Baburen",
+      "date": "1624",
+      "location": "Gemäldegalerie Alte Meister, Kassel"
+    }
   },
   "priam": {
     "image": "assets/slot-illustrations/priam.jpg",
     "credit": "Gavin Hamilton, Priam Pleading with Achilles for the Body of Hector (1775), Tate",
     "source": "https://commons.wikimedia.org/wiki/File:Gavin_Hamilton_(1723-1798)_-_Priam_Pleading_with_Achilles_for_the_Body_of_Hector_-_T00864_-_Tate.jpg",
     "rights": "Public domain",
-    "alt": "The elderly king Priam pleads with Achilles for Hector’s body."
+    "alt": "The elderly king Priam pleads with Achilles for Hector’s body.",
+    "provenance": {
+      "artist": "Gavin Hamilton",
+      "date": "1775",
+      "location": "Tate, United Kingdom"
+    }
   },
   "departure": {
     "image": "assets/slot-illustrations/departure.jpg",
     "credit": "Anton Losenko, Farewell of Hector and Andromache (1773)",
     "source": "https://commons.wikimedia.org/wiki/File:Hector_and_Andromache_by_A.Losenko.jpg",
     "rights": "Public domain",
-    "alt": "Hector bids farewell to Andromache at Troy."
+    "alt": "Hector bids farewell to Andromache at Troy.",
+    "provenance": {
+      "artist": "Anton Losenko",
+      "date": "1773",
+      "location": "State Tretyakov Gallery, Moscow",
+      "catalogue": "https://www.tretyakovgallery.ru/about/history/sobranie-zhivopisi-pervoy-poloviny-xix-veka/"
+    }
   },
   "hector": {
     "image": "assets/slot-illustrations/hector.jpg",
     "credit": "Grief of Andromache for Hector, The Peep Show (1876)",
     "source": "https://commons.wikimedia.org/wiki/File:Grief_of_Andromache_for_Hector.jpg",
     "rights": "Public domain",
-    "alt": "Andromache and the women of Troy look out as Hector’s body is dragged away."
+    "alt": "Andromache and the women of Troy look out as Hector’s body is dragged away.",
+    "provenance": {
+      "artist": "Unidentified illustrator",
+      "date": "1876",
+      "publication": "London, Strahan & Co., The Peep Show"
+    }
   },
   "nausicaa": {
     "image": "assets/slot-illustrations/nausicaa.jpg",
     "credit": "Pieter Lastman, Odysseus and Nausicaa (1619)",
     "source": "https://commons.wikimedia.org/wiki/File:Odysseus_and_Nausicaa.jpg",
     "rights": "Public domain",
-    "alt": "The castaway Odysseus meets Nausicaa and her attendants."
+    "alt": "The castaway Odysseus meets Nausicaa and her attendants.",
+    "provenance": {
+      "artist": "Pieter Lastman",
+      "date": "1619",
+      "location": "Alte Pinakothek, Munich",
+      "catalogue": "https://www.sammlung.pinakothek.de/en/artwork/wE4KXNAxZ5"
+    }
   },
   "cyclops": {
     "image": "assets/slot-illustrations/cyclops.jpg",
     "credit": "Theodoor van Thulden after Francesco Primaticcio, Polyphemus Hurls a Rock at Odysseus’ Departing Ships (1632–33), Rijksmuseum",
     "source": "https://commons.wikimedia.org/wiki/File:Polyphemus_werpt_een_rots_naar_het_schip_van_Odysseus_De_werken_van_Odysseus_(serietitel),_RP-P-OB-66.743.jpg",
     "rights": "CC0",
-    "alt": "Polyphemus hurls a rock toward the departing Greek vessel."
+    "alt": "Polyphemus hurls a rock toward the departing Greek vessel.",
+    "provenance": {
+      "artist": "Theodoor van Thulden, after Francesco Primaticcio",
+      "date": "1632–1633",
+      "location": "Rijksmuseum, Amsterdam",
+      "catalogue": "https://hdl.handle.net/10934/RM0001.COLLECT.334653"
+    }
   },
   "weaving": {
     "image": "assets/slot-illustrations/weaving.jpg",
     "credit": "Penelope and the Disguised Odysseus, after a Pompeian mural, Nordisk familjebok (1915)",
     "source": "https://commons.wikimedia.org/wiki/File:Penelope_och_Odysseus_som_tiggare,_Nordisk_familjebok.png",
     "rights": "Public domain",
-    "alt": "Penelope encounters the disguised Odysseus."
+    "alt": "Penelope encounters the disguised Odysseus.",
+    "provenance": {
+      "artist": "Unidentified illustrator, after a Pompeian mural",
+      "date": "Published 1915",
+      "publication": "Nordisk familjebok, vol. 21"
+    }
   },
   "bed": {
     "image": "assets/slot-illustrations/bed.jpg",
     "credit": "Unknown artist, Penelope Recognizes Ulysses (1800–1825), Cooper Hewitt",
     "source": "https://commons.wikimedia.org/wiki/File:Drawing,_Penelope_Recognizes_Ulysses,_1800%E2%80%931825_(CH_18122705).jpg",
     "rights": "Public domain",
-    "alt": "Penelope rises to greet the newly recognized Odysseus."
+    "alt": "Penelope rises to greet the newly recognized Odysseus.",
+    "provenance": {
+      "artist": "Unidentified artist",
+      "date": "1800–1825",
+      "location": "Cooper Hewitt, Smithsonian Design Museum, New York"
+    }
   },
   "verdict": {
     "image": "assets/slot-illustrations/verdict.jpg",
     "credit": "Antonio Canova, The Apology of Socrates in Front of the Judges (1790–92)",
     "source": "https://commons.wikimedia.org/wiki/File:Canova_-_The_apology_of_Socrates_in_front_of_the_judges,_1790-1792.jpg",
     "rights": "Public domain",
-    "alt": "Socrates stands before the seated Athenian judges in a classical relief."
+    "alt": "Socrates stands before the seated Athenian judges in a classical relief.",
+    "provenance": {
+      "artist": "Antonio Canova",
+      "date": "1790–1792",
+      "location": "Museo Gypsotheca Antonio Canova, Possagno",
+      "catalogue": "https://artsandculture.google.com/asset/the-apology-of-socrates-in-front-of-the-judges-antonio-canova/gAFNAhrDDYNW_g?hl=en"
+    }
   },
   "escape": {
     "image": "assets/slot-illustrations/escape.jpg",
@@ -394,7 +444,13 @@ const sceneIllustrations = {
     "credit": "Abraham Bloemaert, Apollo and Diana Punishing Niobe by Killing Her Children (1591)",
     "source": "https://commons.wikimedia.org/wiki/File:Abraham_Bloemaert_-_Niobe_beweent_haar_kinderen.jpg",
     "rights": "Public domain",
-    "alt": "Niobe mourns among her fallen children."
+    "alt": "Niobe mourns among her fallen children.",
+    "provenance": {
+      "artist": "Abraham Bloemaert",
+      "date": "1591",
+      "location": "Statens Museum for Kunst, Copenhagen",
+      "catalogue": "https://open.smk.dk/en/artwork/image/KMSsp342"
+    }
   },
   "labors": {
     "image": "assets/slot-illustrations/labors.jpg",
@@ -408,21 +464,36 @@ const sceneIllustrations = {
     "credit": "Paolo de Matteis, Hercules at the Crossroads (1712)",
     "source": "https://commons.wikimedia.org/wiki/File:Paolo_di_Matteis_-_Hercules_at_the_crossroads.jpg",
     "rights": "Public domain",
-    "alt": "Heracles stands between personifications of Virtue and Vice."
+    "alt": "Heracles stands between personifications of Virtue and Vice.",
+    "provenance": {
+      "artist": "Paolo de Matteis",
+      "date": "1712",
+      "location": "Ashmolean Museum, Oxford"
+    }
   },
   "rubicon": {
     "image": "assets/slot-illustrations/rubicon.jpg",
     "credit": "Caesar Crossing the Rubicon, anonymous historical illustration",
     "source": "https://commons.wikimedia.org/wiki/File:Caesar-ueberschreitet-den-rubikon.jpg",
     "rights": "Public domain",
-    "alt": "Caesar and his troops cross the Rubicon on horseback."
+    "alt": "Caesar and his troops cross the Rubicon on horseback.",
+    "provenance": {
+      "artist": "Unidentified artist",
+      "date": "Published 1904",
+      "publication": "Berlin, Leipzig, Vienna, Stuttgart, Bibliothek des allgemeinen und praktischen Wissens"
+    }
   },
   "brutus": {
     "image": "assets/slot-illustrations/brutus.jpg",
     "credit": "Vincenzo Camuccini, The Death of Julius Caesar (1804–05)",
     "source": "https://commons.wikimedia.org/wiki/File:Vincenzo_Camuccini_-_La_morte_di_Cesare.jpg",
     "rights": "Public domain",
-    "alt": "Caesar is surrounded by conspirators at the Senate meeting."
+    "alt": "Caesar is surrounded by conspirators at the Senate meeting.",
+    "provenance": {
+      "artist": "Vincenzo Camuccini",
+      "date": "1804–1805",
+      "location": "Museo di Capodimonte, Naples"
+    }
   },
   "solitary": {
     "image": "assets/slot-illustrations/solitary.jpg",
@@ -454,6 +525,26 @@ const sceneIllustrations = {
   }
 };
 
+function artworkCreditDetails(data) {
+  if (!data) return [];
+  const detail = document.createElement('span');
+  detail.className = 'artwork-provenance';
+  detail.textContent = [
+    data.artist && 'Artist: ' + data.artist,
+    data.date && 'Date: ' + data.date,
+    data.location && 'Location: ' + data.location,
+    data.publication && 'Publication: ' + data.publication,
+    data.createdIn && 'Created in: ' + data.createdIn
+  ].filter(Boolean).join(' · ');
+  if (!data.catalogue) return [detail];
+  const record = document.createElement('a');
+  record.href = data.catalogue;
+  record.target = '_blank';
+  record.rel = 'noopener';
+  record.textContent = 'Catalogue record ↗';
+  return [detail, record];
+}
+
 function renderIllustration(id) {
   const entry = sceneIllustrations[id];
   const figure = $("scene-illustration");
@@ -468,7 +559,7 @@ function renderIllustration(id) {
     link.target="_blank";
     link.rel="noopener";
     link.textContent=entry.credit;
-    credit.replaceChildren(link," · "+entry.rights);
+    credit.replaceChildren(link," · "+entry.rights, ...artworkCreditDetails(entry.provenance));
   } else {
     credit.textContent=entry.credit;
   }
