@@ -193,6 +193,7 @@ a { color: #354f3e; text-underline-offset: .18em; }
 .original-artwork[open] summary { margin-bottom:.45rem; }
 .original-artwork a { display:grid; gap:.3rem; justify-items:center; text-underline-offset:.15em; }
 .original-artwork img { max-width:100%; }
+.illustration-passage blockquote { margin:.55rem .3rem; text-align:left; font-family: Georgia,serif; font-size:.9rem; line-height:1.5; }
 </style>
 <link rel="stylesheet" href="assets/slot-search.css?v=2">
 <script src="assets/slot-search.js?v=2"></script>
@@ -438,15 +439,23 @@ const sceneIllustrations = {
     }
   },
   "north-wind-and-sun": {
-    "image": "assets/slot-illustrations/north-wind-and-sun.jpg",
+    "image": "assets/narrative-illustrations/north-wind-and-sun.jpg",
     "credit": "Æsop’s Fables, Carpenter and Son edition (1814)",
     "source": "https://www.gutenberg.org/files/39187/39187-h/39187-h.htm#Page_82",
     "rights": "Public domain (U.S.)",
-    "alt": "The sun shines as a traveler removes his cloak.",
+    "alt": "The traveler struggles with the wind as the sun emerges above the wooded road.",
     "provenance": {
       "artist": "Unidentified wood engraver",
       "date": "1814",
       "publication": "London, Chiswick Press (C. Whittingham) for Carpenter and Son"
+    },
+    "originalImage": "assets/slot-illustrations/north-wind-and-sun.jpg",
+    "originalAlt": "The sun shines as a traveler removes his cloak.",
+    "interpretation": "AI-generated illustration based on ",
+    "illustrationPassage": {
+      "label": "Æsop, The North Wind and the Sun · George Fyler Townsend",
+      "url": "https://www.gutenberg.org/files/21/21-h/21-h.htm#chap243",
+      "text": "The North Wind first tried his power and blew with all his might, but the keener his blasts, the closer the Traveler wrapped his cloak around him, until at last, resigning all hope of victory, the Wind called upon the Sun to see what he could do."
     }
   },
   "ants-and-grasshopper": {
@@ -463,15 +472,23 @@ const sceneIllustrations = {
     }
   },
   "fox-and-crane": {
-    "image": "assets/slot-illustrations/fox-and-crane.jpg",
+    "image": "assets/narrative-illustrations/fox-and-crane.jpg",
     "credit": "Æsop’s Fables, Carpenter and Son edition (1814)",
     "source": "https://www.gutenberg.org/files/39187/39187-h/39187-h.htm#Page_203",
     "rights": "Public domain (U.S.)",
-    "alt": "A stork and a fox dine from a narrow-necked vessel.",
+    "alt": "The crane eats from a tall narrow-necked vessel while the fox looks on.",
     "provenance": {
       "artist": "Unidentified wood engraver",
       "date": "1814",
       "publication": "London, Chiswick Press (C. Whittingham) for Carpenter and Son"
+    },
+    "originalImage": "assets/slot-illustrations/fox-and-crane.jpg",
+    "originalAlt": "A stork and a fox dine from a narrow-necked vessel.",
+    "interpretation": "AI-generated illustration based on ",
+    "illustrationPassage": {
+      "label": "Æsop, The Fox and the Crane · George Fyler Townsend",
+      "url": "https://www.gutenberg.org/files/21/21-h/21-h.htm#chap245",
+      "text": "The Crane, in his turn, asked the Fox to sup with him, and set before her a flagon with a long narrow mouth, so that he could easily insert his neck and enjoy its contents at his leisure."
     }
   },
   "oak-and-reeds": {
@@ -540,15 +557,23 @@ const sceneIllustrations = {
     "originalImage": "assets/slot-illustrations/father-and-his-sons.jpg"
   },
   "two-frogs": {
-    "image": "assets/slot-illustrations/two-frogs.jpg",
+    "image": "assets/narrative-illustrations/two-frogs.jpg",
     "credit": "Arthur Rackham, The Frogs and the Well (1912)",
     "source": "https://commons.wikimedia.org/wiki/File:Aesops_Fables-Rackham-239.jpg",
     "rights": "Public domain",
-    "alt": "Two frogs sit on opposite sides of the rim of a deep well.",
+    "alt": "Two frogs examine the rim of a deep stone well.",
     "provenance": {
       "artist": "Arthur Rackham",
       "date": "1912",
       "publication": "London, William Heinemann; New York, Doubleday"
+    },
+    "originalImage": "assets/slot-illustrations/two-frogs.jpg",
+    "originalAlt": "Two frogs sit on opposite sides of the rim of a deep well.",
+    "interpretation": "AI-generated illustration based on ",
+    "illustrationPassage": {
+      "label": "Æsop, The Two Frogs · George Fyler Townsend",
+      "url": "https://www.gutenberg.org/files/21/21-h/21-h.htm#chap141",
+      "text": "But suppose the water should fail us. How can we get out again from so great a depth?"
     }
   },
   "belly-and-members": {
@@ -692,6 +717,15 @@ function artworkCreditDetails(data) {
 }
 
 function renderOriginalArtwork(artwork) {
+  const passageDetails = byId("scene-illustration-passage");
+  const passageQuote = byId("scene-illustration-quote");
+  const passageSource = byId("scene-illustration-source");
+  const passage = artwork?.illustrationPassage;
+  passageDetails.hidden = !passage;
+  if (!passage || passageQuote.textContent !== passage.text) passageDetails.open = false;
+  passageQuote.textContent = passage?.text || '';
+  passageSource.textContent = passage?.label || '';
+  if (passage) passageSource.href = passage.url;
   const details = byId("scene-original-artwork");
   const image = byId("scene-original-image");
   const link = byId("scene-original-link");
@@ -703,7 +737,7 @@ function renderOriginalArtwork(artwork) {
     image.src = path;
     link.href = path;
   }
-  image.alt = 'Original artwork: ' + artwork.alt;
+  image.alt = 'Original artwork: ' + (artwork.originalAlt || artwork.alt);
 }
 
 function renderIllustration(id) {
@@ -721,7 +755,7 @@ function renderIllustration(id) {
     link.target="_blank";
     link.rel="noopener";
     link.textContent=entry.credit;
-    credit.replaceChildren(...(entry.originalImage ? ["AI colorized interpretation of ", link, " · Original: "+entry.rights] : [link," · "+entry.rights]), ...artworkCreditDetails(entry.provenance), ...(entry.colorizationNote ? [" · "+entry.colorizationNote] : []));
+    credit.replaceChildren(...(entry.originalImage ? [(entry.interpretation || "AI colorized interpretation of "), link, " · Original: "+entry.rights] : [link," · "+entry.rights]), ...artworkCreditDetails(entry.provenance), ...(entry.colorizationNote ? [" · "+entry.colorizationNote] : []), ...(entry.interpretationNote ? [" · "+entry.interpretationNote] : []));
   } else {
     credit.textContent=entry.credit;
   }
@@ -2813,6 +2847,11 @@ initializeFableSearch();
             <img id="scene-original-image" alt="" decoding="async" loading="lazy">
             <span>Open original at full size ↗</span>
           </a>
+        </details>
+        <details class="original-artwork illustration-passage" id="scene-illustration-passage" hidden>
+          <summary>Read illustration source passage</summary>
+          <blockquote id="scene-illustration-quote"></blockquote>
+          <a id="scene-illustration-source" target="_blank" rel="noopener"></a>
         </details>
           </figure>
           <div class="scene-copy">

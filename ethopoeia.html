@@ -225,6 +225,7 @@ a { color: #354f3e; text-underline-offset: .18em; }
 .original-artwork[open] summary { margin-bottom:.45rem; }
 .original-artwork a { display:grid; gap:.3rem; justify-items:center; text-underline-offset:.15em; }
 .original-artwork img { max-width:100%; }
+.illustration-passage blockquote { margin:.55rem .3rem; text-align:left; font-family: Georgia,serif; font-size:.9rem; line-height:1.5; }
 </style>
 <link rel="stylesheet" href="assets/slot-search.css?v=2">
 <script src="assets/slot-search.js?v=2"></script>
@@ -289,6 +290,11 @@ a { color: #354f3e; text-underline-offset: .18em; }
             <img id="scene-original-image" alt="" decoding="async" loading="lazy">
             <span>Open original at full size ↗</span>
           </a>
+        </details>
+        <details class="original-artwork illustration-passage" id="scene-illustration-passage" hidden>
+          <summary>Read illustration source passage</summary>
+          <blockquote id="scene-illustration-quote"></blockquote>
+          <a id="scene-illustration-source" target="_blank" rel="noopener"></a>
         </details>
   </figure>
 </div>
@@ -380,15 +386,23 @@ const sceneIllustrations = {
     }
   },
   "hector": {
-    "image": "assets/slot-illustrations/hector.jpg",
+    "image": "assets/narrative-illustrations/hector.jpg",
     "credit": "Grief of Andromache for Hector, The Peep Show (1876)",
     "source": "https://commons.wikimedia.org/wiki/File:Grief_of_Andromache_for_Hector.jpg",
     "rights": "Public domain",
-    "alt": "Andromache and the women of Troy look out as Hector’s body is dragged away.",
+    "alt": "Andromache and adult Trojan women look out from the ramparts as Achilles’s chariot departs with Hector’s body.",
     "provenance": {
       "artist": "Unidentified illustrator",
       "date": "1876",
       "publication": "London, Strahan & Co., The Peep Show"
+    },
+    "originalImage": "assets/slot-illustrations/hector.jpg",
+    "originalAlt": "Andromache and the women of Troy look out as Hector’s body is dragged away.",
+    "interpretation": "AI-generated illustration based on ",
+    "illustrationPassage": {
+      "label": "Homer, Iliad XXII · Samuel Butler",
+      "url": "https://www.gutenberg.org/files/2199/2199-h/2199-h.htm#chap22",
+      "text": "she stood looking out upon the wall, and saw Hector being borne away in front of the city"
     }
   },
   "nausicaa": {
@@ -420,16 +434,25 @@ const sceneIllustrations = {
     "colorizationNote": "Drapery adapted in the colorized illustration."
   },
   "weaving": {
-    "image": "assets/slot-illustrations/weaving.jpg",
+    "image": "assets/narrative-illustrations/weaving.jpg",
     "credit": "Penelope and the Disguised Odysseus, after a Pompeian mural, Nordisk familjebok (1915)",
     "source": "https://commons.wikimedia.org/wiki/File:Penelope_och_Odysseus_som_tiggare,_Nordisk_familjebok.png",
     "rights": "Public domain",
-    "alt": "Penelope encounters the disguised Odysseus.",
+    "alt": "Penelope recounts her weaving trick to the disguised Odysseus in the hall.",
     "provenance": {
       "artist": "Unidentified illustrator, after a Pompeian mural",
       "date": "Published 1915",
       "publication": "Nordisk familjebok, vol. 21"
-    }
+    },
+    "originalImage": "assets/slot-illustrations/weaving.jpg",
+    "originalAlt": "Penelope encounters the disguised Odysseus.",
+    "interpretation": "AI-generated illustration based on ",
+    "illustrationPassage": {
+      "label": "Homer, Odyssey XIX · Samuel Butler",
+      "url": "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap19",
+      "text": "I used to keep working at my great web all day long, but at night I would unpick the stitches again by torch light."
+    },
+    "interpretationNote": "Background attendant and costume are imagined details."
   },
   "bed": {
     "image": "assets/colorized-illustrations/penelope-recognition.jpg",
@@ -505,16 +528,25 @@ const sceneIllustrations = {
     }
   },
   "rubicon": {
-    "image": "assets/slot-illustrations/rubicon.jpg",
+    "image": "assets/narrative-illustrations/rubicon.jpg",
     "credit": "Caesar Crossing the Rubicon, anonymous historical illustration",
     "source": "https://commons.wikimedia.org/wiki/File:Caesar-ueberschreitet-den-rubikon.jpg",
     "rights": "Public domain",
-    "alt": "Caesar and his troops cross the Rubicon on horseback.",
+    "alt": "Caesar raises his sword beside his officers at the Rubicon at night.",
     "provenance": {
       "artist": "Unidentified artist",
       "date": "Published 1904",
       "publication": "Berlin, Leipzig, Vienna, Stuttgart, Bibliothek des allgemeinen und praktischen Wissens"
-    }
+    },
+    "originalImage": "assets/slot-illustrations/rubicon.jpg",
+    "originalAlt": "Caesar and his troops cross the Rubicon on horseback.",
+    "interpretation": "AI-generated illustration based on ",
+    "illustrationPassage": {
+      "label": "Plutarch, Life of Caesar 32.4–6 · Bernadotte Perrin",
+      "url": "https://lexundria.com/plut_caes/32/prr",
+      "text": "he communed with himself a long time in silence as his resolution wavered back and forth, and his purpose then suffered change after change."
+    },
+    "interpretationNote": "The mounted pose follows the engraving; Plutarch describes Caesar traveling by cart."
   },
   "brutus": {
     "image": "assets/slot-illustrations/brutus.jpg",
@@ -579,6 +611,15 @@ function artworkCreditDetails(data) {
 }
 
 function renderOriginalArtwork(artwork) {
+  const passageDetails = $("scene-illustration-passage");
+  const passageQuote = $("scene-illustration-quote");
+  const passageSource = $("scene-illustration-source");
+  const passage = artwork?.illustrationPassage;
+  passageDetails.hidden = !passage;
+  if (!passage || passageQuote.textContent !== passage.text) passageDetails.open = false;
+  passageQuote.textContent = passage?.text || '';
+  passageSource.textContent = passage?.label || '';
+  if (passage) passageSource.href = passage.url;
   const details = $("scene-original-artwork");
   const image = $("scene-original-image");
   const link = $("scene-original-link");
@@ -590,7 +631,7 @@ function renderOriginalArtwork(artwork) {
     image.src = path;
     link.href = path;
   }
-  image.alt = 'Original artwork: ' + artwork.alt;
+  image.alt = 'Original artwork: ' + (artwork.originalAlt || artwork.alt);
 }
 
 function renderIllustration(id) {
@@ -608,7 +649,7 @@ function renderIllustration(id) {
     link.target="_blank";
     link.rel="noopener";
     link.textContent=entry.credit;
-    credit.replaceChildren(...(entry.originalImage ? ["AI colorized interpretation of ", link, " · Original: "+entry.rights] : [link," · "+entry.rights]), ...artworkCreditDetails(entry.provenance), ...(entry.colorizationNote ? [" · "+entry.colorizationNote] : []));
+    credit.replaceChildren(...(entry.originalImage ? [(entry.interpretation || "AI colorized interpretation of "), link, " · Original: "+entry.rights] : [link," · "+entry.rights]), ...artworkCreditDetails(entry.provenance), ...(entry.colorizationNote ? [" · "+entry.colorizationNote] : []), ...(entry.interpretationNote ? [" · "+entry.interpretationNote] : []));
   } else {
     credit.textContent=entry.credit;
   }

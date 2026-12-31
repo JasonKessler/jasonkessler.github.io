@@ -100,6 +100,7 @@
 .original-artwork[open] summary { margin-bottom:.45rem; }
 .original-artwork a { display:grid; gap:.3rem; justify-items:center; text-underline-offset:.15em; }
 .original-artwork img { max-width:100%; }
+.illustration-passage blockquote { margin:.55rem .3rem; text-align:left; font-family: Georgia,serif; font-size:.9rem; line-height:1.5; }
 </style>
 <link rel="stylesheet" href="assets/slot-search.css?v=2">
 <script src="assets/slot-search.js?v=2"></script>
@@ -138,6 +139,11 @@
             <img id="chreia-original-image" alt="" decoding="async" loading="lazy">
             <span>Open original at full size ↗</span>
           </a>
+        </details>
+        <details class="original-artwork illustration-passage" id="chreia-illustration-passage" hidden>
+          <summary>Read illustration source passage</summary>
+          <blockquote id="chreia-illustration-quote"></blockquote>
+          <a id="chreia-illustration-source" target="_blank" rel="noopener"></a>
         </details>
       </figure>
     </div><div class="reel-actions"><button type="button" id="spin-chreia">Spin chreia</button></div></section>
@@ -6000,17 +6006,26 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     }
   },
   "chreia-caius-fabricius-luscinus-1hopxsg": {
-    "image": "assets/chreia-illustrations/chreia-caius-fabricius-luscinus-1hopxsg.jpg",
+    "image": "assets/narrative-illustrations/fabricius-elephant.jpg",
     "credit": "Fabricius and Pyrrhus’s elephant, historical engraving",
     "source": "https://commons.wikimedia.org/wiki/File:AN_ELEPHANT_STRETCHED_OUT_HIS_TRUNK_OVER_THE_ROMAN%27S_HEAD_AND_LOUDLY_TRUMPETED.gif",
     "rights": "Public domain",
-    "alt": "Fabricius and Pyrrhus’s elephant, historical engraving",
+    "alt": "Fabricius stands calmly as the elephant raises its trunk behind him and Pyrrhus watches.",
     "kind": "scene",
     "provenance": {
       "artist": "Harold Robert Millar",
       "date": "1907",
       "publication": "London, Cassell & Co.; New York, Funk & Wagnalls"
-    }
+    },
+    "originalImage": "assets/chreia-illustrations/chreia-caius-fabricius-luscinus-1hopxsg.jpg",
+    "originalAlt": "Fabricius and Pyrrhus’s elephant, historical engraving",
+    "interpretation": "AI-generated illustration based on ",
+    "illustrationPassage": {
+      "label": "Plutarch, Life of Pyrrhus 20 · Bernadotte Perrin",
+      "url": "https://lexundria.com/plut_pyrrh/20/prr",
+      "text": "the hanging was drawn aside, and the animal raised his trunk, held it over the head of Fabricius, and emitted a harsh and frightful cry."
+    },
+    "interpretationNote": "Court setting and attendant costume are imagined details."
   },
   "chreia-lycurgus-the-orator-erf1y": {
     "image": "assets/chreia-illustrations/lycurgus-the-orator.jpg",
@@ -6448,6 +6463,50 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
       "publication": "France"
     },
     "originalImage": "assets/chreia-illustrations/charondas.jpg"
+  },
+  "chreia-aristippus-15nf3b3": {
+    "image": "assets/narrative-illustrations/aristippus-partridge.jpg",
+    "credit": "Historical depiction of Aristippus",
+    "source": "https://commons.wikimedia.org/wiki/File:Aristippus.jpg",
+    "rights": "Public domain",
+    "alt": "Aristippus discusses the price of a partridge with a companion over a meal.",
+    "kind": "scene",
+    "provenance": {
+      "artist": "Gottlieb Friedrich Riegel",
+      "date": "1780",
+      "publication": "Augsburg, Christoph Friedrich Bürglen"
+    },
+    "originalImage": "assets/chreia-illustrations/aristippus.jpg",
+    "originalAlt": "Historical depiction of Aristippus",
+    "interpretation": "AI-generated illustration based on ",
+    "illustrationPassage": {
+      "label": "Diogenes Laertius, Lives of Eminent Philosophers 2.66 · R. D. Hicks",
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0258:book=2:chapter=8",
+      "text": "He is said to have ordered a partridge to be brought at a cost of fifty drachmae, and, when someone censured him, he inquired, ‘Would not you have given an obol for it?’"
+    },
+    "interpretationNote": "The dining setting and attendant costumes are imagined details."
+  },
+  "chreia-dionysius-i-of-syracuse-18ydiko": {
+    "image": "assets/narrative-illustrations/damocles-sword.jpg",
+    "credit": "Historical depiction of Dionysius I of Syracuse",
+    "source": "https://commons.wikimedia.org/wiki/File:Dionisio_I_(Ritratto).jpg",
+    "rights": "Public domain",
+    "alt": "Damocles reclines beneath a sword suspended by a single horsehair while Dionysius observes the banquet.",
+    "kind": "scene",
+    "provenance": {
+      "artist": "Max Karl Baldamus",
+      "date": "1833",
+      "publication": "Chronologisch geordneter Bildniss-Saal, vol. II"
+    },
+    "originalImage": "assets/chreia-illustrations/dionysius-i-of-syracuse.jpg",
+    "originalAlt": "Historical depiction of Dionysius I of Syracuse",
+    "interpretation": "AI-generated illustration based on ",
+    "illustrationPassage": {
+      "label": "Cicero, Tusculan Disputations 5.61–62 · C. D. Yonge",
+      "url": "https://www.attalus.org/cicero/tusc5A.html#61",
+      "text": "Dionysius ordered a bright sword to be let down from the ceiling, suspended by a single horsehair, so as to hang over the head of that happy man."
+    },
+    "interpretationNote": "The background musician and costume are imagined details."
   }
 };
 
@@ -6471,6 +6530,15 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
       return [detail, record];
     }
     function renderOriginalArtwork(artwork) {
+  const passageDetails = document.querySelector('#chreia-illustration-passage');
+  const passageQuote = document.querySelector('#chreia-illustration-quote');
+  const passageSource = document.querySelector('#chreia-illustration-source');
+  const passage = artwork?.illustrationPassage;
+  passageDetails.hidden = !passage;
+  if (!passage || passageQuote.textContent !== passage.text) passageDetails.open = false;
+  passageQuote.textContent = passage?.text || '';
+  passageSource.textContent = passage?.label || '';
+  if (passage) passageSource.href = passage.url;
       const details = document.querySelector('#chreia-original-artwork');
       const image = document.querySelector('#chreia-original-image');
       const link = document.querySelector('#chreia-original-link');
@@ -6482,7 +6550,7 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
         image.src = path;
         link.href = path;
       }
-      image.alt = 'Original artwork: ' + artwork.alt;
+      image.alt = 'Original artwork: ' + (artwork.originalAlt || artwork.alt);
     }
     function renderChreiaIllustration(c) {
       const artwork = c && (chreiaSceneImages[entryQueryId(c)] || chreiaFigureImages[canonicalFigureName(c.speaker)]);
@@ -6504,7 +6572,7 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
         link.target = '_blank';
         link.rel = 'noopener';
         link.textContent = artwork.credit;
-        credit.replaceChildren(label + ' · ' + (artwork.originalImage ? 'AI colorized interpretation of ' : ''), link, ' · ' + (artwork.originalImage ? 'Original: ' : '') + artwork.rights, ...artworkCreditDetails(artwork.provenance), ...(artwork.colorizationNote ? [' · ' + artwork.colorizationNote] : []));
+        credit.replaceChildren(label + ' · ' + (artwork.originalImage ? (artwork.interpretation || 'AI colorized interpretation of ') : ''), link, ' · ' + (artwork.originalImage ? 'Original: ' : '') + artwork.rights, ...artworkCreditDetails(artwork.provenance), ...(artwork.colorizationNote ? [' · ' + artwork.colorizationNote] : []), ...(artwork.interpretationNote ? [' · ' + artwork.interpretationNote] : []));
       } else if (artwork.reference) {
         const reference = document.createElement('a');
         reference.href = artwork.reference;
