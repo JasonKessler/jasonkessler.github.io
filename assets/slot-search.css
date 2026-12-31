@@ -1,33 +1,80 @@
+.content-filter, .machine-top { position: relative; }
+.slot-search-controls {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: .45rem;
+  min-width: 0;
+}
+.slot-search-controls > .spin-all { flex-shrink: 0; white-space: nowrap; }
 .slot-search {
+  flex: 0 1 11rem;
+  width: 11rem;
+  max-width: 11rem;
+  min-width: 5.5rem;
   color: var(--ink, #28231c);
-  background: #fffaf0;
-  border: 1px solid var(--rule, var(--line, #d9cdb9));
-  border-radius: .5rem;
-  padding: .65rem .8rem;
-  margin: 0 0 .85rem;
   font: .9rem/1.4 system-ui, sans-serif;
   text-align: left;
 }
 .slot-search label {
-  display: block;
-  font-weight: 700;
-  margin-bottom: .35rem;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .slot-search input {
   display: block;
   width: 100%;
-  min-height: 2.75rem;
-  padding: .5rem .65rem;
-  color: inherit;
+  min-width: 0;
+  min-height: 2.65rem;
+  padding: .4rem .6rem;
+  color: var(--ink, #28231c);
   background: #fffdf6;
   border: 1px solid #9c927d;
   border-radius: .35rem;
   font: inherit;
   font-size: 1rem;
 }
+.content-filter .slot-search input { min-height: 2rem; padding: .3rem .55rem; }
 .slot-search input:focus-visible, .slot-search button:focus-visible {
   outline: 2px solid var(--accent, #7a4e22);
   outline-offset: 2px;
+}
+.slot-search-popup {
+  position: absolute;
+  z-index: 20;
+  inset-inline-end: 0;
+  top: 100%;
+  width: min(32rem, 100%);
+  background: #fffaf0;
+  border: 1px solid var(--rule, var(--line, #d9cdb9));
+  border-radius: .5rem;
+  padding: .65rem .8rem;
+  box-shadow: 0 8px 20px #30271936;
+}
+.slot-search:not(.has-query) .slot-search-popup {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+.content-filter .slot-search-controls { align-self: center; }
+@media (max-width: 620px) {
+  .content-filter .spin-divider { display: none; }
+  .machine-top { flex-wrap: wrap; }
+  .machine-top .machine-actions { flex: 1 1 100%; margin-left: 0; }
+  .machine-top .slot-search-controls { flex: 1 1 auto; }
+  .machine-top .slot-search { flex: 1 1 11rem; width: auto; }
+  .machine-top .spin-all { min-width: 0; }
+}
+@media (max-width: 380px) {
+  .content-filter .slot-search-controls { flex: 1 1 12rem; }
+  .content-filter .slot-search { flex: 1 1 9rem; width: auto; }
 }
 .slot-search-hint, .slot-search-status {
   color: var(--muted, #6e6558);

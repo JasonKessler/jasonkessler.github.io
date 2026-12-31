@@ -97,10 +97,15 @@
       input.focus();
     }
 
+    function setOpen(open) {
+      root.classList.toggle("has-query", open);
+      resultsPanel.hidden = !open || !matches.length;
+    }
+
     function render() {
       list.replaceChildren();
       const hasQuery = Boolean(normalize(input.value));
-      resultsPanel.hidden = !hasQuery || !matches.length;
+      setOpen(hasQuery);
       more.hidden = matches.length <= limit;
       more.disabled = disabled;
       if (!hasQuery) { status.textContent = ""; return; }
@@ -135,6 +140,15 @@
     }
 
     input.addEventListener("input", refresh);
+    input.addEventListener("focus", () => {
+      setOpen(Boolean(normalize(input.value)));
+    });
+    document.addEventListener("pointerdown", event => {
+      if (!root.contains(event.target)) setOpen(false);
+    });
+    root.addEventListener("focusout", event => {
+      if (!root.contains(event.relatedTarget)) setOpen(false);
+    });
     input.addEventListener("keydown", event => {
       if (event.isComposing) return;
       if (event.key === "Enter" && matches.length) {

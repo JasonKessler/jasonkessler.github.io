@@ -187,8 +187,8 @@ a { color: #354f3e; text-underline-offset: .18em; }
 @media (max-width:850px) { .scene-layout { grid-template-columns:minmax(0,1fr); grid-template-areas:"artwork" "copy"; gap:.75rem; } }
 .artwork-provenance { display:block; margin-top:.25rem; line-height:1.45; }
 </style>
-<link rel="stylesheet" href="assets/slot-search.css">
-<script src="assets/slot-search.js"></script>
+<link rel="stylesheet" href="assets/slot-search.css?v=2">
+<script src="assets/slot-search.js?v=2"></script>
   <script type="module">
 const handbooks = "https://www.sbl-site.org/wp-content/uploads/2024/11/KennedyProgymnasmata.pdf";
 
@@ -2722,19 +2722,22 @@ initializeFableSearch();
         </div>
         <div class="machine-actions">
           <button type="button" id="copy-link">Copy link</button>
-          <button class="spin-all" type="button" id="spin-all">Spin all</button>
-        </div>
-      </div>
-      <section class="slot-search" id="slot-search" role="search" aria-label="Search the slot machine">
+          <div class="slot-search-controls"><button class="spin-all" type="button" id="spin-all">Spin all</button>
+<section class="slot-search" id="slot-search" role="search" aria-label="Search the slot machine">
   <label for="content-search">Search</label>
-  <input id="content-search" type="search" placeholder="Try fox, flattery, or Martin Luther" aria-describedby="search-hint" aria-controls="search-results" autocomplete="off" spellcheck="false">
+  <input id="content-search" type="search" placeholder="Search…" aria-describedby="search-hint" aria-controls="search-results" autocomplete="off" spellcheck="false">
+  <div class="slot-search-popup">
   <p class="slot-search-hint" id="search-hint">Search fable titles, morals, full texts, historical examples and exercises.</p>
   <p class="slot-search-status" role="status" aria-live="polite"></p>
   <div id="search-results" class="slot-search-results" hidden>
     <ul aria-label="Search results"></ul>
     <button type="button" class="slot-search-more" hidden>Show more results</button>
   </div>
+  </div>
 </section>
+</div>
+        </div>
+      </div>
       <div class="reels">
         <div class="reel">
           <div class="reel-top">

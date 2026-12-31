@@ -219,8 +219,8 @@ a { color: #354f3e; text-underline-offset: .18em; }
 @media (max-width:720px) { .scene-layout { grid-template-columns:minmax(0,1fr); grid-template-areas:"artwork" "copy"; gap:.75rem; } }
 .artwork-provenance { display:block; margin-top:.25rem; line-height:1.45; }
 </style>
-<link rel="stylesheet" href="assets/slot-search.css">
-<script src="assets/slot-search.js"></script>
+<link rel="stylesheet" href="assets/slot-search.css?v=2">
+<script src="assets/slot-search.js?v=2"></script>
 </head>
 <body>
 <main class="page">
@@ -231,18 +231,21 @@ a { color: #354f3e; text-underline-offset: .18em; }
 </header>
 <section class="machine" aria-label="Slot machine">
 <div class="machine-top"><div class="machine-heading"><span class="asterisk" aria-hidden="true">✦</span><p class="eyebrow">Your draw</p></div>
-<div class="machine-actions"><button type="button" id="copy-link">Copy link</button><button type="button" class="spin-all" id="spin-all">Spin all</button></div></div>
-<div class="speaker-filter"><label for="speaker-sex">Speaker sex</label><select id="speaker-sex"><option value="any">Either</option><option value="male">Male</option><option value="female">Female</option></select></div>
+<div class="machine-actions"><button type="button" id="copy-link">Copy link</button><div class="slot-search-controls"><button type="button" class="spin-all" id="spin-all">Spin all</button>
 <section class="slot-search" id="slot-search" role="search" aria-label="Search the slot machine">
   <label for="content-search">Search</label>
-  <input id="content-search" type="search" placeholder="Try Niobe, grief, or the Rubicon" aria-describedby="search-hint" aria-controls="search-results" autocomplete="off" spellcheck="false">
+  <input id="content-search" type="search" placeholder="Search…" aria-describedby="search-hint" aria-controls="search-results" autocomplete="off" spellcheck="false">
+  <div class="slot-search-popup">
   <p class="slot-search-hint" id="search-hint">Search every speaker, occasion, person, place and exercise. Choosing a speaker outside the sex filter switches it to Either.</p>
   <p class="slot-search-status" role="status" aria-live="polite"></p>
   <div id="search-results" class="slot-search-results" hidden>
     <ul aria-label="Search results"></ul>
     <button type="button" class="slot-search-more" hidden>Show more results</button>
   </div>
+  </div>
 </section>
+</div></div></div>
+<div class="speaker-filter"><label for="speaker-sex">Speaker sex</label><select id="speaker-sex"><option value="any">Either</option><option value="male">Male</option><option value="female">Female</option></select></div>
 <div class="reels">
 <div class="reel"><div class="reel-top"><p class="eyebrow">Speaker</p><button id="spin-speaker" type="button">Spin speaker</button></div><div class="window"><h2 id="speaker-title"></h2></div></div>
 <div class="reel"><div class="reel-top"><p class="eyebrow">Occasion</p><button id="spin-occasion" type="button">Spin occasion</button></div><div class="window"><h2 id="occasion-title"></h2></div></div>

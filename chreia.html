@@ -94,25 +94,28 @@
     @media(max-width:560px) { .chreia-body.has-illustration { grid-template-columns:minmax(0,1fr); gap:12px; } .chreia-illustration img { max-height:210px; } }
   .artwork-provenance { display:block; margin-top:.25rem; line-height:1.45; }
 </style>
-<link rel="stylesheet" href="assets/slot-search.css">
-<script src="assets/slot-search.js"></script>
+<link rel="stylesheet" href="assets/slot-search.css?v=2">
+<script src="assets/slot-search.js?v=2"></script>
 </head>
 <body>
   <main>
     <p class="eyebrow">Chreia Slot Machine</p>
-    <nav class="content-filter" aria-label="Content type"><span class="filter-label">Display</span><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="chreia" aria-pressed="false">Chreiai</button><button type="button" data-filter="maxim" aria-pressed="false">Maxims</button><button type="button" data-filter="reception" aria-pressed="false">Later reception</button><span class="spin-divider" aria-hidden="true"></span><button type="button" id="another" class="spin-all">Spin all</button></nav>
-    <details class="source-picker"><summary>Sources · <span id="source-selection-status" role="status">All selected</span></summary><fieldset id="source-picker-fields"><legend>Choose source authors, not the figures quoted. Combine any number.</legend><div class="source-picker-actions"><button type="button" id="sources-all">Select all</button><button type="button" id="sources-none">Clear all</button></div><div id="source-options" class="source-options"></div></fieldset></details>
-    <details class="source-picker"><summary>Later reception periods · <span id="period-selection-status" role="status">All periods</span></summary><fieldset id="period-picker-fields"><legend>Choose any number. Selecting specific periods limits the reel and later passages to those periods. Dates refer to the commentary, not its modern edition. Counts are entries and may overlap.</legend><div class="source-picker-actions"><button type="button" id="periods-all">All periods</button><button type="button" id="periods-none">Clear all</button></div><div id="period-options" class="source-options"></div></fieldset></details>
-    <section class="slot-search" id="slot-search" role="search" aria-label="Search the slot machine">
+    <nav class="content-filter" aria-label="Content type"><span class="filter-label">Display</span><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="chreia" aria-pressed="false">Chreiai</button><button type="button" data-filter="maxim" aria-pressed="false">Maxims</button><button type="button" data-filter="reception" aria-pressed="false">Later reception</button><span class="spin-divider" aria-hidden="true"></span><div class="slot-search-controls"><button type="button" id="another" class="spin-all">Spin all</button>
+<section class="slot-search" id="slot-search" role="search" aria-label="Search the slot machine">
   <label for="content-search">Search</label>
-  <input id="content-search" type="search" placeholder="Try Socrates, courage, or Machiavelli" aria-describedby="search-hint" aria-controls="search-results" autocomplete="off" spellcheck="false">
+  <input id="content-search" type="search" placeholder="Search…" aria-describedby="search-hint" aria-controls="search-results" autocomplete="off" spellcheck="false">
+  <div class="slot-search-popup">
   <p class="slot-search-hint" id="search-hint">Search all chreiai, maxims, later passages and exercises. Selecting an entry adjusts conflicting reel filters.</p>
   <p class="slot-search-status" role="status" aria-live="polite"></p>
   <div id="search-results" class="slot-search-results" hidden>
     <ul aria-label="Search results"></ul>
     <button type="button" class="slot-search-more" hidden>Show more results</button>
   </div>
+  </div>
 </section>
+</div></nav>
+    <details class="source-picker"><summary>Sources · <span id="source-selection-status" role="status">All selected</span></summary><fieldset id="source-picker-fields"><legend>Choose source authors, not the figures quoted. Combine any number.</legend><div class="source-picker-actions"><button type="button" id="sources-all">Select all</button><button type="button" id="sources-none">Clear all</button></div><div id="source-options" class="source-options"></div></fieldset></details>
+    <details class="source-picker"><summary>Later reception periods · <span id="period-selection-status" role="status">All periods</span></summary><fieldset id="period-picker-fields"><legend>Choose any number. Selecting specific periods limits the reel and later passages to those periods. Dates refer to the commentary, not its modern edition. Counts are entries and may overlap.</legend><div class="source-picker-actions"><button type="button" id="periods-all">All periods</button><button type="button" id="periods-none">Clear all</button></div><div id="period-options" class="source-options"></div></fieldset></details>
     <section class="timer" aria-label="Exercise timer"><div><p class="timer-label">Speaking time</p><time id="timer-display" datetime="PT2M">2:00</time></div><div class="timer-actions"><button type="button" id="timer-toggle">Start</button><button type="button" id="timer-reset">Reset</button></div></section>
     <section class="slot-window exercise" aria-labelledby="step-name">
       <div class="exercise-heading"><h2 id="step-name">Praise the speaker</h2><p id="greek-term" class="greek-term">ἐγκώμιον · enkomion</p></div><p id="instruction">Briefly praise the speaker or doer, then develop one quality that lends authority to the chreia.</p><div id="task-example" class="task-example" aria-label="Classical worked example"><div class="example-pane"><span class="example-label">Example chreia</span>Isocrates said: “The root of education is bitter, but its fruit is sweet.”</div><span class="example-arrow" aria-hidden="true">→</span><div class="example-pane"><span class="example-label">Praise the speaker</span>“Isocrates was wise,” followed by a short development of his wisdom.</div></div><a class="example-source" href="https://www.sbl-site.org/wp-content/uploads/2024/11/KennedyProgymnasmata.pdf" target="_blank" rel="noopener noreferrer">Classical worked example from Hermogenes / Kennedy ↗</a><div class="reel-actions"><button type="button" id="spin-task">Spin exercise</button></div>
