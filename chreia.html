@@ -93,6 +93,13 @@
     .chreia-illustration a { color:var(--accent); text-underline-offset:.15em; }
     @media(max-width:560px) { .chreia-body.has-illustration { grid-template-columns:minmax(0,1fr); gap:12px; } .chreia-illustration img { max-height:210px; } }
   .artwork-provenance { display:block; margin-top:.25rem; line-height:1.45; }
+
+.original-artwork { width:100%; max-width:60ch; margin:.4rem 0 0; text-align:center; font:.78rem/1.4 system-ui,sans-serif; color:var(--muted); }
+.original-artwork[hidden] { display:none; }
+.original-artwork summary { cursor:pointer; padding:.4rem .5rem; border:1px solid var(--rule,var(--line,#d9cdb9)); border-radius:.3rem; color:var(--accent,#7a4e22); font-weight:650; }
+.original-artwork[open] summary { margin-bottom:.45rem; }
+.original-artwork a { display:grid; gap:.3rem; justify-items:center; text-underline-offset:.15em; }
+.original-artwork img { max-width:100%; }
 </style>
 <link rel="stylesheet" href="assets/slot-search.css?v=2">
 <script src="assets/slot-search.js?v=2"></script>
@@ -125,6 +132,13 @@
       <figure id="chreia-illustration" class="chreia-illustration" hidden>
         <img id="chreia-image" alt="" decoding="async">
         <figcaption id="chreia-image-credit"></figcaption>
+        <details class="original-artwork" id="chreia-original-artwork" hidden>
+          <summary>Show original artwork</summary>
+          <a id="chreia-original-link" target="_blank" rel="noopener">
+            <img id="chreia-original-image" alt="" decoding="async" loading="lazy">
+            <span>Open original at full size ↗</span>
+          </a>
+        </details>
       </figure>
     </div><div class="reel-actions"><button type="button" id="spin-chreia">Spin chreia</button></div></section>
     <section id="figure-context" class="figure-context" aria-label="About the figures or authors"><div><h2>About the figure</h2><p></p></div></section>
@@ -4880,7 +4894,7 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     }
   },
   "Gaius Marius": {
-    "image": "assets/chreia-illustrations/gaius-marius.jpg",
+    "image": "assets/colorized-illustrations/gaius-marius.jpg",
     "credit": "Historical depiction of Gaius Marius",
     "source": "https://commons.wikimedia.org/wiki/File:RRC_326.1_Gaius_Fundanius_depicting_Gaius_Marius_triumphator.png",
     "rights": "Public domain",
@@ -4891,7 +4905,8 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
       "date": "101 BCE",
       "location": "American Numismatic Society, New York",
       "catalogue": "https://numismatics.org/collection/1937.158.51"
-    }
+    },
+    "originalImage": "assets/chreia-illustrations/gaius-marius.jpg"
   },
   "Arthur Schopenhauer": {
     "image": "assets/chreia-illustrations/arthur-schopenhauer.jpg",
@@ -4959,7 +4974,7 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     }
   },
   "Horace": {
-    "image": "assets/chreia-illustrations/horace.jpg",
+    "image": "assets/colorized-illustrations/horace.jpg",
     "credit": "Historical depiction of Horace",
     "source": "https://commons.wikimedia.org/wiki/File:(contorniate_M%C3%A9daillon_Horace_Rome_(...)Horace_(0065-0008_btv1b11343890r_1_(cropped).jpg",
     "rights": "Public domain",
@@ -4969,7 +4984,8 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
       "artist": "Unidentified Roman engraver",
       "date": "356–425 CE",
       "location": "Bibliothèque nationale de France, Paris"
-    }
+    },
+    "originalImage": "assets/chreia-illustrations/horace.jpg"
   },
   "Terence": {
     "image": "assets/chreia-illustrations/terence.jpg",
@@ -5195,7 +5211,7 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     }
   },
   "Gaius Marcius Coriolanus": {
-    "image": "assets/chreia-illustrations/gaius-marcius-coriolanus.jpg",
+    "image": "assets/colorized-illustrations/coriolanus.jpg",
     "credit": "Gavin Hamilton, Coriolanus and the Women of Rome",
     "source": "https://commons.wikimedia.org/wiki/File:Gavin_Hamilton_-_Coriolanus_Act_V,_Scene_III_edit2.jpg",
     "rights": "Public domain",
@@ -5205,7 +5221,8 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
       "artist": "James Caldwell, after Gavin Hamilton",
       "date": "1803",
       "location": "Library of Congress, Washington, D.C. (print)"
-    }
+    },
+    "originalImage": "assets/chreia-illustrations/gaius-marcius-coriolanus.jpg"
   },
   "Castruccio Castracani": {
     "image": "assets/chreia-illustrations/castruccio-castracani.jpg",
@@ -5261,7 +5278,7 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     }
   },
   "Alcibiades": {
-    "image": "assets/chreia-illustrations/alcibiades.jpg",
+    "image": "assets/colorized-illustrations/alcibiades.jpg",
     "credit": "Historical depiction of Alcibiades",
     "source": "https://commons.wikimedia.org/wiki/File:Alcibiade_-_Agostino_Veneziano_(ca._1490-1540).jpg",
     "rights": "Public domain",
@@ -5270,7 +5287,8 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     "provenance": {
       "artist": "Agostino Veneziano, after Raphael",
       "date": "c. 1515–1530"
-    }
+    },
+    "originalImage": "assets/chreia-illustrations/alcibiades.jpg"
   },
   "Caterina Sforza": {
     "image": "assets/chreia-illustrations/caterina-sforza.jpg",
@@ -5389,7 +5407,7 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     }
   },
   "François de La Rochefoucauld": {
-    "image": "assets/chreia-illustrations/francois-de-la-rochefoucauld.jpg",
+    "image": "assets/colorized-illustrations/rochefoucauld.jpg",
     "credit": "Historical depiction of François de La Rochefoucauld",
     "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Fran%C3%A7ois_VI,_duc_de_La_Rochefoucauld_MET_DP880071.jpg",
     "rights": "CC0",
@@ -5399,7 +5417,8 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
       "artist": "Pierre-Philippe Choffard",
       "date": "1779",
       "location": "Metropolitan Museum of Art, New York"
-    }
+    },
+    "originalImage": "assets/chreia-illustrations/francois-de-la-rochefoucauld.jpg"
   },
   "Medea": {
     "image": "assets/chreia-illustrations/medea.jpg",
@@ -5468,7 +5487,7 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     }
   },
   "Charondas": {
-    "image": "assets/chreia-illustrations/charondas.jpg",
+    "image": "assets/colorized-illustrations/charondas.jpg",
     "credit": "Historical depiction of Charondas",
     "source": "https://commons.wikimedia.org/wiki/File:Illustration_of_the_death_of_Charondas_from_1787.jpg",
     "rights": "Public domain",
@@ -5478,7 +5497,8 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
       "artist": "Unidentified French illustrator",
       "date": "1787",
       "publication": "France"
-    }
+    },
+    "originalImage": "assets/chreia-illustrations/charondas.jpg"
   },
   "Apelles": {
     "image": "assets/chreia-illustrations/apelles.jpg",
@@ -5546,7 +5566,7 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     }
   },
   "Cato the Elder": {
-    "image": "assets/chreia-illustrations/cato-the-elder.jpg",
+    "image": "assets/colorized-illustrations/cato-the-elder.jpg",
     "credit": "Historical depiction of Cato the Elder",
     "source": "https://commons.wikimedia.org/wiki/File:Marcus_Porcius_Cato.jpeg",
     "rights": "Public domain",
@@ -5556,7 +5576,8 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
       "artist": "Attributed to Gottlieb Friedrich Riegel",
       "date": "c. 1780",
       "publication": "Augsburg (engraving series)"
-    }
+    },
+    "originalImage": "assets/chreia-illustrations/cato-the-elder.jpg"
   },
   "Agesilaus II of Sparta": {
     "image": "assets/chreia-illustrations/agesilaus-ii-of-sparta.jpg",
@@ -5585,7 +5606,7 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     }
   },
   "Silenus": {
-    "image": "assets/chreia-illustrations/silenus.jpg",
+    "image": "assets/colorized-illustrations/silenus.jpg",
     "credit": "King Midas Feasting at the Arrival of Silenus",
     "source": "https://commons.wikimedia.org/wiki/File:King_Midas_Feasting_At_The_Arrival_of_Silenus_MET_DP802345.jpg",
     "rights": "CC0",
@@ -5595,7 +5616,8 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
       "artist": "Peter Paul Rubens; Bernard Picart; Guglielmo della Porta (attributions in source)",
       "date": "Late 17th–early 18th century",
       "location": "Metropolitan Museum of Art, New York"
-    }
+    },
+    "originalImage": "assets/chreia-illustrations/silenus.jpg"
   },
   "Papirius Cursor": {
     "image": "assets/chreia-illustrations/papirius-cursor.jpg",
@@ -5611,7 +5633,7 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     }
   },
   "Claudius Nero": {
-    "image": "assets/chreia-illustrations/claudius-nero.jpg",
+    "image": "assets/colorized-illustrations/claudius-nero.jpg",
     "credit": "The Return of Hasdrubal’s Head",
     "source": "https://commons.wikimedia.org/wiki/File:The_Return_of_Hasdrubal%27s_Head.jpg",
     "rights": "Public domain",
@@ -5620,7 +5642,8 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     "provenance": {
       "artist": "Artist unidentified",
       "date": "1871 (date stated by source)"
-    }
+    },
+    "originalImage": "assets/chreia-illustrations/claudius-nero.jpg"
   },
   "Giovanni de’ Medici": {
     "image": "assets/chreia-illustrations/giovanni-de-medici.jpg",
@@ -5636,7 +5659,7 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     }
   },
   "Scipio Aemilianus": {
-    "image": "assets/chreia-illustrations/scipio-aemilianus.jpg",
+    "image": "assets/colorized-illustrations/scipio-aemilianus.jpg",
     "credit": "Scipio Aemilianus and Polybius Before the Ruins of Carthage",
     "source": "https://commons.wikimedia.org/wiki/File:Scipion_Emilien_et_Polybe_devant_les_ruines_de_Carthage_apr%C3%A8s_la_destruction_de_la_ville.jpg",
     "rights": "Public domain",
@@ -5646,7 +5669,8 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
       "artist": "Jacobus Buys",
       "date": "1797",
       "location": "Amsterdam (museum named in source)"
-    }
+    },
+    "originalImage": "assets/chreia-illustrations/scipio-aemilianus.jpg"
   },
   "Caratacus": {
     "image": "assets/chreia-illustrations/caratacus.jpg",
@@ -5844,7 +5868,7 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     }
   },
   "chreia-alexander-the-great-v19wo1": {
-    "image": "assets/chreia-illustrations/chreia-alexander-the-great-v19wo1.jpg",
+    "image": "assets/colorized-illustrations/alexander-gordian-knot.jpg",
     "credit": "André Castaigne, Alexander Cutting the Gordian Knot (1898–99)",
     "source": "https://commons.wikimedia.org/wiki/File:Alexander_cutting_the_Gordian_knot_by_Andre_Castaigne_(1898-1899).jpg",
     "rights": "Public domain",
@@ -5853,10 +5877,11 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     "provenance": {
       "artist": "André Castaigne",
       "date": "1898–1899"
-    }
+    },
+    "originalImage": "assets/chreia-illustrations/chreia-alexander-the-great-v19wo1.jpg"
   },
   "chreia-gaius-marcius-coriolanus-16c9pzb": {
-    "image": "assets/chreia-illustrations/chreia-gaius-marcius-coriolanus-16c9pzb.jpg",
+    "image": "assets/colorized-illustrations/coriolanus.jpg",
     "credit": "Gavin Hamilton, Coriolanus and the Women of Rome",
     "source": "https://commons.wikimedia.org/wiki/File:Gavin_Hamilton_-_Coriolanus_Act_V,_Scene_III_edit2.jpg",
     "rights": "Public domain",
@@ -5866,7 +5891,8 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
       "artist": "James Caldwell, after Gavin Hamilton",
       "date": "1803",
       "location": "Library of Congress, Washington, D.C. (print)"
-    }
+    },
+    "originalImage": "assets/chreia-illustrations/chreia-gaius-marcius-coriolanus-16c9pzb.jpg"
   },
   "chreia-socrates-1s89lf0": {
     "image": "assets/chreia-illustrations/chreia-socrates-1s89lf0.jpg",
@@ -5882,7 +5908,7 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     }
   },
   "chreia-socrates-wbhj5g": {
-    "image": "assets/chreia-illustrations/chreia-socrates-wbhj5g.jpg",
+    "image": "assets/colorized-illustrations/socrates-apology.jpg",
     "credit": "Antonio Canova, The Apology of Socrates in Front of the Judges (1790–92)",
     "source": "https://commons.wikimedia.org/wiki/File:Canova_-_The_apology_of_Socrates_in_front_of_the_judges,_1790-1792.jpg",
     "rights": "Public domain",
@@ -5893,10 +5919,11 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
       "date": "1790–1792",
       "location": "Museo Gypsotheca Antonio Canova, Possagno",
       "catalogue": "https://artsandculture.google.com/asset/the-apology-of-socrates-in-front-of-the-judges-antonio-canova/gAFNAhrDDYNW_g?hl=en"
-    }
+    },
+    "originalImage": "assets/chreia-illustrations/chreia-socrates-wbhj5g.jpg"
   },
   "chreia-alexander-the-great-8u92i4": {
-    "image": "assets/chreia-illustrations/chreia-alexander-the-great-8u92i4.jpg",
+    "image": "assets/colorized-illustrations/alexander-physician.jpg",
     "credit": "André Castaigne, Alexander and His Physician Philip (1898–99)",
     "source": "https://commons.wikimedia.org/wiki/File:Alexander_hands_his_doctor_the_note_warning_that_his_doctor_is_poisoning_him_whilst_proceeding_to_take_the_medicine,_by_Andre_Castaigne_(1898-1899).jpg",
     "rights": "Public domain",
@@ -5905,7 +5932,8 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     "provenance": {
       "artist": "André Castaigne",
       "date": "1898–1899"
-    }
+    },
+    "originalImage": "assets/chreia-illustrations/chreia-alexander-the-great-8u92i4.jpg"
   },
   "chreia-diogenes-of-sinope-m6wgiq": {
     "image": "assets/chreia-illustrations/chreia-diogenes-of-sinope-m6wgiq.jpg",
@@ -6381,7 +6409,7 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     }
   },
   "chreia-scipio-aemilianus-1ylfn80": {
-    "image": "assets/chreia-illustrations/scipio-aemilianus.jpg",
+    "image": "assets/colorized-illustrations/scipio-aemilianus.jpg",
     "credit": "Scipio Aemilianus and Polybius Before the Ruins of Carthage",
     "source": "https://commons.wikimedia.org/wiki/File:Scipion_Emilien_et_Polybe_devant_les_ruines_de_Carthage_apr%C3%A8s_la_destruction_de_la_ville.jpg",
     "rights": "Public domain",
@@ -6391,7 +6419,8 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
       "artist": "Jacobus Buys",
       "date": "1797",
       "location": "Amsterdam (museum named in source)"
-    }
+    },
+    "originalImage": "assets/chreia-illustrations/scipio-aemilianus.jpg"
   },
   "chreia-caratacus-1mye42a": {
     "image": "assets/chreia-illustrations/caratacus.jpg",
@@ -6407,7 +6436,7 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     }
   },
   "chreia-charondas-16cnzeo": {
-    "image": "assets/chreia-illustrations/charondas.jpg",
+    "image": "assets/colorized-illustrations/charondas.jpg",
     "credit": "Illustration of the Death of Charondas (1787)",
     "source": "https://commons.wikimedia.org/wiki/File:Illustration_of_the_death_of_Charondas_from_1787.jpg",
     "rights": "Public domain",
@@ -6417,7 +6446,8 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
       "artist": "Unidentified French illustrator",
       "date": "1787",
       "publication": "France"
-    }
+    },
+    "originalImage": "assets/chreia-illustrations/charondas.jpg"
   }
 };
 
@@ -6440,6 +6470,20 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
       record.textContent = 'Catalogue record ↗';
       return [detail, record];
     }
+    function renderOriginalArtwork(artwork) {
+      const details = document.querySelector('#chreia-original-artwork');
+      const image = document.querySelector('#chreia-original-image');
+      const link = document.querySelector('#chreia-original-link');
+      const path = artwork?.originalImage;
+      details.hidden = !path;
+      if (!path) { details.open = false; return; }
+      if (image.getAttribute('src') !== path) {
+        details.open = false;
+        image.src = path;
+        link.href = path;
+      }
+      image.alt = 'Original artwork: ' + artwork.alt;
+    }
     function renderChreiaIllustration(c) {
       const artwork = c && (chreiaSceneImages[entryQueryId(c)] || chreiaFigureImages[canonicalFigureName(c.speaker)]);
       const body = document.querySelector('#chreia-body');
@@ -6447,6 +6491,7 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
       figure.style.visibility = '';
       figure.hidden = !artwork;
       body.classList.toggle('has-illustration', Boolean(artwork));
+      renderOriginalArtwork(artwork);
       if (!artwork) return;
       const image = document.querySelector('#chreia-image');
       const credit = document.querySelector('#chreia-image-credit');
@@ -6459,7 +6504,7 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
         link.target = '_blank';
         link.rel = 'noopener';
         link.textContent = artwork.credit;
-        credit.replaceChildren(label + ' · ', link, ' · ' + artwork.rights, ...artworkCreditDetails(artwork.provenance));
+        credit.replaceChildren(label + ' · ' + (artwork.originalImage ? 'AI colorized interpretation of ' : ''), link, ' · ' + (artwork.originalImage ? 'Original: ' : '') + artwork.rights, ...artworkCreditDetails(artwork.provenance), ...(artwork.colorizationNote ? [' · ' + artwork.colorizationNote] : []));
       } else if (artwork.reference) {
         const reference = document.createElement('a');
         reference.href = artwork.reference;

@@ -218,6 +218,13 @@ a { color: #354f3e; text-underline-offset: .18em; }
 .scene-copy .prompt { margin-top:0; }
 @media (max-width:720px) { .scene-layout { grid-template-columns:minmax(0,1fr); grid-template-areas:"artwork" "copy"; gap:.75rem; } }
 .artwork-provenance { display:block; margin-top:.25rem; line-height:1.45; }
+
+.original-artwork { width:100%; max-width:60ch; margin:.4rem 0 0; text-align:center; font:.78rem/1.4 system-ui,sans-serif; color:var(--muted); }
+.original-artwork[hidden] { display:none; }
+.original-artwork summary { cursor:pointer; padding:.4rem .5rem; border:1px solid var(--rule,var(--line,#d9cdb9)); border-radius:.3rem; color:var(--accent,#7a4e22); font-weight:650; }
+.original-artwork[open] summary { margin-bottom:.45rem; }
+.original-artwork a { display:grid; gap:.3rem; justify-items:center; text-underline-offset:.15em; }
+.original-artwork img { max-width:100%; }
 </style>
 <link rel="stylesheet" href="assets/slot-search.css?v=2">
 <script src="assets/slot-search.js?v=2"></script>
@@ -276,6 +283,13 @@ a { color: #354f3e; text-underline-offset: .18em; }
   <figure class="scene-illustration" id="scene-illustration" hidden>
     <img id="scene-image" alt="" decoding="async">
     <figcaption id="scene-image-credit"></figcaption>
+        <details class="original-artwork" id="scene-original-artwork" hidden>
+          <summary>Show original artwork</summary>
+          <a id="scene-original-link" target="_blank" rel="noopener">
+            <img id="scene-original-image" alt="" decoding="async" loading="lazy">
+            <span>Open original at full size ↗</span>
+          </a>
+        </details>
   </figure>
 </div>
 <section id="profile-section" class="profile-section" aria-labelledby="profile-heading" hidden><h3 id="profile-heading" class="eyebrow">People and places</h3><div id="profile-cards" class="profile-grid"></div></section>
@@ -391,7 +405,7 @@ const sceneIllustrations = {
     }
   },
   "cyclops": {
-    "image": "assets/slot-illustrations/cyclops.jpg",
+    "image": "assets/colorized-illustrations/polyphemus.jpg",
     "credit": "Theodoor van Thulden after Francesco Primaticcio, Polyphemus Hurls a Rock at Odysseus’ Departing Ships (1632–33), Rijksmuseum",
     "source": "https://commons.wikimedia.org/wiki/File:Polyphemus_werpt_een_rots_naar_het_schip_van_Odysseus_De_werken_van_Odysseus_(serietitel),_RP-P-OB-66.743.jpg",
     "rights": "CC0",
@@ -401,7 +415,9 @@ const sceneIllustrations = {
       "date": "1632–1633",
       "location": "Rijksmuseum, Amsterdam",
       "catalogue": "https://hdl.handle.net/10934/RM0001.COLLECT.334653"
-    }
+    },
+    "originalImage": "assets/slot-illustrations/cyclops.jpg",
+    "colorizationNote": "Drapery adapted in the colorized illustration."
   },
   "weaving": {
     "image": "assets/slot-illustrations/weaving.jpg",
@@ -416,7 +432,7 @@ const sceneIllustrations = {
     }
   },
   "bed": {
-    "image": "assets/slot-illustrations/bed.jpg",
+    "image": "assets/colorized-illustrations/penelope-recognition.jpg",
     "credit": "Unknown artist, Penelope Recognizes Ulysses (1800–1825), Cooper Hewitt",
     "source": "https://commons.wikimedia.org/wiki/File:Drawing,_Penelope_Recognizes_Ulysses,_1800%E2%80%931825_(CH_18122705).jpg",
     "rights": "Public domain",
@@ -425,10 +441,11 @@ const sceneIllustrations = {
       "artist": "Unidentified artist",
       "date": "1800–1825",
       "location": "Cooper Hewitt, Smithsonian Design Museum, New York"
-    }
+    },
+    "originalImage": "assets/slot-illustrations/bed.jpg"
   },
   "verdict": {
-    "image": "assets/slot-illustrations/verdict.jpg",
+    "image": "assets/colorized-illustrations/socrates-apology.jpg",
     "credit": "Antonio Canova, The Apology of Socrates in Front of the Judges (1790–92)",
     "source": "https://commons.wikimedia.org/wiki/File:Canova_-_The_apology_of_Socrates_in_front_of_the_judges,_1790-1792.jpg",
     "rights": "Public domain",
@@ -438,7 +455,8 @@ const sceneIllustrations = {
       "date": "1790–1792",
       "location": "Museo Gypsotheca Antonio Canova, Possagno",
       "catalogue": "https://artsandculture.google.com/asset/the-apology-of-socrates-in-front-of-the-judges-antonio-canova/gAFNAhrDDYNW_g?hl=en"
-    }
+    },
+    "originalImage": "assets/slot-illustrations/verdict.jpg"
   },
   "escape": {
     "image": "assets/slot-illustrations/escape.jpg",
@@ -560,11 +578,27 @@ function artworkCreditDetails(data) {
   return [detail, record];
 }
 
+function renderOriginalArtwork(artwork) {
+  const details = $("scene-original-artwork");
+  const image = $("scene-original-image");
+  const link = $("scene-original-link");
+  const path = artwork?.originalImage;
+  details.hidden = !path;
+  if (!path) { details.open = false; return; }
+  if (image.getAttribute('src') !== path) {
+    details.open = false;
+    image.src = path;
+    link.href = path;
+  }
+  image.alt = 'Original artwork: ' + artwork.alt;
+}
+
 function renderIllustration(id) {
   const entry = sceneIllustrations[id];
   const figure = $("scene-illustration");
   const image = $("scene-image");
   const credit = $("scene-image-credit");
+  renderOriginalArtwork(entry);
   if (!entry) { figure.hidden=true; return; }
   if (image.getAttribute("src") !== entry.image) image.src=entry.image;
   image.alt=entry.alt;
@@ -574,7 +608,7 @@ function renderIllustration(id) {
     link.target="_blank";
     link.rel="noopener";
     link.textContent=entry.credit;
-    credit.replaceChildren(link," · "+entry.rights, ...artworkCreditDetails(entry.provenance));
+    credit.replaceChildren(...(entry.originalImage ? ["AI colorized interpretation of ", link, " · Original: "+entry.rights] : [link," · "+entry.rights]), ...artworkCreditDetails(entry.provenance), ...(entry.colorizationNote ? [" · "+entry.colorizationNote] : []));
   } else {
     credit.textContent=entry.credit;
   }

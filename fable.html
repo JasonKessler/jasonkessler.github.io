@@ -186,6 +186,13 @@ a { color: #354f3e; text-underline-offset: .18em; }
 .scene-copy .fable-editions { margin-top:0; }
 @media (max-width:850px) { .scene-layout { grid-template-columns:minmax(0,1fr); grid-template-areas:"artwork" "copy"; gap:.75rem; } }
 .artwork-provenance { display:block; margin-top:.25rem; line-height:1.45; }
+
+.original-artwork { width:100%; max-width:60ch; margin:.4rem 0 0; text-align:center; font:.78rem/1.4 system-ui,sans-serif; color:var(--muted); }
+.original-artwork[hidden] { display:none; }
+.original-artwork summary { cursor:pointer; padding:.4rem .5rem; border:1px solid var(--rule,var(--line,#d9cdb9)); border-radius:.3rem; color:var(--accent,#7a4e22); font-weight:650; }
+.original-artwork[open] summary { margin-bottom:.45rem; }
+.original-artwork a { display:grid; gap:.3rem; justify-items:center; text-underline-offset:.15em; }
+.original-artwork img { max-width:100%; }
 </style>
 <link rel="stylesheet" href="assets/slot-search.css?v=2">
 <script src="assets/slot-search.js?v=2"></script>
@@ -520,7 +527,7 @@ const sceneIllustrations = {
     }
   },
   "father-and-his-sons": {
-    "image": "assets/slot-illustrations/father-and-his-sons.jpg",
+    "image": "assets/colorized-illustrations/father-and-his-sons.jpg",
     "credit": "Æsop’s Fables, Carpenter and Son edition (1814)",
     "source": "https://www.gutenberg.org/files/39187/39187-h/39187-h.htm#Page_151",
     "rights": "Public domain (U.S.)",
@@ -529,7 +536,8 @@ const sceneIllustrations = {
       "artist": "Unidentified wood engraver",
       "date": "1814",
       "publication": "London, Chiswick Press (C. Whittingham) for Carpenter and Son"
-    }
+    },
+    "originalImage": "assets/slot-illustrations/father-and-his-sons.jpg"
   },
   "two-frogs": {
     "image": "assets/slot-illustrations/two-frogs.jpg",
@@ -544,7 +552,7 @@ const sceneIllustrations = {
     }
   },
   "belly-and-members": {
-    "image": "assets/slot-illustrations/belly-and-members.jpg",
+    "image": "assets/colorized-illustrations/belly-and-members.jpg",
     "credit": "Æsop’s Fables, Carpenter and Son edition (1814)",
     "source": "https://www.gutenberg.org/files/39187/39187-h/39187-h.htm#Page_133",
     "rights": "Public domain (U.S.)",
@@ -553,7 +561,9 @@ const sceneIllustrations = {
       "artist": "Unidentified wood engraver",
       "date": "1814",
       "publication": "London, Chiswick Press (C. Whittingham) for Carpenter and Son"
-    }
+    },
+    "originalImage": "assets/slot-illustrations/belly-and-members.jpg",
+    "colorizationNote": "Drapery adapted in the colorized illustration."
   },
   "frogs-asking-for-a-king": {
     "image": "assets/slot-illustrations/frogs-asking-for-a-king.jpg",
@@ -569,7 +579,7 @@ const sceneIllustrations = {
     }
   },
   "horse-and-stag": {
-    "image": "assets/slot-illustrations/horse-and-stag.jpg",
+    "image": "assets/colorized-illustrations/horse-and-stag.jpg",
     "credit": "Æsop’s Fables, Carpenter and Son edition (1814)",
     "source": "https://www.gutenberg.org/files/39187/39187-h/39187-h.htm#Page_222",
     "rights": "Public domain (U.S.)",
@@ -578,7 +588,8 @@ const sceneIllustrations = {
       "artist": "Unidentified wood engraver",
       "date": "1814",
       "publication": "London, Chiswick Press (C. Whittingham) for Carpenter and Son"
-    }
+    },
+    "originalImage": "assets/slot-illustrations/horse-and-stag.jpg"
   },
   "fox-and-hedgehog": {
     "image": "assets/slot-illustrations/fox-and-hedgehog.jpg",
@@ -646,7 +657,7 @@ const sceneIllustrations = {
     }
   },
   "eagle-and-arrow": {
-    "image": "assets/slot-illustrations/eagle-and-arrow.jpg",
+    "image": "assets/colorized-illustrations/eagle-and-arrow.jpg",
     "credit": "Charles Livingston Bull, Æsop’s Fables (1915)",
     "source": "https://www.gutenberg.org/cache/epub/49010/pg49010-images.html#Page_53",
     "rights": "Public domain (U.S.)",
@@ -655,7 +666,8 @@ const sceneIllustrations = {
       "artist": "Charles Livingston Bull",
       "date": "1915",
       "publication": "Boston, Ginn and Company"
-    }
+    },
+    "originalImage": "assets/slot-illustrations/eagle-and-arrow.jpg"
   }
 };
 
@@ -679,11 +691,27 @@ function artworkCreditDetails(data) {
   return [detail, record];
 }
 
+function renderOriginalArtwork(artwork) {
+  const details = byId("scene-original-artwork");
+  const image = byId("scene-original-image");
+  const link = byId("scene-original-link");
+  const path = artwork?.originalImage;
+  details.hidden = !path;
+  if (!path) { details.open = false; return; }
+  if (image.getAttribute('src') !== path) {
+    details.open = false;
+    image.src = path;
+    link.href = path;
+  }
+  image.alt = 'Original artwork: ' + artwork.alt;
+}
+
 function renderIllustration(id) {
   const entry = sceneIllustrations[id];
   const figure = byId("scene-illustration");
   const image = byId("scene-image");
   const credit = byId("scene-image-credit");
+  renderOriginalArtwork(entry);
   if (!entry) { figure.hidden=true; return; }
   if (image.getAttribute("src") !== entry.image) image.src=entry.image;
   image.alt=entry.alt;
@@ -693,7 +721,7 @@ function renderIllustration(id) {
     link.target="_blank";
     link.rel="noopener";
     link.textContent=entry.credit;
-    credit.replaceChildren(link," · "+entry.rights, ...artworkCreditDetails(entry.provenance));
+    credit.replaceChildren(...(entry.originalImage ? ["AI colorized interpretation of ", link, " · Original: "+entry.rights] : [link," · "+entry.rights]), ...artworkCreditDetails(entry.provenance), ...(entry.colorizationNote ? [" · "+entry.colorizationNote] : []));
   } else {
     credit.textContent=entry.credit;
   }
@@ -2779,6 +2807,13 @@ initializeFableSearch();
           <figure class="scene-illustration" id="scene-illustration" hidden>
             <img id="scene-image" alt="" decoding="async">
             <figcaption id="scene-image-credit"></figcaption>
+        <details class="original-artwork" id="scene-original-artwork" hidden>
+          <summary>Show original artwork</summary>
+          <a id="scene-original-link" target="_blank" rel="noopener">
+            <img id="scene-original-image" alt="" decoding="async" loading="lazy">
+            <span>Open original at full size ↗</span>
+          </a>
+        </details>
           </figure>
           <div class="scene-copy">
             <div id="full-fable" class="fable-editions">
