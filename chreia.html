@@ -94,6 +94,8 @@
     @media(max-width:560px) { .chreia-body.has-illustration { grid-template-columns:minmax(0,1fr); gap:12px; } .chreia-illustration img { max-height:210px; } }
   .artwork-provenance { display:block; margin-top:.25rem; line-height:1.45; }
 </style>
+<link rel="stylesheet" href="assets/slot-search.css">
+<script src="assets/slot-search.js"></script>
 </head>
 <body>
   <main>
@@ -101,6 +103,16 @@
     <nav class="content-filter" aria-label="Content type"><span class="filter-label">Display</span><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="chreia" aria-pressed="false">Chreiai</button><button type="button" data-filter="maxim" aria-pressed="false">Maxims</button><button type="button" data-filter="reception" aria-pressed="false">Later reception</button><span class="spin-divider" aria-hidden="true"></span><button type="button" id="another" class="spin-all">Spin all</button></nav>
     <details class="source-picker"><summary>Sources · <span id="source-selection-status" role="status">All selected</span></summary><fieldset id="source-picker-fields"><legend>Choose source authors, not the figures quoted. Combine any number.</legend><div class="source-picker-actions"><button type="button" id="sources-all">Select all</button><button type="button" id="sources-none">Clear all</button></div><div id="source-options" class="source-options"></div></fieldset></details>
     <details class="source-picker"><summary>Later reception periods · <span id="period-selection-status" role="status">All periods</span></summary><fieldset id="period-picker-fields"><legend>Choose any number. Selecting specific periods limits the reel and later passages to those periods. Dates refer to the commentary, not its modern edition. Counts are entries and may overlap.</legend><div class="source-picker-actions"><button type="button" id="periods-all">All periods</button><button type="button" id="periods-none">Clear all</button></div><div id="period-options" class="source-options"></div></fieldset></details>
+    <section class="slot-search" id="slot-search" role="search" aria-label="Search the slot machine">
+  <label for="content-search">Search</label>
+  <input id="content-search" type="search" placeholder="Try Socrates, courage, or Machiavelli" aria-describedby="search-hint" aria-controls="search-results" autocomplete="off" spellcheck="false">
+  <p class="slot-search-hint" id="search-hint">Search all chreiai, maxims, later passages and exercises. Selecting an entry adjusts conflicting reel filters.</p>
+  <p class="slot-search-status" role="status" aria-live="polite"></p>
+  <div id="search-results" class="slot-search-results" hidden>
+    <ul aria-label="Search results"></ul>
+    <button type="button" class="slot-search-more" hidden>Show more results</button>
+  </div>
+</section>
     <section class="timer" aria-label="Exercise timer"><div><p class="timer-label">Speaking time</p><time id="timer-display" datetime="PT2M">2:00</time></div><div class="timer-actions"><button type="button" id="timer-toggle">Start</button><button type="button" id="timer-reset">Reset</button></div></section>
     <section class="slot-window exercise" aria-labelledby="step-name">
       <div class="exercise-heading"><h2 id="step-name">Praise the speaker</h2><p id="greek-term" class="greek-term">ἐγκώμιον · enkomion</p></div><p id="instruction">Briefly praise the speaker or doer, then develop one quality that lends authority to the chreia.</p><div id="task-example" class="task-example" aria-label="Classical worked example"><div class="example-pane"><span class="example-label">Example chreia</span>Isocrates said: “The root of education is bitter, but its fruit is sweet.”</div><span class="example-arrow" aria-hidden="true">→</span><div class="example-pane"><span class="example-label">Praise the speaker</span>“Isocrates was wise,” followed by a short development of his wisdom.</div></div><a class="example-source" href="https://www.sbl-site.org/wp-content/uploads/2024/11/KennedyProgymnasmata.pdf" target="_blank" rel="noopener noreferrer">Classical worked example from Hermogenes / Kennedy ↗</a><div class="reel-actions"><button type="button" id="spin-task">Spin exercise</button></div>
@@ -856,6 +868,7 @@
       {name:"Exhortation", greek:"προτροπή · protrepe", instruction:"Conclude by urging the listener to be persuaded by the saying or to act on its lesson.", model:"“Therefore, we should be persuaded by Isocrates and accept the hard work by which education bears sweet fruit.”"}
     ];
     let currentFilter = 'all', lastChreia = -1, lastStep = -1, spinning = false, secondsLeft = 120, timerId = null, speakerCycle = [], lastSpeaker = '', currentEntry = null, currentStep = null;
+    let entrySearch = null;
     // Pronunciations use readable, reconstructed Classical Greek-style spellings, not modern or Anglicized Greek. A guide appears once per displayed entry.
     const greekPronunciations = {
       "Agasicles":"uh-GASS-ih-kleez", "Agesilaus":"uh-JESS-ih-LAY-us", "Agis":"AY-jiss", "Anacharsis":"an-uh-KAR-sis", "Andromachus":"an-DROM-uh-kus", "Anaxagoras":"an-aks-AG-uh-rus", "Antisthenes":"an-TISS-thuh-neez", "Aratus":"uh-RAY-tus", "Aristagoras":"ar-is-tuh-GOR-us", "Aristides":"air-IS-tih-deez", "Aristippus":"ar-ih-STIP-us", "Aristotle":"AIR-ih-stot-ul", "Archilochus":"ar-KIL-uh-kus", "Bion":"BYE-on", "Cadmus":"KAD-mus", "Cleobis":"KLEE-oh-biss", "Cleomenes":"klee-OM-uh-neez", "Cimon":"KYE-mon", "Croesus":"KREE-sus", "Demosthenes":"dih-MOSS-thuh-neez", "Diogenes":"dye-OJ-uh-neez", "Dionysius":"dye-uh-NISS-ee-us", "Dionysus":"dye-uh-NYE-sus", "Epictetus":"ep-ik-TEE-tus", "Epicurus":"ep-ih-KYOOR-us", "Euripides":"yur-IP-ih-deez", "Gorgo":"GOR-go", "Hecato":"HEK-uh-toe", "Hephaestus":"heh-FESS-tus", "Hesiod":"HEE-see-ud", "Isocrates":"eye-SOCK-ruh-teez", "Leonidas":"lee-ON-ih-das", "Leosthenes":"lee-OSS-thuh-neez", "Lycurgus":"lye-KUR-gus", "Maeandrius":"mee-AN-dree-us", "Melesias":"meh-LEE-see-us", "Nicias":"NYE-see-us", "Pausanias":"paw-SAY-nee-us", "Pericles":"PAIR-ih-kleez", "Phanias":"FAY-nee-us", "Philophanes":"fill-uh-FAY-neez", "Phocion":"FOH-see-on", "Pleistoanax":"ply-STOH-uh-naks", "Silenus":"sigh-LEE-nus", "Solon":"SOH-lon", "Sophocles":"SOF-uh-kleez", "Taurion":"TAW-ree-on", "Themistocles":"thuh-MISS-toh-kleez", "Theopompus":"thee-oh-POM-pus", "Thucydides":"thoo-SID-ih-deez", "Timocrates":"tie-MOCK-ruh-teez", "Xenocrates":"zee-NOCK-ruh-teez", "Æschylus":"ESS-kih-lus"
@@ -6542,7 +6555,7 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     }
     function renderChreia(c, hideSource = true, syncUrl = false) { const seen = new Set(); paintChreia(c, seen); renderChreiaIllustration(c); paintFigureContext(c); updateSource(c, hideSource, seen); updateLaterReception(c); currentEntry = c; if (syncUrl) syncSelectionUrl(); }
     function render(c, s, hideSource = true) { renderChreia(c, hideSource); renderTask(s); syncSelectionUrl(); }
-    function setSpinControlsDisabled(disabled) { ['#another', '#spin-chreia'].forEach(selector => { document.querySelector(selector).disabled = disabled || !activeItems().length; }); document.querySelector('#spin-task').disabled = disabled; document.querySelector('#source-picker-fields').disabled = disabled; document.querySelector('#period-picker-fields').disabled = disabled; document.querySelectorAll('[data-filter]').forEach(button => button.disabled = disabled); }
+    function setSpinControlsDisabled(disabled) { ['#another', '#spin-chreia'].forEach(selector => { document.querySelector(selector).disabled = disabled || !activeItems().length; }); document.querySelector('#spin-task').disabled = disabled; document.querySelector('#source-picker-fields').disabled = disabled; document.querySelector('#period-picker-fields').disabled = disabled; document.querySelectorAll('[data-filter]').forEach(button => button.disabled = disabled); entrySearch?.setDisabled(disabled); }
     function spinReel(slots, preview, settle, duration, done) { slots.forEach(el => el.classList.add('spinning')); preview(); const fastSpin = setInterval(preview, 95); setTimeout(() => { clearInterval(fastSpin); preview(); setTimeout(preview, 55); setTimeout(preview, 130); setTimeout(() => { settle(); slots.forEach(el => el.classList.remove('spinning')); done(); }, 250); }, duration - 250); }
     function spinTask(done, duration = 2250) { const slots = [document.querySelector('#step-name'), document.querySelector('#greek-term'), document.querySelector('#instruction'), document.querySelector('#task-example')]; spinReel(slots, () => paintTask(steps[Math.floor(Math.random() * steps.length)]), () => { lastStep = randomIndex(steps.length, lastStep); renderTask(steps[lastStep], true); }, duration, done); }
     function spinChreia(done, duration = 2250) { document.querySelector('#chreia-illustration').style.visibility = 'hidden'; const slots = [document.querySelector('#speaker'), document.querySelector('#chreia')], items = activeItems(); spinReel(slots, () => paintChreia(items[Math.floor(Math.random() * items.length)]), () => { const entry = nextReelItem(items); lastChreia = items.indexOf(entry); renderChreia(entry, true, true); }, duration, done); }
@@ -6551,6 +6564,80 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     function spinChreiaAgain() { if (spinning || !activeItems().length) return; resetTimer(false); spinning = true; setSpinControlsDisabled(true); spinChreia(finishSpin); }
     function newExercise() { if (spinning || !activeItems().length) return; resetTimer(false); spinning = true; setSpinControlsDisabled(true); spinTask(() => {}, 1750); spinChreia(finishSpin, 2250); }
     function initialExercise() { const items = activeItems(), requested = requestedSelection(), step = requested.step || steps[randomIndex(steps.length, lastStep)]; lastStep = steps.indexOf(step); if (!items.length) { renderTask(step); applyContentFilters(); return; } const entry = requested.entry || nextReelItem(items); lastChreia = items.indexOf(entry); if (requested.entry) lastSpeaker = entry.speaker; render(entry, step); }
+    function initializeEntrySearch() {
+      const {field, mount} = window.SlotSearch;
+      const entries = allItems.map(entry => {
+        const id = entryQueryId(entry);
+        const primary = canonicalFigureName(entry.speaker);
+        const artwork = chreiaSceneImages[id] || chreiaFigureImages[primary];
+        return {
+          title: entry.speaker,
+          kind: entry.type === 'maxim' ? 'Maxim' : 'Chreia',
+          value: entry,
+          summary: entry.text,
+          fields: [
+            field('Entry', entry.text, 6),
+            field('Context', entryContext(entry), 3, {section:'source'}),
+            field('Primary source', [entry.source, entry.passage, earlierChreiaSources[id], entry.originalPassage || sourceOriginalPassages[id], entry.parallelSources], 3, {section:'source'}),
+            field('People and places', [primary, figureProfiles[primary], ...namedFigures(entry).map(name => [name, figureProfiles[name]])], 2),
+            ...laterReceptionsFor(entry).map(reception => field(
+              'Later reception · ' + reception.author, reception, 4,
+              {section:'reception', period:receptionPeriod(reception)}
+            )),
+            field('Artwork', [artwork?.credit, artwork?.alt, artwork?.provenance], 1)
+          ]
+        };
+      });
+      const tasks = steps.map(step => ({
+        title: step.name, kind: 'Exercise', value: step,
+        summary: step.instruction,
+        fields: [field('Instructions', [step.greek, step.instruction], 5), field('Classical example', step.model, 2)]
+      }));
+      entrySearch = mount(document.querySelector('#slot-search'), [...entries, ...tasks], (result, match) => {
+        if (spinning) return false;
+        resetTimer(false);
+        if (result.kind === 'Exercise') {
+          lastStep = steps.indexOf(result.value);
+          renderTask(result.value, true);
+          return true;
+        }
+
+        const entry = result.value;
+        // A direct search selection must remain eligible for the reel and its shareable URL.
+        if ((currentFilter === 'chreia' && entry.type === 'maxim') ||
+            (currentFilter === 'maxim' && entry.type !== 'maxim') ||
+            (currentFilter === 'reception' && !laterReceptionsFor(entry).length)) {
+          currentFilter = 'all';
+          document.querySelectorAll('[data-filter]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === 'all')));
+        }
+        selectedSources.add(sourceAuthor(entry));
+        document.querySelectorAll('[data-source-index]').forEach(input => {
+          input.checked = selectedSources.has(sourceAuthors[Number(input.dataset.sourceIndex)]);
+        });
+        if ((!allReceptionPeriodsSelected() && !visibleReceptionsFor(entry).length) ||
+            (match?.section === 'reception' && !selectedReceptionPeriods.has(match.period))) {
+          selectedReceptionPeriods = new Set(receptionPeriods.map(period => period.id));
+          document.querySelectorAll('[data-period-id]').forEach(input => { input.checked = true; });
+        }
+        lastChreia = activeItems().indexOf(entry);
+        lastSpeaker = entry.speaker;
+        speakerCycle = [];
+        renderChreia(entry, true, true);
+        if (match?.section === 'source') {
+          document.querySelector('#source').hidden = false;
+          document.querySelector('#show-source').setAttribute('aria-expanded', 'true');
+        } else if (match?.section === 'reception' && visibleReceptionsFor(entry).length) {
+          document.querySelector('#later-reception').hidden = false;
+          const toggle = document.querySelector('#show-reception');
+          toggle.textContent = receptionButtonLabel(entry, 'Hide');
+          toggle.setAttribute('aria-expanded', 'true');
+        }
+        document.querySelector('#show-source').disabled = false;
+        updateSourceSelectionStatus();
+        setSpinControlsDisabled(false);
+        return true;
+      });
+    }
     document.querySelector('#another').addEventListener('click', newExercise);
     document.querySelector('#spin-task').addEventListener('click', spinTaskAgain);
     document.querySelector('#spin-chreia').addEventListener('click', spinChreiaAgain);
@@ -6559,7 +6646,7 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     document.querySelector('#timer-reset').addEventListener('click', () => resetTimer(false));
     document.querySelector('#show-source').addEventListener('click', event => { const source = document.querySelector('#source'); source.hidden = !source.hidden; event.currentTarget.setAttribute('aria-expanded', String(!source.hidden)); });
     document.querySelector('#show-reception').addEventListener('click', event => { const panel = document.querySelector('#later-reception'); panel.hidden = !panel.hidden; event.currentTarget.textContent = receptionButtonLabel(currentEntry, panel.hidden ? 'Show' : 'Hide'); event.currentTarget.setAttribute('aria-expanded', String(!panel.hidden)); });
-    initializeSourcePicker(); initializeReceptionPeriodPicker(); initialExercise(); resetTimer(false);
+    initializeSourcePicker(); initializeReceptionPeriodPicker(); initialExercise(); resetTimer(false); initializeEntrySearch();
   </script>
 </body>
 </html>

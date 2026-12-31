@@ -187,6 +187,8 @@ a { color: #354f3e; text-underline-offset: .18em; }
 @media (max-width:850px) { .scene-layout { grid-template-columns:minmax(0,1fr); grid-template-areas:"artwork" "copy"; gap:.75rem; } }
 .artwork-provenance { display:block; margin-top:.25rem; line-height:1.45; }
 </style>
+<link rel="stylesheet" href="assets/slot-search.css">
+<script src="assets/slot-search.js"></script>
   <script type="module">
 const handbooks = "https://www.sbl-site.org/wp-content/uploads/2024/11/KennedyProgymnasmata.pdf";
 
@@ -2639,6 +2641,55 @@ async function copyDrawLink() {
   }
 }
 
+function initializeFableSearch() {
+  const {field, mount} = window.SlotSearch;
+  const entries = fables.map(item => {
+    const edition = fableTexts[item.sourceAnchor];
+    const artwork = sceneIllustrations[item.id];
+    return {
+      title: item.name, kind: "Fable", value: item, summary: item.moral,
+      fields: [
+        field("Title variant", edition.englishTitle, 8),
+        field("Moral", item.moral, 6),
+        field("Fable text", edition.english, 5),
+        field("Greek text", edition.greek, 5),
+        field("Primary source", item.originalSource, 2),
+        ...(historicalExamples[item.id] || []).map(passage => field(
+          "Historical example · " + passage.author, passage, 4, {section:"history"}
+        )),
+        ...Object.entries(item.examples).map(([key, solution]) => field("Example solution", solution, 1, {section:"example", exerciseKey:key})),
+        field("Artwork", [artwork?.credit, artwork?.alt, artwork?.provenance], 1)
+      ]
+    };
+  });
+  const tasks = Object.entries(exercises).map(([key, exercise]) => ({
+    title: exercise.name, kind: "Exercise", value: key,
+    summary: exercise.steps.join(" "),
+    fields: [
+      field("Instructions", [exercise.steps, exercise.sourceNote, exercise.source], 5),
+      field("Original source examples", exercise.sourceExamples, 2, {section:"sources"})
+    ]
+  }));
+  mount(byId("slot-search"), [...entries, ...tasks], (result, match) => {
+    if (result.kind === "Fable") {
+      fable = result.value;
+      historicalSection.open = match?.section === "history";
+      if (match?.section === "example") {
+        exerciseKey = match.exerciseKey;
+        exerciseSourceDetails.open = false;
+      }
+      workedExample.open = match?.section === "example";
+    } else {
+      exerciseKey = result.value;
+      workedExample.open = false;
+      exerciseSourceDetails.open = match?.section === "sources";
+    }
+    clearShareLink();
+    render(true);
+    rememberDraw("pushState");
+  });
+}
+
 byId("spin-all").addEventListener("click", () => spin(["fable", "exercise"]));
 byId("spin-fable").addEventListener("click", () => spin(["fable"]));
 byId("spin-exercise").addEventListener("click", () => spin(["exercise"]));
@@ -2652,6 +2703,7 @@ for (const section of [workedExample, historicalSection, exerciseSourceDetails])
 window.addEventListener("popstate", () => restoreDraw(true));
 byId("fable-count").textContent = fables.length;
 restoreDraw();
+initializeFableSearch();
 </script>
 </head>
 <body>
@@ -2673,6 +2725,16 @@ restoreDraw();
           <button class="spin-all" type="button" id="spin-all">Spin all</button>
         </div>
       </div>
+      <section class="slot-search" id="slot-search" role="search" aria-label="Search the slot machine">
+  <label for="content-search">Search</label>
+  <input id="content-search" type="search" placeholder="Try fox, flattery, or Martin Luther" aria-describedby="search-hint" aria-controls="search-results" autocomplete="off" spellcheck="false">
+  <p class="slot-search-hint" id="search-hint">Search fable titles, morals, full texts, historical examples and exercises.</p>
+  <p class="slot-search-status" role="status" aria-live="polite"></p>
+  <div id="search-results" class="slot-search-results" hidden>
+    <ul aria-label="Search results"></ul>
+    <button type="button" class="slot-search-more" hidden>Show more results</button>
+  </div>
+</section>
       <div class="reels">
         <div class="reel">
           <div class="reel-top">

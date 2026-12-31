@@ -219,6 +219,8 @@ a { color: #354f3e; text-underline-offset: .18em; }
 @media (max-width:720px) { .scene-layout { grid-template-columns:minmax(0,1fr); grid-template-areas:"artwork" "copy"; gap:.75rem; } }
 .artwork-provenance { display:block; margin-top:.25rem; line-height:1.45; }
 </style>
+<link rel="stylesheet" href="assets/slot-search.css">
+<script src="assets/slot-search.js"></script>
 </head>
 <body>
 <main class="page">
@@ -231,6 +233,16 @@ a { color: #354f3e; text-underline-offset: .18em; }
 <div class="machine-top"><div class="machine-heading"><span class="asterisk" aria-hidden="true">✦</span><p class="eyebrow">Your draw</p></div>
 <div class="machine-actions"><button type="button" id="copy-link">Copy link</button><button type="button" class="spin-all" id="spin-all">Spin all</button></div></div>
 <div class="speaker-filter"><label for="speaker-sex">Speaker sex</label><select id="speaker-sex"><option value="any">Either</option><option value="male">Male</option><option value="female">Female</option></select></div>
+<section class="slot-search" id="slot-search" role="search" aria-label="Search the slot machine">
+  <label for="content-search">Search</label>
+  <input id="content-search" type="search" placeholder="Try Niobe, grief, or the Rubicon" aria-describedby="search-hint" aria-controls="search-results" autocomplete="off" spellcheck="false">
+  <p class="slot-search-hint" id="search-hint">Search every speaker, occasion, person, place and exercise. Choosing a speaker outside the sex filter switches it to Either.</p>
+  <p class="slot-search-status" role="status" aria-live="polite"></p>
+  <div id="search-results" class="slot-search-results" hidden>
+    <ul aria-label="Search results"></ul>
+    <button type="button" class="slot-search-more" hidden>Show more results</button>
+  </div>
+</section>
 <div class="reels">
 <div class="reel"><div class="reel-top"><p class="eyebrow">Speaker</p><button id="spin-speaker" type="button">Spin speaker</button></div><div class="window"><h2 id="speaker-title"></h2></div></div>
 <div class="reel"><div class="reel-top"><p class="eyebrow">Occasion</p><button id="spin-occasion" type="button">Spin occasion</button></div><div class="window"><h2 id="occasion-title"></h2></div></div>
@@ -909,6 +921,58 @@ function spin(kind) {
   $("link-feedback").textContent="";
   render(); writeUrl(true);
 }
+function initializeOccasionSearch() {
+  const {field, mount} = window.SlotSearch;
+  const occasions = speakers.flatMap(speaker => speaker.occasions.map(occasion => {
+    const artwork = sceneIllustrations[occasion.id];
+    return {
+      title: speaker.name + " — " + occasion.title,
+      kind: "Speaking situation",
+      value: {speaker, occasion},
+      summary: occasion.context,
+      fields: [
+        field("Speaker", speaker.name, 7),
+        field("Occasion", [occasion.title, occasion.context], 6),
+        field("More context", moreContexts[occasion.id], 3, {section:"context"}),
+        field("Audience", occasion.audience, 4),
+        field("Source", occasion.source, 3),
+        field("People and places", (occasionProfiles[occasion.id] || []).map(id => profiles[id]), 3),
+        field("Speaker sex", speaker.sex, 1),
+        ...Object.entries(occasion.solutions).map(([mode, solution]) => field("Example solution", solution, 1, {section:"example", mode})),
+        field("Artwork", [artwork?.credit, artwork?.alt, artwork?.provenance], 1)
+      ]
+    };
+  }));
+  const tasks = Object.entries(exercises).map(([mode, exercise]) => ({
+    title: exercise.label, kind: "Exercise", value: mode,
+    summary: exercise.description,
+    fields: [
+      field("Instructions", [exercise.greek, exercise.description, exercise.steps], 5),
+      field("Original source examples", exercise.models, 2, {section:"sources"})
+    ]
+  }));
+  mount($("slot-search"), [...occasions, ...tasks], (result, match) => {
+    if (result.kind === "Exercise") {
+      state.mode = result.value;
+      state.sources = match?.section === "sources";
+      state.example = false;
+    } else {
+      const {speaker, occasion} = result.value;
+      state.speaker = speaker;
+      state.occasion = occasion;
+      if (state.sex !== "any" && speaker.sex !== state.sex) state.sex = "any";
+      state.context = match?.section === "context";
+      state.example = match?.section === "example";
+      if (state.example) {
+        state.mode = match.mode;
+        state.sources = false;
+      }
+    }
+    $("link-feedback").textContent = "";
+    render();
+    writeUrl(true);
+  });
+}
 speakerSex.addEventListener("change",()=>{
   state.sex=speakerSex.value;
   if(!eligibleSpeakers(state.sex).includes(state.speaker)) {
@@ -938,6 +1002,7 @@ window.addEventListener("popstate",()=>{state=fromUrl();render();writeUrl();});
 const occasionCount=speakers.reduce((total,speaker)=>total+speaker.occasions.length,0);
 $("counts").textContent=speakers.length+" speakers · "+occasionCount+" occasions · "+modes.length+" traditional kinds · "+occasionCount*modes.length+" possible draws";
 state=fromUrl();render();writeUrl();
+initializeOccasionSearch();
 </script>
 </body>
 </html>
