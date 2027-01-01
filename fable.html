@@ -187,16 +187,11 @@ a { color: #354f3e; text-underline-offset: .18em; }
 @media (max-width:850px) { .scene-layout { grid-template-columns:minmax(0,1fr); grid-template-areas:"artwork" "copy"; gap:.75rem; } }
 .artwork-provenance { display:block; margin-top:.25rem; line-height:1.45; }
 
-.original-artwork { width:100%; max-width:60ch; margin:.4rem 0 0; text-align:center; font:.78rem/1.4 system-ui,sans-serif; color:var(--muted); }
-.original-artwork[hidden] { display:none; }
-.original-artwork summary { cursor:pointer; padding:.4rem .5rem; border:1px solid var(--rule,var(--line,#d9cdb9)); border-radius:.3rem; color:var(--accent,#7a4e22); font-weight:650; }
-.original-artwork[open] summary { margin-bottom:.45rem; }
-.original-artwork a { display:grid; gap:.3rem; justify-items:center; text-underline-offset:.15em; }
-.original-artwork img { max-width:100%; }
-.illustration-passage blockquote { margin:.55rem .3rem; text-align:left; font-family: Georgia,serif; font-size:.9rem; line-height:1.5; }
 </style>
 <link rel="stylesheet" href="assets/slot-search.css?v=2">
 <script src="assets/slot-search.js?v=2"></script>
+<link rel="stylesheet" href="assets/artwork-viewer.css?v=1">
+<script src="assets/artwork-viewer.js?v=1" defer></script>
   <script type="module">
 const handbooks = "https://www.sbl-site.org/wp-content/uploads/2024/11/KennedyProgymnasmata.pdf";
 
@@ -715,29 +710,28 @@ function artworkCreditDetails(data) {
   record.textContent = 'Catalogue record ↗';
   return [detail, record];
 }
-
 function renderOriginalArtwork(artwork) {
+  const details = byId("scene-artwork-details");
+  const mainImage = byId("scene-image");
+  if (!artwork || mainImage.getAttribute("src") !== artwork.image) details.open = false;
+  const original = byId("scene-original-artwork");
+  const image = byId("scene-original-image");
+  const link = byId("scene-original-link");
+  const path = artwork?.originalImage;
+  original.hidden = !path;
+  if (path) {
+    if (image.getAttribute("src") !== path) image.src = path;
+    link.href = path;
+    image.alt = "Original artwork: " + (artwork.originalAlt || artwork.alt);
+  }
   const passageDetails = byId("scene-illustration-passage");
   const passageQuote = byId("scene-illustration-quote");
   const passageSource = byId("scene-illustration-source");
   const passage = artwork?.illustrationPassage;
   passageDetails.hidden = !passage;
-  if (!passage || passageQuote.textContent !== passage.text) passageDetails.open = false;
-  passageQuote.textContent = passage?.text || '';
-  passageSource.textContent = passage?.label || '';
+  passageQuote.textContent = passage?.text || "";
+  passageSource.textContent = passage?.label || "";
   if (passage) passageSource.href = passage.url;
-  const details = byId("scene-original-artwork");
-  const image = byId("scene-original-image");
-  const link = byId("scene-original-link");
-  const path = artwork?.originalImage;
-  details.hidden = !path;
-  if (!path) { details.open = false; return; }
-  if (image.getAttribute('src') !== path) {
-    details.open = false;
-    image.src = path;
-    link.href = path;
-  }
-  image.alt = 'Original artwork: ' + (artwork.originalAlt || artwork.alt);
 }
 
 function renderIllustration(id) {
@@ -2839,20 +2833,30 @@ initializeFableSearch();
         <h2 id="story-heading" class="eyebrow"><span aria-hidden="true">✦</span> The fable</h2>
         <div class="scene-layout">
           <figure class="scene-illustration" id="scene-illustration" hidden>
-            <img id="scene-image" alt="" decoding="async">
-            <figcaption id="scene-image-credit"></figcaption>
-        <details class="original-artwork" id="scene-original-artwork" hidden>
-          <summary>Show original artwork</summary>
-          <a id="scene-original-link" target="_blank" rel="noopener">
-            <img id="scene-original-image" alt="" decoding="async" loading="lazy">
-            <span>Open original at full size ↗</span>
-          </a>
-        </details>
-        <details class="original-artwork illustration-passage" id="scene-illustration-passage" hidden>
-          <summary>Read illustration source passage</summary>
-          <blockquote id="scene-illustration-quote"></blockquote>
-          <a id="scene-illustration-source" target="_blank" rel="noopener"></a>
-        </details>
+            <button type="button" class="artwork-open" data-artwork-zoom aria-haspopup="dialog" title="View full-size image">
+          <img id="scene-image" alt="" decoding="async">
+          <span class="artwork-open-label">View full-size image</span>
+        </button>
+        <figcaption>
+          <details class="artwork-details" id="scene-artwork-details">
+            <summary>Artwork details</summary>
+            <div class="artwork-details-body">
+              <div id="scene-image-credit"></div>
+              <div class="artwork-original" id="scene-original-artwork" hidden>
+                <p class="artwork-detail-label">Original artwork</p>
+                <a id="scene-original-link" data-artwork-zoom aria-haspopup="dialog" target="_blank" rel="noopener">
+                  <img id="scene-original-image" alt="" decoding="async" loading="lazy">
+                  <span>View full-size original</span>
+                </a>
+              </div>
+              <div class="illustration-passage" id="scene-illustration-passage" hidden>
+                <p class="artwork-detail-label">Illustration source passage</p>
+                <blockquote id="scene-illustration-quote"></blockquote>
+                <a id="scene-illustration-source" target="_blank" rel="noopener"></a>
+              </div>
+            </div>
+          </details>
+        </figcaption>
           </figure>
           <div class="scene-copy">
             <div id="full-fable" class="fable-editions">

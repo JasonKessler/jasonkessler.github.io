@@ -94,16 +94,11 @@
     @media(max-width:560px) { .chreia-body.has-illustration { grid-template-columns:minmax(0,1fr); gap:12px; } .chreia-illustration img { max-height:210px; } }
   .artwork-provenance { display:block; margin-top:.25rem; line-height:1.45; }
 
-.original-artwork { width:100%; max-width:60ch; margin:.4rem 0 0; text-align:center; font:.78rem/1.4 system-ui,sans-serif; color:var(--muted); }
-.original-artwork[hidden] { display:none; }
-.original-artwork summary { cursor:pointer; padding:.4rem .5rem; border:1px solid var(--rule,var(--line,#d9cdb9)); border-radius:.3rem; color:var(--accent,#7a4e22); font-weight:650; }
-.original-artwork[open] summary { margin-bottom:.45rem; }
-.original-artwork a { display:grid; gap:.3rem; justify-items:center; text-underline-offset:.15em; }
-.original-artwork img { max-width:100%; }
-.illustration-passage blockquote { margin:.55rem .3rem; text-align:left; font-family: Georgia,serif; font-size:.9rem; line-height:1.5; }
 </style>
 <link rel="stylesheet" href="assets/slot-search.css?v=2">
 <script src="assets/slot-search.js?v=2"></script>
+<link rel="stylesheet" href="assets/artwork-viewer.css?v=1">
+<script src="assets/artwork-viewer.js?v=1" defer></script>
 </head>
 <body>
   <main>
@@ -131,20 +126,30 @@
     <section class="slot-window chreia-slot" data-reel-label="CHREIA REEL" aria-labelledby="speaker"><div id="chreia-body" class="chreia-body">
       <div class="chreia-copy"><p id="speaker">Diogenes of Sinope</p><blockquote id="chreia">When he saw a child drinking from its hands, Diogenes threw away his cup, saying that the child had surpassed him in simplicity.</blockquote></div>
       <figure id="chreia-illustration" class="chreia-illustration" hidden>
-        <img id="chreia-image" alt="" decoding="async">
-        <figcaption id="chreia-image-credit"></figcaption>
-        <details class="original-artwork" id="chreia-original-artwork" hidden>
-          <summary>Show original artwork</summary>
-          <a id="chreia-original-link" target="_blank" rel="noopener">
-            <img id="chreia-original-image" alt="" decoding="async" loading="lazy">
-            <span>Open original at full size ↗</span>
-          </a>
-        </details>
-        <details class="original-artwork illustration-passage" id="chreia-illustration-passage" hidden>
-          <summary>Read illustration source passage</summary>
-          <blockquote id="chreia-illustration-quote"></blockquote>
-          <a id="chreia-illustration-source" target="_blank" rel="noopener"></a>
-        </details>
+        <button type="button" class="artwork-open" data-artwork-zoom aria-haspopup="dialog" title="View full-size image">
+          <img id="chreia-image" alt="" decoding="async">
+          <span class="artwork-open-label">View full-size image</span>
+        </button>
+        <figcaption>
+          <details class="artwork-details" id="chreia-artwork-details">
+            <summary>Artwork details</summary>
+            <div class="artwork-details-body">
+              <div id="chreia-image-credit"></div>
+              <div class="artwork-original" id="chreia-original-artwork" hidden>
+                <p class="artwork-detail-label">Original artwork</p>
+                <a id="chreia-original-link" data-artwork-zoom aria-haspopup="dialog" target="_blank" rel="noopener">
+                  <img id="chreia-original-image" alt="" decoding="async" loading="lazy">
+                  <span>View full-size original</span>
+                </a>
+              </div>
+              <div class="illustration-passage" id="chreia-illustration-passage" hidden>
+                <p class="artwork-detail-label">Illustration source passage</p>
+                <blockquote id="chreia-illustration-quote"></blockquote>
+                <a id="chreia-illustration-source" target="_blank" rel="noopener"></a>
+              </div>
+            </div>
+          </details>
+        </figcaption>
       </figure>
     </div><div class="reel-actions"><button type="button" id="spin-chreia">Spin chreia</button></div></section>
     <section id="figure-context" class="figure-context" aria-label="About the figures or authors"><div><h2>About the figure</h2><p></p></div></section>
@@ -3393,6 +3398,183 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
       "maxim-tacitus-1qdzyer":{"code":"la","text":"pro consule Africam moderate, iam senior citeriorem Hispaniam pari iustitia continuit, maior privato visus dum privatus fuit, et omnium consensu capax imperii nisi imperasset.","focus":"capax imperii nisi imperasset"},
       "maxim-medea-qg6ha9":{"code":"la","text":"video meliora proboque, deteriora sequor.","focus":"video meliora proboque, deteriora sequor"},
     };
+    const catoReceptionEntries = [
+  {
+    "type": "maxim",
+    "speaker": "Cato the Elder",
+    "text": "Private thieves spend their lives in shackles and fetters; public thieves in gold and purple.",
+    "source": "Aulus Gellius, Attic Nights 11.18.18, quoting Cato’s lost speech On the Distribution of Spoils to the Soldiers. English rendering for this page.",
+    "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Gellius/11%2A.html#18",
+    "passage": "Marcus Cato, in the speech he wrote on distributing spoils to the soldiers, complains in forceful and remarkable words about the impunity and licence of embezzlement. Since his words pleased us exceedingly, we have written them down: “Private thieves spend their lives in shackles and fetters; public thieves in gold and purple.”",
+    "originals": [
+      {
+        "language": "Latin",
+        "url": "https://penelope.uchicago.edu/thayer/l/roman/texts/Gellius/11%2A.html#18"
+      }
+    ],
+    "originalPassage": {
+      "code": "la",
+      "text": "Fures privatorum furtorum in nervo atque in compedibus aetatem agunt, fures publici in auro atque in purpura."
+    },
+    "context": "Gellius preserves this fragment from a speech about dividing military spoils. Cato contrasts the punishment of petty theft with the honors and riches enjoyed by those who plunder public property.",
+    "laterReceptions": [
+      {
+        "author": "Martin Luther",
+        "period": "early-modern",
+        "source": "An die Pfarrherrn wider den Wucher zu predigen, Vermahnung (1540), Weimar edition, vol. 51, p. 362. English translation for this page.",
+        "url": "https://archive.org/details/werkekritischege51luthuoft/page/362/mode/2up",
+        "passage": "For whoever sucks away another man’s livelihood, robs and steals it, commits as great a murder, so far as it lies in his power, as one who starves another to death and brings him to ruin. Yet the usurer does this, sitting secure in his chair, when by rights he ought to hang on the gallows and be eaten by as many ravens as the gulden he has stolen, if there were enough flesh on him for so many ravens to peck at and divide. Meanwhile they hang the little thieves who have stolen a few gulden, as the same Cato, the enemy of usurers, says: little thieves lie captive in the stocks, while great thieves go about resplendent in gold and silk. But it will certainly happen that we too will have to suffer with the usurers in the end and pay for them, because we neither punish them nor strive against them.",
+        "context": "Luther addresses parish priests, urging them to preach against predatory lending. He adapts Cato’s contrast between petty and public theft into an indictment of wealthy lenders protected by social prestige."
+      },
+      {
+        "author": "John Calvin",
+        "period": "early-modern",
+        "source": "Commentaries on the Four Last Books of Moses, Exodus 22:3 (1563), translated by Charles William Bingham (1852).",
+        "url": "https://realbiblebelievers.com/commentaries/calvins-commentary-on-the-bible/exodus/22",
+        "passage": "Whence the saying of Cato, “that private thieves lived in bonds and fetters, but public ones in gold and purple.”",
+        "context": "Calvin cites the saying while discussing the unequal application of theft penalties and restitution in the Mosaic law and ancient Rome."
+      },
+      {
+        "author": "Heinrich Bullinger",
+        "period": "early-modern",
+        "source": "The Decades, Third Decade, Sermon II, on the eighth commandment, English translation (1577).",
+        "url": "https://www.uecf.net/books/decades-of-heinrich-bullinger-3/chapter2.html",
+        "passage": "“Private thieves do lead their lives in chains and fetters, but public thieves in gold and purple.”",
+        "context": "Bullinger applies the maxim to people who enrich themselves by abusing public treasure or political office."
+      }
+    ]
+  },
+  {
+    "type": "maxim",
+    "speaker": "Cato the Elder",
+    "text": "Our ancestors condemned the thief to pay double and the usurer fourfold.",
+    "source": "Cato the Elder, On Agriculture, preface 1. English rendering for this page.",
+    "url": "https://pages.pomona.edu/~cmc24747/sources/cato_agr.htm",
+    "passage": "Sometimes it would be better to seek a fortune in trade, were it not so dangerous, and likewise in lending money at interest, were it honorable. Our ancestors thought this way and established by law that a thief should pay double and a lender at interest fourfold. From this one can judge how much worse a citizen they thought the lender than the thief.",
+    "originals": [
+      {
+        "language": "Latin",
+        "url": "https://thelatinlibrary.com/cato/cato.agri.html"
+      }
+    ],
+    "originalPassage": {
+      "code": "la",
+      "text": "Maiores nostri sic habuerunt et ita in legibus posiverunt: furem dupli condemnari, foeneratorem quadrupli."
+    },
+    "context": "The surviving agricultural treatise opens with a comparison of means of earning money. Cato uses the relative severity of traditional penalties to present agriculture as a more honorable livelihood than usury.",
+    "laterReceptions": [
+      {
+        "author": "Martin Luther",
+        "period": "early-modern",
+        "source": "An die Pfarrherrn wider den Wucher zu predigen, Vermahnung (1540), Weimar edition, vol. 51, p. 361. English translation for this page.",
+        "url": "https://archive.org/details/werkekritischege51luthuoft/page/361/mode/2up",
+        "passage": "Cato the Roman councillor, a great and earnest enemy of all vices, wishing to praise agriculture, writes at the beginning of his book as follows: Our ancestors held and decreed that a thief should be punished twofold, a usurer fourfold. From this, he says, one can well reckon how very much more harmful a person they considered a usurer than a thief. Again, the same Cato says in the second book of On Duties: Dear me, what else is lending at usury but killing people?\n\nSuch things the pagans said and dared to say. What then should we Christians do? The pagans were able to reckon by reason that a usurer was a fourfold thief and a murderer. Yet we Christians hold them in such honor that we almost worship them for the sake of their money, heedless of what great mockery and disgrace we thereby bring upon the Christian name and Christ himself.",
+        "context": "Luther quotes the preface and then Cato’s remark in Cicero’s On Duties. He uses the pagan Roman judgment as a standard against which to measure the conduct of Christians."
+      }
+    ]
+  },
+  {
+    "speaker": "Cato the Elder",
+    "text": "Asked about lending money at interest, Cato replied, ‘What about killing a man?’",
+    "source": "Cicero, On Duties 2.89, reporting a saying of Cato the Elder. English rendering for this page.",
+    "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cicero/de_Officiis/2B%2A.html#89",
+    "passage": "The elder Cato was asked what was the most profitable use of property. He answered, “Grazing livestock well.” What came second? “Grazing fairly well.” Third? “Grazing badly.” Fourth? “Ploughing.” When the questioner asked, “What about lending at interest?” Cato answered, “What about killing a man?”",
+    "originals": [
+      {
+        "language": "Latin",
+        "url": "https://www.thelatinlibrary.com/cicero/off2.shtml#:~:text=quid%20hominem"
+      }
+    ],
+    "originalPassage": {
+      "code": "la",
+      "text": "Et, cum ille, qui quaesierat, dixisset, quid faenerari? tum Cato, quid hominem, inquit, occidere?"
+    },
+    "context": "Cicero uses the anecdote in his discussion of weighing different kinds of advantage. Cato’s reply abruptly turns a question about income into a moral comparison.",
+    "laterReceptions": [
+      {
+        "author": "Martin Luther",
+        "period": "early-modern",
+        "source": "An die Pfarrherrn wider den Wucher zu predigen, Vermahnung (1540), Weimar edition, vol. 51, pp. 361–362. English translation for this page.",
+        "url": "https://archive.org/details/werkekritischege51luthuoft/page/361/mode/2up",
+        "passage": "Again, the same Cato says in the second book of On Duties: Dear me, what else is lending at usury but killing people? Such things the pagans said and dared to say. What then should we Christians do? The pagans were able to reckon by reason that a usurer was a fourfold thief and a murderer. Yet we Christians hold them in such honor that we almost worship them for the sake of their money, heedless of what great mockery and disgrace we thereby bring upon the Christian name and Christ himself. For even were we not Christians, reason would have to tell us, just as it told the pagans, that a usurer is a murderer. For whoever sucks away another man’s livelihood, robs and steals it, commits as great a murder, so far as it lies in his power, as one who starves another to death and brings him to ruin.",
+        "context": "Luther explicitly identifies Cicero’s On Duties as his source. He develops Cato’s pointed reply into an argument that taking away another person’s means of survival can be morally equivalent to killing him."
+      }
+    ]
+  },
+  {
+    "type": "maxim",
+    "speaker": "Pseudo-Cato",
+    "text": "If God is spirit, as the poets tell us, worship him above all with a pure mind.",
+    "source": "Pseudo-Cato, Distichs of Cato 1.1. English rendering for this page.",
+    "url": "https://clasp.ell.ox.ac.uk/db-latest/poem/%C2%A3.N.Dist.Cat01",
+    "passage": "If God is spirit, as the poets tell us, worship him above all with a pure mind.",
+    "originals": [
+      {
+        "language": "Latin",
+        "url": "https://clasp.ell.ox.ac.uk/db-latest/poem/%C2%A3.N.Dist.Cat01"
+      }
+    ],
+    "originalPassage": {
+      "code": "la",
+      "text": "Si deus est animus, nobis ut carmina dicunt,\nHic tibi praecipue sit pura mente colendus."
+    },
+    "context": "This is the first couplet of the late-antique moral handbook traditionally attributed to Cato. The historical Cato the Elder did not write the collection.",
+    "laterReceptions": [
+      {
+        "author": "Martin Luther",
+        "period": "early-modern",
+        "source": "Sermons on the Gospel of John, on John 1:18 (1537–38), Weimar edition, vol. 46, p. 670. English translation for this page.",
+        "url": "https://archive.org/details/werkekritischege46luthuoft/page/670/mode/2up",
+        "passage": "The barefoot monks were much blinder than the pagans, for they imagined that if I put on a grey hood, girded myself with a rope, and promised the pope poverty, chastity, and obedience, I would please God well, and not only be saved myself but could communicate my good works to others. Where is that written? You will find nothing of that kind in Moses, in reason, or in the Gospel. For they think nothing else of God than that he sits in heaven and makes barefoot hoods, ropes, and plates. It is just the knowledge of God which the pagans also had. Indeed, Cato was much better, who said: “If God is spirit, as the poets tell us,” and so forth. God is something other than a human being, and therefore honor and worship are due to him, that we should fear him.",
+        "context": "Luther quotes the opening Latin words of the distich as a rebuke to the idea that outward religious garments and vows by themselves establish true devotion. He distinguishes this pagan moral insight from the Christian revelation of grace."
+      }
+    ]
+  },
+  {
+    "type": "maxim",
+    "speaker": "Pseudo-Cato",
+    "text": "Do not compete in words with the talkative; speech is given to everyone, wisdom to few.",
+    "source": "Pseudo-Cato, Distichs of Cato 1.10. English rendering for this page.",
+    "url": "https://faculty.georgetown.edu/jod/texts/distich.html",
+    "passage": "Do not compete in words with the talkative; speech is given to everyone, wisdom to few.",
+    "originals": [
+      {
+        "language": "Latin",
+        "url": "https://faculty.georgetown.edu/jod/texts/distich.html"
+      }
+    ],
+    "originalPassage": {
+      "code": "la",
+      "text": "Contra verbosos noli contendere verbis:\nSermo datur cunctis, animi sapientia paucis."
+    },
+    "context": "The couplet advises restraint when facing a person who talks incessantly. It distinguishes the capacity to speak from the judgment needed to speak wisely.",
+    "laterReceptions": [
+      {
+        "author": "Martin Luther",
+        "period": "early-modern",
+        "source": "Exposition of Matthew 12, §31, in the Walch German edition of Luther’s Works, vol. 7 (1741). English rendering for this page.",
+        "url": "https://martinluther.us/7a_W1%2B2_dmartinluthersso07luth_1741_bw.pdf#page=151",
+        "passage": "Thus Cato, too, gives the advice in worldly things that one should not enter into a quarrel of words with a man who makes many words. Likewise, through wrangling the truth is lost. For whoever seeks the truth listens quietly and seeks it without shouting or tumult; but whoever raises a tumult and shouts makes it understood that he seeks honor rather than truth. Why then should one quarrel with such a man?",
+        "context": "Luther uses the distich while expounding Christ’s refusal to clamour in Matthew 12:19. He considers the disposition of people who enter a dispute to find truth versus people who seek victory and public recognition."
+      }
+    ]
+  }
+];
+    for (const {context, ...entry} of catoReceptionEntries) {
+      if (entry.type === 'maxim') { maxims.push(entry); maximContexts.push(context); }
+      else { chreiai.push(entry); chreiaContexts.push(context); }
+    }
+    figureProfiles['Pseudo-Cato'] = 'The anonymous author of the Distichs of Cato, a late-antique Latin collection probably composed in the third or fourth century CE. Traditionally attributed to Cato the Elder, it became a widely taught medieval and Renaissance schoolbook and was quoted by Martin Luther.';
+    const catoLearning = chreiai.find(entry => entry.speaker === 'Cato the Elder' && entry.text.startsWith('Cato said: ‘Wise men profited more from fools'));
+    catoLearning.laterReceptions = [...(catoLearning.laterReceptions || []),
+      {
+        author:'Francis Bacon', period:'early-modern',
+        source:'Apophthegms New and Old (1625), no. 167 in the Spedding edition.',
+        url:'https://upload.wikimedia.org/wikipedia/commons/d/dd/The_works_of_Francis_Bacon_%28IA_worksoffrancisba0000baco_b2t8%29.pdf#page=162',
+        passage:'Cato Major would say; That wise men learned more by fools, than fools by wise men.',
+        context:'Bacon collects Cato’s saying as a brief example of practical wisdom in his compilation of memorable sayings.'
+      }
+    ];
     const allItems = [...chreiai, ...maxims];
     function querySlug(value) { return value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 36); }
     function stableHash(value) { let hash = 2166136261; for (let index = 0; index < value.length; index++) hash = Math.imul(hash ^ value.charCodeAt(index), 16777619); return (hash >>> 0).toString(36); }
@@ -4441,6 +4623,20 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
     function figureCard(heading, name) { return `<div><h2>${escapeHtml(heading)}</h2><p><strong>${escapeHtml(name)}</strong> — ${escapeHtml(figureProfiles[name] || 'A figure identified in the source tradition for this entry.')}</p></div>`; }
     function paintFigureContext(c) { const isMaxim = c.type === 'maxim', primary = canonicalFigureName(c.speaker), related = namedFigures(c); document.querySelector('#figure-context').innerHTML = [figureCard(`About ${isMaxim ? 'the author' : 'the figure'}`, primary), ...related.map(name => figureCard(isMaxim ? 'Also mentioned' : 'Also in this chreia', name))].join(''); }
     const chreiaFigureImages = {
+  "Pseudo-Cato": {
+    "image": "assets/chreia-illustrations/distichs-of-cato.jpg",
+    "credit": "Catonis Disticha moralia with the commentary of Erasmus (1576)",
+    "source": "https://commons.wikimedia.org/wiki/File:Catonis_Disticha_moralia_-_cum_scholijs_Des._Erasmi_Rot_(IA_ARes31610).pdf",
+    "rights": "Public domain",
+    "alt": "Title page of the 1576 Seville edition of the Distichs of Cato with commentary by Erasmus.",
+    "kind": "figure",
+    "provenance": {
+      "date": "1576",
+      "publication": "Seville, Alonso Escribano",
+      "location": "Biblioteca de la Universidad de Sevilla",
+      "catalogue": "https://archive.org/details/ARes31610/page/n8/mode/1up"
+    }
+  },
   "Anacharsis": {
     "image": "assets/chreia-illustrations/anacharsis.jpg",
     "credit": "Historical depiction of Anacharsis",
@@ -6530,27 +6726,27 @@ I thank you for the memorials you have had the goodness to send me; it is unhapp
       return [detail, record];
     }
     function renderOriginalArtwork(artwork) {
-  const passageDetails = document.querySelector('#chreia-illustration-passage');
-  const passageQuote = document.querySelector('#chreia-illustration-quote');
-  const passageSource = document.querySelector('#chreia-illustration-source');
-  const passage = artwork?.illustrationPassage;
-  passageDetails.hidden = !passage;
-  if (!passage || passageQuote.textContent !== passage.text) passageDetails.open = false;
-  passageQuote.textContent = passage?.text || '';
-  passageSource.textContent = passage?.label || '';
-  if (passage) passageSource.href = passage.url;
-      const details = document.querySelector('#chreia-original-artwork');
+      const details = document.querySelector('#chreia-artwork-details');
+      const mainImage = document.querySelector('#chreia-image');
+      if (!artwork || mainImage.getAttribute("src") !== artwork.image) details.open = false;
+      const original = document.querySelector('#chreia-original-artwork');
       const image = document.querySelector('#chreia-original-image');
       const link = document.querySelector('#chreia-original-link');
       const path = artwork?.originalImage;
-      details.hidden = !path;
-      if (!path) { details.open = false; return; }
-      if (image.getAttribute('src') !== path) {
-        details.open = false;
-        image.src = path;
+      original.hidden = !path;
+      if (path) {
+        if (image.getAttribute("src") !== path) image.src = path;
         link.href = path;
+        image.alt = "Original artwork: " + (artwork.originalAlt || artwork.alt);
       }
-      image.alt = 'Original artwork: ' + (artwork.originalAlt || artwork.alt);
+      const passageDetails = document.querySelector('#chreia-illustration-passage');
+      const passageQuote = document.querySelector('#chreia-illustration-quote');
+      const passageSource = document.querySelector('#chreia-illustration-source');
+      const passage = artwork?.illustrationPassage;
+      passageDetails.hidden = !passage;
+      passageQuote.textContent = passage?.text || "";
+      passageSource.textContent = passage?.label || "";
+      if (passage) passageSource.href = passage.url;
     }
     function renderChreiaIllustration(c) {
       const artwork = c && (chreiaSceneImages[entryQueryId(c)] || chreiaFigureImages[canonicalFigureName(c.speaker)]);
